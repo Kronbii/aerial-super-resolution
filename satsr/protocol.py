@@ -273,7 +273,53 @@ FINE = {
         "kotor": ["694117844675445a7743f48c"],
         "goynuk": ["5f9669838ff39200079920d0"],
         "karakutuk": ["5c2b850056c6c70005867c59"],
-        "chibayish": ["60c44a21338cc80005cfdd0b"],
+        "chibayish": ["60c44a21338cc80005cfdd0b", "60c05ff4ace22e0007396bbd"],
+        "los_bates": ["6807bd47cd738b2388b0ff9f", "6830cbf643c4d68ed0d01bca"],
     },
+    # Places used only for choices (checkpoints, recipes, thresholds). The test places are looked
+    # at once, at the end (NEXT_STEPS.md, E6). Validation is Mediterranean too, but away from Lebanon.
+    "val_places": ["ios", "bozcaada", "kotor", "chibayish", "los_bates"],
     "tiles_per_place": 6,
+    # Tiles of one place are kept at least one tile apart, so neighbours do not count twice (E3).
+    "min_spacing_tiles": 2,
+}
+
+# --------------------------------------------------------------------------
+# Phase 2, real pairs: a ~0.5 m satellite image against a finer aerial image of the same ground
+# --------------------------------------------------------------------------
+# The phase-2 benchmark above simulates its inputs. This is the exam (NEXT_STEPS.md, step 3): the
+# input is what a 0.5 m class satellite delivered, the reference is an aerial camera days later.
+REAL_FINE = {
+    "input_gsd_m": 0.5,
+    "satellite": "Maxar Open Data Program, 'visual' product (pan-sharpened RGB, 8-bit); only WorldView-2 and "
+    "GeoEye-1, whose native resolution is 0.4-0.55 m, so the input is close to a true 0.5 m image",
+    "platforms": ["WV02", "GE01"],
+    "max_off_nadir_deg": 30,
+    "max_clouds_percent": 10,
+    "aerial": "NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB",
+    "tile_m": 60,                     # input 120 px; 0.4 m 150, 0.3 m 200, 0.2 m 300, 0.1 m 600 px
+    "targets_gsd_m": [0.4, 0.3, 0.2, 0.1],
+    "min_ratio": 1.3,                 # a target needs aerial pixels at least 1.3x finer: 15 cm -> 0.4, 0.3, 0.2 m
+    "registration": "the input is located in the aerial image (shrunk to 0.5 m) by normalised cross-correlation "
+    "over +-25 m, refined to sub-pixel at 0.25 m; tiles whose correlation peak is under min_ncc are dropped. "
+    "This depends only on the input and the aerial image, never on any method's output",
+    "min_ncc": 0.6,
+    "colour": "each band of the reference is mapped onto the input's colours (quantile matching on the reference "
+    "shrunk to 0.5 m, then the same mapping applied at every target), so methods are judged on detail, "
+    "not on the two cameras' colour processing",
+    "caveats": "days to weeks between the two images (debris, cars, vegetation, shadows from a different sun "
+    "position); different viewing angles (tall objects lean differently). Both affect every method alike, so "
+    "they lower absolute scores and widen intervals but do not favour a method",
+    "events": {
+        "helene": {"maxar": "HurricaneHelene-Oct24", "noaa": "2024_Hurricane_Helene",
+                   "dates": ["2024-09-27", "2024-10-12"], "split": "test"},
+        "milton": {"maxar": "HurricaneMilton-Oct24", "noaa": "2024_Hurricane_Milton",
+                   "dates": ["2024-10-09", "2024-10-16"], "split": "test"},
+        "la_fires": {"maxar": "WildFires-LosAngeles-Jan-2025", "noaa": "2025_California_Fires",
+                     "dates": ["2025-01-07", "2025-02-05"], "split": "test"},
+        "texas_flood": {"maxar": "Texas-Flooding-July-2025", "noaa": "2025_Texas_Flood",
+                        "dates": ["2025-07-05", "2025-07-25"], "split": "val"},
+    },
+    "tiles_per_image": 6,
+    "max_noaa_gap_days": 21,
 }

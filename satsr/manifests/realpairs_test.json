@@ -25,23 +25,27 @@
     "BAND_B"
    ],
    "footprint": [
-    366343.384,
-    3365156.25,
-    366843.262,
-    3364656.372
+    366343.334,
+    3365156.5,
+    366843.212,
+    3364656.622
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7115,
    "x4": {
-    "shift_lr_px": 0.031,
-    "psnr_vs_area_real": 29.29,
+    "shift_lr_px": 0.076,
+    "psnr_vs_area_real": 28.763,
     "psnr_vs_area_sensor": 32.384,
-    "sha256": "f64fb07988e0415ea8af33dba3b314fff278460220597d490d7c00322c0a5b31"
+    "sha256": "12e5478a3b9dfef02a4ede07720eec6be83e8b6d5289a5f309628c8a0fcfb530"
    },
    "x10": {
-    "shift_lr_px": 0.018,
-    "psnr_vs_area_real": 32.533,
+    "shift_lr_px": 0.009,
+    "psnr_vs_area_real": 32.181,
     "psnr_vs_area_sensor": 30.797,
-    "sha256": "d6d24752dca303a314e034cbd6ffdfa903f79c2a9105e90944fabb14fc2904ef"
+    "sha256": "cba7c30900f95b35837beb501975eeacb37d9b3c515ea3eafc87d3d3e3c35ff2"
    }
   },
   {
@@ -55,23 +59,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369342.651,
-    3363656.616,
-    369842.529,
-    3363156.738
+    369342.601,
+    3363656.866,
+    369842.479,
+    3363156.988
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7115,
    "x4": {
-    "shift_lr_px": 0.021,
-    "psnr_vs_area_real": 29.567,
+    "shift_lr_px": 0.055,
+    "psnr_vs_area_real": 29.951,
     "psnr_vs_area_sensor": 34.896,
-    "sha256": "f9b0db9e1d4b4d4f3424a22f0b2af7e576371d0ec227e829331c284ee87ef9a6"
+    "sha256": "ffee2454d5a1f95f9855e43f49e78304ca2b2e82ffe5e77ad845e9564eaefc05"
    },
    "x10": {
-    "shift_lr_px": 0.022,
-    "psnr_vs_area_real": 32.007,
+    "shift_lr_px": 0.051,
+    "psnr_vs_area_real": 32.1,
     "psnr_vs_area_sensor": 34.201,
-    "sha256": "0624443d1eedc8d7b9308c7a71440a9a9bd5236df44c41982ba62b26641bff49"
+    "sha256": "10051ad9fe11090d2e4d56d14b8b66622117d0480daf89b6615359b926955005"
    }
   },
   {
@@ -85,23 +93,27 @@
     "BAND_B"
    ],
    "footprint": [
-    368342.896,
-    3363656.616,
-    368842.773,
-    3363156.738
+    368342.846,
+    3363656.866,
+    368842.723,
+    3363156.988
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7115,
    "x4": {
-    "shift_lr_px": 0.026,
-    "psnr_vs_area_real": 30.29,
+    "shift_lr_px": 0.088,
+    "psnr_vs_area_real": 30.852,
     "psnr_vs_area_sensor": 33.542,
-    "sha256": "3927f8fe60afee836dceb0c60f81ef22b090bd6492b8c430f0b7768c1d29e344"
+    "sha256": "085213b07a28b26dd6413ad660a7ba89cc806fe411bfd2dd5d5e55202d0bf23d"
    },
    "x10": {
-    "shift_lr_px": 0.05,
-    "psnr_vs_area_real": 35.414,
+    "shift_lr_px": 0.047,
+    "psnr_vs_area_real": 35.614,
     "psnr_vs_area_sensor": 33.162,
-    "sha256": "dd801a2f882f7f48ae3c1b522cd809dcbbafcdc57ddacf8075b0d679753ecae8"
+    "sha256": "3b228f771503f6905ea24044245fc27294f1386e87774f197c19442ca4edd516"
    }
   },
   {
@@ -115,23 +127,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369843.75,
-    3365156.25,
-    370343.628,
-    3364656.372
+    369843.7,
+    3365156.5,
+    370343.578,
+    3364656.622
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7126,
    "x4": {
-    "shift_lr_px": 0.052,
-    "psnr_vs_area_real": 29.662,
+    "shift_lr_px": 0.05,
+    "psnr_vs_area_real": 30.248,
     "psnr_vs_area_sensor": 32.592,
-    "sha256": "b182e65b73dbe00d6b085b2f1f09dc7d1c5e3f6793ad509f4aa529abbac773bd"
+    "sha256": "04da9614b51b066d7b3e0d6cb46e29974ab42064f222b31ca95bc98c3ff8a8dd"
    },
    "x10": {
-    "shift_lr_px": 0.042,
-    "psnr_vs_area_real": 35.043,
+    "shift_lr_px": 0.06,
+    "psnr_vs_area_real": 35.389,
     "psnr_vs_area_sensor": 31.568,
-    "sha256": "9bb7d946cecc3359c03e4631945b29402b85a1ea7637d9c6c34502163bafc0f5"
+    "sha256": "2ef4d9d78d34af3c8d2a28c9ca07204bdf4767da3de63ccb964044e2a573caa6"
    }
   },
   {
@@ -145,23 +161,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369843.75,
-    3364656.372,
-    370343.628,
-    3364156.494
+    369843.7,
+    3364656.622,
+    370343.578,
+    3364156.744
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7126,
    "x4": {
-    "shift_lr_px": 0.05,
-    "psnr_vs_area_real": 29.205,
+    "shift_lr_px": 0.045,
+    "psnr_vs_area_real": 29.813,
     "psnr_vs_area_sensor": 31.68,
-    "sha256": "948ce518f418911950338e740ab6a524285bf517740f4935862ef64de74e739f"
+    "sha256": "21a9fc18513a679a58804db465e0a0b4e2870fa0b5b150faae002ddfaa04fccc"
    },
    "x10": {
-    "shift_lr_px": 0.032,
-    "psnr_vs_area_real": 34.966,
+    "shift_lr_px": 0.053,
+    "psnr_vs_area_real": 35.37,
     "psnr_vs_area_sensor": 30.457,
-    "sha256": "20f5555333e850774314870795cb82bcabb172717ceb7c4cae37f29afd1c1566"
+    "sha256": "6d17b5fcc776537dc517f02fae1c4d6affba32e9906fea1612bdff3a9ec9ed65"
    }
   },
   {
@@ -175,23 +195,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369843.75,
-    3363656.616,
-    370343.628,
-    3363156.738
+    369843.7,
+    3363656.866,
+    370343.578,
+    3363156.988
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7126,
    "x4": {
-    "shift_lr_px": 0.08,
-    "psnr_vs_area_real": 31.182,
+    "shift_lr_px": 0.028,
+    "psnr_vs_area_real": 31.854,
     "psnr_vs_area_sensor": 35.749,
-    "sha256": "9093773c958694ab7d23ddb524c24201531a004cc0acf10aa5d82c0fa57a0548"
+    "sha256": "1b953e3f4f88e10f466f2853e28d2ac6ecae6cc79479974ce919e2e7aca30c5d"
    },
    "x10": {
-    "shift_lr_px": 0.015,
-    "psnr_vs_area_real": 34.662,
+    "shift_lr_px": 0.034,
+    "psnr_vs_area_real": 34.937,
     "psnr_vs_area_sensor": 34.71,
-    "sha256": "3c4840d444e6500e145baca66bf608117729a944b02cbdd188679858b019307f"
+    "sha256": "66815e0d224a398685839a4ceee87fa6cb1a1bbdb57121aaa9364d135a7b4136"
    }
   },
   {
@@ -205,23 +229,27 @@
     "BAND_B"
    ],
    "footprint": [
-    363342.896,
-    3365657.349,
-    363842.773,
-    3365157.471
+    363342.846,
+    3365657.599,
+    363842.723,
+    3365157.721
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7159,
    "x4": {
-    "shift_lr_px": 0.016,
-    "psnr_vs_area_real": 27.876,
+    "shift_lr_px": 0.076,
+    "psnr_vs_area_real": 27.463,
     "psnr_vs_area_sensor": 35.091,
-    "sha256": "b0daede2e0d1994679613ae604c48d65306b90c9d318e0259458d284a8111c08"
+    "sha256": "e4226d5f13fe979f85cf8da32c392a3a53619379f9c7e89d5037682a75d857cc"
    },
    "x10": {
-    "shift_lr_px": 0.023,
-    "psnr_vs_area_real": 28.609,
+    "shift_lr_px": 0.02,
+    "psnr_vs_area_real": 28.47,
     "psnr_vs_area_sensor": 33.244,
-    "sha256": "7b645c2360d34036ea4273d764d74c34a5d1e3017f17bfe0261db13c02ba1369"
+    "sha256": "11ff2ad999a864d5f4e4814ed27464f62e67d4c6ce0f52e4e9a0882624adf737"
    }
   },
   {
@@ -235,23 +263,27 @@
     "BAND_B"
    ],
    "footprint": [
-    364342.651,
-    3364656.372,
-    364842.529,
-    3364156.494
+    364342.601,
+    3364656.622,
+    364842.479,
+    3364156.744
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7098,
    "x4": {
-    "shift_lr_px": 0.019,
-    "psnr_vs_area_real": 29.144,
+    "shift_lr_px": 0.086,
+    "psnr_vs_area_real": 28.093,
     "psnr_vs_area_sensor": 32.043,
-    "sha256": "b57a8a4d624d17e461182b1fdd49aff404f30b50e1aa665a8a2f09fa07a4800e"
+    "sha256": "9b67fe1b5d31ae6a315e3718b17248c8c2d85b84e13a719aba1a255b4a3cb1ad"
    },
    "x10": {
-    "shift_lr_px": 0.023,
-    "psnr_vs_area_real": 33.652,
+    "shift_lr_px": 0.053,
+    "psnr_vs_area_real": 32.915,
     "psnr_vs_area_sensor": 31.42,
-    "sha256": "4987e80bc870fdae545140a081ae8b32cb206e4c2539debe97158cc86653239a"
+    "sha256": "006c5c666c30cb01eb8ee143905d6bc59ce23eac3995021f38ce4228d41c7022"
    }
   },
   {
@@ -265,23 +297,27 @@
     "BAND_B"
    ],
    "footprint": [
-    362843.018,
-    3365657.349,
-    363342.896,
-    3365157.471
+    362842.968,
+    3365657.424,
+    363342.846,
+    3365157.546
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.15
    ],
    "ms_native_gsd_m": 1.6753,
    "x4": {
-    "shift_lr_px": 0.071,
-    "psnr_vs_area_real": 29.693,
+    "shift_lr_px": 0.072,
+    "psnr_vs_area_real": 29.801,
     "psnr_vs_area_sensor": 32.949,
-    "sha256": "af051f22c65f9e9073ea572eaa5c238c6f339fb1c62e542051a982241c413e2a"
+    "sha256": "9048448144b929c65e6d8b115b373cc54b3eed08e41919b07a8e7877061831a8"
    },
    "x10": {
-    "shift_lr_px": 0.059,
-    "psnr_vs_area_real": 33.163,
+    "shift_lr_px": 0.055,
+    "psnr_vs_area_real": 33.224,
     "psnr_vs_area_sensor": 31.626,
-    "sha256": "f5b9a76a30b77655685d63b57d6af84b6cdee633e44247962e6ee8805830df85"
+    "sha256": "3fb500adef10fc464c37562e3c0a3448bc76c7c06338fd7fc97c78f1c402f44c"
    }
   },
   {
@@ -295,23 +331,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369342.651,
-    3365657.349,
-    369842.529,
-    3365157.471
+    369342.601,
+    3365657.599,
+    369842.479,
+    3365157.721
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7181,
    "x4": {
-    "shift_lr_px": 0.011,
-    "psnr_vs_area_real": 30.341,
+    "shift_lr_px": 0.063,
+    "psnr_vs_area_real": 31.281,
     "psnr_vs_area_sensor": 33.07,
-    "sha256": "9a0c2e0e0c1ff63c44068120afa0f93c584111faf84cd4cc13468aae0aa5426c"
+    "sha256": "f8b4cc8ab1ab15ccf0dd943766c6a49af0a1d0c74daf52e8bd5748b4b5022f5a"
    },
    "x10": {
-    "shift_lr_px": 0.038,
-    "psnr_vs_area_real": 35.894,
+    "shift_lr_px": 0.056,
+    "psnr_vs_area_real": 36.531,
     "psnr_vs_area_sensor": 31.198,
-    "sha256": "3584cb0e01ef7fa76343bf2ac4d00a0fdb675138e8688ba4c19a81e20389c995"
+    "sha256": "8398cd2cfda908e9e46a919e7fb30944b30bad17883f5f5dfd627dce676b92b5"
    }
   },
   {
@@ -325,23 +365,27 @@
     "BAND_B"
    ],
    "footprint": [
-    365343.628,
-    3365657.349,
-    365843.506,
-    3365157.471
+    365343.578,
+    3365657.599,
+    365843.456,
+    3365157.721
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7181,
    "x4": {
-    "shift_lr_px": 0.065,
-    "psnr_vs_area_real": 27.122,
+    "shift_lr_px": 0.03,
+    "psnr_vs_area_real": 27.25,
     "psnr_vs_area_sensor": 39.605,
-    "sha256": "5a2f3011d00d4f41b1630e66bbfd067d620b9c15c56af4c4c5ebc9b36e8e287e"
+    "sha256": "e65ffb1c1a7ea9ec300e739236aa6572cb98a2e3b2d7aa90b8ca86c20b90504e"
    },
    "x10": {
-    "shift_lr_px": 0.085,
-    "psnr_vs_area_real": 27.443,
+    "shift_lr_px": 0.049,
+    "psnr_vs_area_real": 27.517,
     "psnr_vs_area_sensor": 36.451,
-    "sha256": "49d60076ea0476ed3b4b9fe532949167cd9b76ec08b348502ed696f0fbabe50b"
+    "sha256": "18326a4c42b2b5a8fe12bddab11cd7c343b7c90ec6acdaf559de78889ea76b99"
    }
   },
   {
@@ -355,23 +399,27 @@
     "BAND_B"
    ],
    "footprint": [
-    368842.773,
-    3366157.227,
-    369342.651,
-    3365657.349
+    368842.723,
+    3366157.477,
+    369342.601,
+    3365657.599
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7181,
    "x4": {
-    "shift_lr_px": 0.027,
-    "psnr_vs_area_real": 29.344,
+    "shift_lr_px": 0.092,
+    "psnr_vs_area_real": 30.028,
     "psnr_vs_area_sensor": 32.665,
-    "sha256": "b91f32f5955de34e7f065789bbbe5f8186ae6704a5493bb1aa63544ed255d60f"
+    "sha256": "ca317cdba9d353b68a23865b38e7c65bbec6e46648491626dc53eedced79cfcf"
    },
    "x10": {
-    "shift_lr_px": 0.014,
-    "psnr_vs_area_real": 33.65,
+    "shift_lr_px": 0.044,
+    "psnr_vs_area_real": 33.777,
     "psnr_vs_area_sensor": 31.121,
-    "sha256": "f906e09e6c1cc32a3f59bc65acc0a437483b0bf97f5a161ab08a40b6f1a25c4d"
+    "sha256": "2ba39ac799ad84abe2ed2ec37a712801a00d2618b8cbf9e2e90afe69a7a19793"
    }
   },
   {
@@ -385,23 +433,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369843.75,
-    3366157.227,
-    370343.628,
-    3365657.349
+    369843.7,
+    3366157.477,
+    370343.578,
+    3365657.599
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7193,
    "x4": {
-    "shift_lr_px": 0.055,
-    "psnr_vs_area_real": 30.618,
+    "shift_lr_px": 0.008,
+    "psnr_vs_area_real": 31.336,
     "psnr_vs_area_sensor": 34.942,
-    "sha256": "6f29c09ff499b876804cb960acc98010c379f95defef4a6001aa1f95de8a0db7"
+    "sha256": "68bbe1e82a45a4fe9642ab9bd3144d359543a572c29b52171ddfb9f9c1c4d5af"
    },
    "x10": {
-    "shift_lr_px": 0.053,
-    "psnr_vs_area_real": 34.37,
+    "shift_lr_px": 0.075,
+    "psnr_vs_area_real": 34.749,
     "psnr_vs_area_sensor": 32.743,
-    "sha256": "8f36bcbcef30a73432219019372332cdef07c4e2d48e0f1206bbcc88daf002ad"
+    "sha256": "98276e3262f5b1e9176ae1dc93aa7c4defa8b4db1ed7d92dce94f855aba5d5e6"
    }
   },
   {
@@ -415,23 +467,27 @@
     "BAND_B"
    ],
    "footprint": [
-    369843.75,
-    3365657.349,
-    370343.628,
-    3365157.471
+    369843.7,
+    3365657.599,
+    370343.578,
+    3365157.721
+   ],
+   "offset_applied_hr_px": [
+    0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.7193,
    "x4": {
-    "shift_lr_px": 0.05,
-    "psnr_vs_area_real": 29.849,
+    "shift_lr_px": 0.028,
+    "psnr_vs_area_real": 30.7,
     "psnr_vs_area_sensor": 33.089,
-    "sha256": "ec86e5557c7e4919fcbb2f661f9ee2ae7af6664ebf58525a957f010fca559f60"
+    "sha256": "f08d101eb28e634ac562dab078f1c29eb866671b5e956876c5c9c87a5f1d50ca"
    },
    "x10": {
-    "shift_lr_px": 0.029,
-    "psnr_vs_area_real": 34.713,
+    "shift_lr_px": 0.055,
+    "psnr_vs_area_real": 35.144,
     "psnr_vs_area_sensor": 32.017,
-    "sha256": "961a60c10532f8d7b2ce6df697479763d698dcd8d58321a3bb323dc82d925173"
+    "sha256": "fc83edda202135f94b592903b6505aaed40df3e9caf787c22573bea52f9cbd25"
    }
   },
   {
@@ -445,23 +501,27 @@
     "BAND_B"
    ],
    "footprint": [
-    583842.773,
-    3501657.104,
-    584342.651,
-    3501157.227
+    583842.811,
+    3501657.367,
+    584342.689,
+    3501157.489
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3432,
    "x4": {
-    "shift_lr_px": 0.097,
-    "psnr_vs_area_real": 28.723,
+    "shift_lr_px": 0.142,
+    "psnr_vs_area_real": 29.355,
     "psnr_vs_area_sensor": 32.997,
-    "sha256": "ca32c2677bda913f6ea1d3c605feea06a1cc00087065f0a95d75ff905be09631"
+    "sha256": "d9797597743b92c7562f062f501077df81bbd953bf487305ebf56bce4d693749"
    },
    "x10": {
-    "shift_lr_px": 0.082,
-    "psnr_vs_area_real": 30.851,
+    "shift_lr_px": 0.074,
+    "psnr_vs_area_real": 30.987,
     "psnr_vs_area_sensor": 30.894,
-    "sha256": "68771670e62cba7b5102509b13f192259ed670806abd0a0152ddc196dc4761d7"
+    "sha256": "e8e89328a50a80999b7777ff912000f8fb5e3c1522633d4fc48def0d467a5280"
    }
   },
   {
@@ -475,23 +535,27 @@
     "BAND_B"
    ],
    "footprint": [
-    584342.651,
-    3501157.227,
-    584842.529,
-    3500657.349
+    584342.689,
+    3501157.489,
+    584842.567,
+    3500657.611
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3432,
    "x4": {
-    "shift_lr_px": 0.105,
-    "psnr_vs_area_real": 27.942,
+    "shift_lr_px": 0.155,
+    "psnr_vs_area_real": 28.896,
     "psnr_vs_area_sensor": 31.814,
-    "sha256": "0a25af6ae1f7913f4f5221d060623b9974ec850ebdce6807476825c3dc8215d5"
+    "sha256": "63726aad7f9fd741830c6025173e530c009a4ca9e730c730d3823f80b2acc3be"
    },
    "x10": {
-    "shift_lr_px": 0.056,
-    "psnr_vs_area_real": 30.694,
+    "shift_lr_px": 0.069,
+    "psnr_vs_area_real": 30.937,
     "psnr_vs_area_sensor": 30.06,
-    "sha256": "1285e15af4c91e9323a9b572a7a9f060421c5ae40386e4c5995c24c115d8a531"
+    "sha256": "53e10a9a1651faa88b71c95fcabd66e19fbd93a178235529b2fa635ce09d91af"
    }
   },
   {
@@ -505,23 +569,27 @@
     "BAND_B"
    ],
    "footprint": [
-    584342.651,
-    3501657.104,
-    584842.529,
-    3501157.227
+    584342.689,
+    3501657.367,
+    584842.567,
+    3501157.489
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3432,
    "x4": {
-    "shift_lr_px": 0.02,
-    "psnr_vs_area_real": 29.238,
+    "shift_lr_px": 0.112,
+    "psnr_vs_area_real": 29.591,
     "psnr_vs_area_sensor": 35.009,
-    "sha256": "b495d6260b2cc2e4ef2676684f513537a8d604bc414a1462ca6ec91401b1cd6d"
+    "sha256": "6744f86035ef6e8db45a0aad81723acca47a2bdb3f51d8b80ebff15f022b79af"
    },
    "x10": {
-    "shift_lr_px": 0.022,
-    "psnr_vs_area_real": 30.78,
+    "shift_lr_px": 0.049,
+    "psnr_vs_area_real": 30.81,
     "psnr_vs_area_sensor": 33.848,
-    "sha256": "f56877bb14c16b25c4a347a82c6aacb70601c7e8c6fa8a0f74b128218a3093d0"
+    "sha256": "a2ced31d7809488ca50419d88a5ba38c2cd176fdc56d6a711bdeddc95179c2d2"
    }
   },
   {
@@ -535,23 +603,27 @@
     "BAND_B"
    ],
    "footprint": [
-    598342.896,
-    3496657.104,
-    598842.773,
-    3496157.227
+    598343.021,
+    3496657.392,
+    598842.898,
+    3496157.514
+   ],
+   "offset_applied_hr_px": [
+    -0.25,
+    0.575
    ],
    "ms_native_gsd_m": 1.4231,
    "x4": {
-    "shift_lr_px": 0.069,
-    "psnr_vs_area_real": 28.824,
+    "shift_lr_px": 0.128,
+    "psnr_vs_area_real": 29.268,
     "psnr_vs_area_sensor": 30.715,
-    "sha256": "f3532e261da7c07e723bc7f77140fddad4b58bb20ab8128beb4864724e9ff2c2"
+    "sha256": "f4aba8b1ad3eb305865341cd0839ced7d2c526c75acc2f56ee1ff1ee5a2035f2"
    },
    "x10": {
-    "shift_lr_px": 0.064,
-    "psnr_vs_area_real": 33.095,
+    "shift_lr_px": 0.061,
+    "psnr_vs_area_real": 32.9,
     "psnr_vs_area_sensor": 28.836,
-    "sha256": "798bb554191425f65bef9095e818ce9f8d5819903d9d4982f856b8bc0115634a"
+    "sha256": "5ecf9a8a6bc6ff58eb6e138981a9ef39da91d41a5601454566c155603e5a83e4"
    }
   },
   {
@@ -565,23 +637,27 @@
     "BAND_B"
    ],
    "footprint": [
-    596343.384,
-    3498656.616,
-    596843.262,
-    3498156.738
+    596343.509,
+    3498656.904,
+    596843.387,
+    3498157.026
+   ],
+   "offset_applied_hr_px": [
+    -0.25,
+    0.575
    ],
    "ms_native_gsd_m": 1.4231,
    "x4": {
-    "shift_lr_px": 0.083,
-    "psnr_vs_area_real": 26.252,
+    "shift_lr_px": 0.148,
+    "psnr_vs_area_real": 27.014,
     "psnr_vs_area_sensor": 30.721,
-    "sha256": "8235b2eeee4548e007b8eed9fc8c36a070f5a0d98d9b07e106c7a4838ec0030e"
+    "sha256": "b41c0eb14cbf28e0e77c822bf60733220c1b75d98c2f79140680c2c6188db068"
    },
    "x10": {
-    "shift_lr_px": 0.041,
-    "psnr_vs_area_real": 29.357,
+    "shift_lr_px": 0.085,
+    "psnr_vs_area_real": 29.442,
     "psnr_vs_area_sensor": 29.09,
-    "sha256": "5c45580010fa20c0189599bd6a316de4c417d936721813a67751d0becfaf9903"
+    "sha256": "accfacb56f2c2574557e4f96c6e8454ce67459d96306459ac13dfc7effde5a9a"
    }
   },
   {
@@ -595,23 +671,27 @@
     "BAND_B"
    ],
    "footprint": [
-    597843.018,
-    3497156.982,
-    598342.896,
-    3496657.104
+    597843.143,
+    3497157.27,
+    598343.021,
+    3496657.392
+   ],
+   "offset_applied_hr_px": [
+    -0.25,
+    0.575
    ],
    "ms_native_gsd_m": 1.4231,
    "x4": {
-    "shift_lr_px": 0.085,
-    "psnr_vs_area_real": 29.042,
+    "shift_lr_px": 0.143,
+    "psnr_vs_area_real": 29.85,
     "psnr_vs_area_sensor": 31.629,
-    "sha256": "8f63c1ae4a93ac94ea66e84c719ff3f05da845134c5b249ec92733f78c7823ec"
+    "sha256": "a61a3397386e9be82b786acc36cf91b77a17324ddc8a1041b7a9be478f77a871"
    },
    "x10": {
-    "shift_lr_px": 0.06,
-    "psnr_vs_area_real": 33.119,
+    "shift_lr_px": 0.066,
+    "psnr_vs_area_real": 33.165,
     "psnr_vs_area_sensor": 29.309,
-    "sha256": "88863407280a866881b84ee610cf79b940e746f0ca0c87709dcc1ea7e6eaded4"
+    "sha256": "5f4c5354b52f7aee275d43bc292f2b0a21ae16b78364feafe40e7a46145163ca"
    }
   },
   {
@@ -625,23 +705,27 @@
     "BAND_B"
    ],
    "footprint": [
-    594342.651,
-    3506157.227,
-    594842.529,
-    3505657.349
+    594342.689,
+    3506157.414,
+    594842.567,
+    3505657.536
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.375
    ],
    "ms_native_gsd_m": 1.2777,
    "x4": {
-    "shift_lr_px": 0.051,
-    "psnr_vs_area_real": 36.287,
+    "shift_lr_px": 0.117,
+    "psnr_vs_area_real": 36.46,
     "psnr_vs_area_sensor": 42.892,
-    "sha256": "415559e1e4526ae8c18a7a8f1b5ebdf6faef53a0215c40d713c3a0f100ec23f2"
+    "sha256": "8f649f2c41117d47e3b284b2cfd4c22e774b8360469980813c9e371b9c13bca0"
    },
    "x10": {
-    "shift_lr_px": 0.013,
-    "psnr_vs_area_real": 37.346,
+    "shift_lr_px": 0.036,
+    "psnr_vs_area_real": 37.38,
     "psnr_vs_area_sensor": 40.424,
-    "sha256": "99c0be8a2d5a3f861003787744f376fa30d440f57dd5e8ce19b3e16db7920dd3"
+    "sha256": "2bd7c70c96e4ae08372f4df73336f190ec9a981edbd7ef6f746edffcbb6c4c35"
    }
   },
   {
@@ -655,23 +739,27 @@
     "BAND_B"
    ],
    "footprint": [
-    591343.384,
-    3506157.227,
-    591843.262,
-    3505657.349
+    591343.421,
+    3506157.414,
+    591843.299,
+    3505657.536
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.375
    ],
    "ms_native_gsd_m": 1.2777,
    "x4": {
-    "shift_lr_px": 0.054,
-    "psnr_vs_area_real": 36.72,
+    "shift_lr_px": 0.102,
+    "psnr_vs_area_real": 36.997,
     "psnr_vs_area_sensor": 43.483,
-    "sha256": "bb6a1e0ce885df96a97dd78962e552a49e18b05abd7fee009e56a6d80cc6cc67"
+    "sha256": "82eece3390bb225a58649f9caa0367dd0bd24759979705884212331cfb9e4b6e"
    },
    "x10": {
-    "shift_lr_px": 0.005,
-    "psnr_vs_area_real": 37.929,
+    "shift_lr_px": 0.022,
+    "psnr_vs_area_real": 37.978,
     "psnr_vs_area_sensor": 41.503,
-    "sha256": "34625f934ffb6fa7a16449d5bddd84ccb76ebab3de2790c2ed435a0d8701e66c"
+    "sha256": "210a9e8f57e0f22070226bac93616979356e97775328d41d63ab4cc111b2c5ab"
    }
   },
   {
@@ -685,23 +773,27 @@
     "BAND_B"
    ],
    "footprint": [
-    591843.262,
-    3505657.349,
-    592343.14,
-    3505157.471
+    591843.299,
+    3505657.536,
+    592343.177,
+    3505157.658
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.375
    ],
    "ms_native_gsd_m": 1.2777,
    "x4": {
-    "shift_lr_px": 0.086,
-    "psnr_vs_area_real": 31.66,
+    "shift_lr_px": 0.144,
+    "psnr_vs_area_real": 31.995,
     "psnr_vs_area_sensor": 38.896,
-    "sha256": "8ca0d50deef15deb31d8c681cacf223a9cd96a9d5d0a33113e508e41f9312e5d"
+    "sha256": "78488eeaf09270ed82a12e7843a13b87a48d73e52c20429585d3c5343ed89068"
    },
    "x10": {
-    "shift_lr_px": 0.029,
-    "psnr_vs_area_real": 32.636,
+    "shift_lr_px": 0.017,
+    "psnr_vs_area_real": 32.699,
     "psnr_vs_area_sensor": 36.555,
-    "sha256": "aa76a2642c9559ec7fdddb2d8cb1f4c46dd7d4f7cb065e4f9b7668ca4a13b3c8"
+    "sha256": "2932275241b47aadf5451a2bbae75cf01a2da8165ec932aa26b5715c4dc9ec8f"
    }
   },
   {
@@ -715,23 +807,27 @@
     "BAND_B"
    ],
    "footprint": [
-    594843.75,
-    3492656.86,
-    595343.628,
-    3492156.982
+    594843.787,
+    3492657.048,
+    595343.665,
+    3492157.17
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.375
    ],
    "ms_native_gsd_m": 1.2901,
    "x4": {
-    "shift_lr_px": 0.01,
-    "psnr_vs_area_real": 38.616,
+    "shift_lr_px": 0.077,
+    "psnr_vs_area_real": 38.835,
     "psnr_vs_area_sensor": 42.455,
-    "sha256": "0dcbfe5b97b4a65c37f97b73146b4160d46743710b6d519c3aaee1948e5bd26b"
+    "sha256": "47ec5a49df0dc78517d679b33a7756e9c90effa125f5a3b8fe59f529fa5c257c"
    },
    "x10": {
-    "shift_lr_px": 0.032,
-    "psnr_vs_area_real": 40.843,
+    "shift_lr_px": 0.066,
+    "psnr_vs_area_real": 40.844,
     "psnr_vs_area_sensor": 41.092,
-    "sha256": "611fd99bc931840f0620168ef9482ae0703ac35d2fa58f32118d986e49bc0d23"
+    "sha256": "639d6334a26a46e8d06a060f96ccc8f68301fd45b5c8851200bbce294f1cba17"
    }
   },
   {
@@ -745,23 +841,27 @@
     "BAND_B"
    ],
    "footprint": [
-    597843.018,
-    3495156.25,
-    598342.896,
-    3494656.372
+    597843.055,
+    3495156.438,
+    598342.933,
+    3494656.56
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.375
    ],
    "ms_native_gsd_m": 1.2901,
    "x4": {
-    "shift_lr_px": 0.045,
-    "psnr_vs_area_real": 37.784,
+    "shift_lr_px": 0.082,
+    "psnr_vs_area_real": 37.978,
     "psnr_vs_area_sensor": 43.487,
-    "sha256": "6ff61bb2fce23acf884de4e1a7a60a89e02233f1d5724a4e0b9a8140326013fb"
+    "sha256": "939a3e09fdd9ce98672e9baa4bb762703f59d0ecdc246ef26642ddae7dd92053"
    },
    "x10": {
-    "shift_lr_px": 0.025,
-    "psnr_vs_area_real": 39.479,
+    "shift_lr_px": 0.009,
+    "psnr_vs_area_real": 39.518,
     "psnr_vs_area_sensor": 41.476,
-    "sha256": "d8274bfe6366fe59de72d02c6af92ff68cef3b60d4e66223b9708b3f0ba81dea"
+    "sha256": "cee4de479cf2db5f03f94a6f2093f280719e2889e1fd43f69dcbffe7ff7e68ee"
    }
   },
   {
@@ -775,23 +875,27 @@
     "BAND_B"
    ],
    "footprint": [
-    596343.384,
-    3493656.616,
-    596843.262,
-    3493156.738
+    596343.421,
+    3493656.804,
+    596843.299,
+    3493156.926
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.375
    ],
    "ms_native_gsd_m": 1.2901,
    "x4": {
-    "shift_lr_px": 0.07,
-    "psnr_vs_area_real": 33.534,
+    "shift_lr_px": 0.099,
+    "psnr_vs_area_real": 34.091,
     "psnr_vs_area_sensor": 37.614,
-    "sha256": "893735a8df4fc0f2978aad3975906939f3c6fd4a69e6aa10d0804da3ba4031f6"
+    "sha256": "2f4af71cf0dde723ed28143a5ac2cdfad23187303f1ee0b1e11a62999b7b46a3"
    },
    "x10": {
-    "shift_lr_px": 0.026,
-    "psnr_vs_area_real": 35.488,
+    "shift_lr_px": 0.006,
+    "psnr_vs_area_real": 35.599,
     "psnr_vs_area_sensor": 35.087,
-    "sha256": "f85cb2536da050db44a6b0eef42628ea4fe73077784ae3e7f3dc4e61ee27fe82"
+    "sha256": "45b718999dd2745d160fde5d649d81e123480ab9628ac2e4808c08474be699ab"
    }
   },
   {
@@ -805,23 +909,27 @@
     "BAND_B"
    ],
    "footprint": [
-    603342.896,
-    3507156.982,
-    603842.773,
-    3506657.104
+    603342.921,
+    3507157.157,
+    603842.798,
+    3506657.279
+   ],
+   "offset_applied_hr_px": [
+    -0.05,
+    0.35
    ],
    "ms_native_gsd_m": 1.7016,
    "x4": {
-    "shift_lr_px": 0.038,
-    "psnr_vs_area_real": 29.789,
+    "shift_lr_px": 0.073,
+    "psnr_vs_area_real": 30.376,
     "psnr_vs_area_sensor": 37.219,
-    "sha256": "bd3bd921c81326fae7e28abe8bf7dea67f4d0ee9faaf3de3d8c6364fc54c5d65"
+    "sha256": "90d801ec40791f3c5c8b5649efe18c75fd9b2b50cb4d4a47a02993b971929ebf"
    },
    "x10": {
-    "shift_lr_px": 0.098,
-    "psnr_vs_area_real": 32.084,
+    "shift_lr_px": 0.124,
+    "psnr_vs_area_real": 32.269,
     "psnr_vs_area_sensor": 35.68,
-    "sha256": "088ce7f34bdf182a776252b6cbacf19204ae31ffc195a1aba4ad66768650e991"
+    "sha256": "cf692290d97f4213ea016f091f62e0865a79bf58e5033806e6272565c92c1924"
    }
   },
   {
@@ -835,23 +943,27 @@
     "BAND_B"
    ],
    "footprint": [
-    601843.262,
-    3508156.738,
-    602343.14,
-    3507656.86
+    601843.287,
+    3508156.913,
+    602343.165,
+    3507657.035
+   ],
+   "offset_applied_hr_px": [
+    -0.05,
+    0.35
    ],
    "ms_native_gsd_m": 1.7016,
    "x4": {
-    "shift_lr_px": 0.021,
-    "psnr_vs_area_real": 33.527,
+    "shift_lr_px": 0.049,
+    "psnr_vs_area_real": 33.826,
     "psnr_vs_area_sensor": 37.14,
-    "sha256": "44a1253410bc3b8ae1b68cd229df2414a7c0bdb98eb7a1f4bc610c8570c4a1f7"
+    "sha256": "76c3dd13cf86ccc9631874fe430c4b6296b8ad050673df77c4da03582c660fb7"
    },
    "x10": {
-    "shift_lr_px": 0.038,
-    "psnr_vs_area_real": 36.486,
+    "shift_lr_px": 0.066,
+    "psnr_vs_area_real": 36.558,
     "psnr_vs_area_sensor": 35.568,
-    "sha256": "076fd19f4c5294fd0bdaf6d4dd46a4bc9b85f3f5c94609e80a04226933a9374c"
+    "sha256": "031e90777e9e9489f8fbdfe74b56f7e9ef3d52007664ee774467697f2f0d7c37"
    }
   },
   {
@@ -865,23 +977,27 @@
     "BAND_B"
    ],
    "footprint": [
-    589342.651,
-    3494156.494,
-    589842.529,
-    3493656.616
+    589342.689,
+    3494156.757,
+    589842.567,
+    3493656.879
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3443,
    "x4": {
-    "shift_lr_px": 0.053,
-    "psnr_vs_area_real": 30.248,
+    "shift_lr_px": 0.081,
+    "psnr_vs_area_real": 31.336,
     "psnr_vs_area_sensor": 33.429,
-    "sha256": "954dbcd391c8d4fb2fc7055ab9bcefcfc0bf83009ba511b225aecd469156430a"
+    "sha256": "1161a2cbee4692eea16e82ad3b61b1ce5e54dec7d1700ebb4e6fbb8f73883a5d"
    },
    "x10": {
-    "shift_lr_px": 0.074,
-    "psnr_vs_area_real": 33.411,
+    "shift_lr_px": 0.08,
+    "psnr_vs_area_real": 33.83,
     "psnr_vs_area_sensor": 31.03,
-    "sha256": "4888993420cc39e3d279be28cd17df50e1959341eedea4a2ee6f9c76e9e4d618"
+    "sha256": "8686b29550f93f4c71f49a4c351b80119e8d6971d7c19f83d9a360e4915a7caa"
    }
   },
   {
@@ -895,23 +1011,27 @@
     "BAND_B"
    ],
    "footprint": [
-    587843.018,
-    3494156.494,
-    588342.896,
-    3493656.616
+    587843.055,
+    3494156.757,
+    588342.933,
+    3493656.879
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3443,
    "x4": {
-    "shift_lr_px": 0.011,
-    "psnr_vs_area_real": 33.578,
+    "shift_lr_px": 0.112,
+    "psnr_vs_area_real": 33.654,
     "psnr_vs_area_sensor": 39.849,
-    "sha256": "2b76296998404deeaf56d862ecdd1fa36aca7ea8b75d0929c60b6e47c563feed"
+    "sha256": "d5d42a707d66101dadab015f724b268b2af42fc79a4d8534ec22a16c8153c206"
    },
    "x10": {
-    "shift_lr_px": 0.104,
-    "psnr_vs_area_real": 34.919,
+    "shift_lr_px": 0.079,
+    "psnr_vs_area_real": 34.878,
     "psnr_vs_area_sensor": 37.877,
-    "sha256": "933502c1b7f69977a47e39c0de4e2c88f90722b99d2399d453a24e4cc289ed42"
+    "sha256": "34197fb0133576a9ff970f840f1fc1078f5f4a2770b039d5724a071b075ba043"
    }
   },
   {
@@ -925,23 +1045,27 @@
     "BAND_B"
    ],
    "footprint": [
-    589342.651,
-    3493656.616,
-    589842.529,
-    3493156.738
+    589342.689,
+    3493656.879,
+    589842.567,
+    3493157.001
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3443,
    "x4": {
-    "shift_lr_px": 0.06,
-    "psnr_vs_area_real": 31.242,
+    "shift_lr_px": 0.139,
+    "psnr_vs_area_real": 32.6,
     "psnr_vs_area_sensor": 34.433,
-    "sha256": "ff5009acc5fb69d45c5ef28ddc9beae875147d1a5a46e49a5a4566b2c9320ef2"
+    "sha256": "fe9c4dcb09aedb321afec41384d77845f09420ba93b75586eb2f07be1fac100b"
    },
    "x10": {
-    "shift_lr_px": 0.077,
-    "psnr_vs_area_real": 35.109,
+    "shift_lr_px": 0.103,
+    "psnr_vs_area_real": 35.645,
     "psnr_vs_area_sensor": 32.36,
-    "sha256": "678f0aad32cf8da7491896e689fecb5eec93e2fc55853a65ffaf5a6236703483"
+    "sha256": "a90b95d7f864c789c3622c3e03641b9ca418885a9f711d613774481a1cb88d93"
    }
   },
   {
@@ -955,23 +1079,27 @@
     "BAND_B"
    ],
    "footprint": [
-    598342.896,
-    3499656.372,
-    598842.773,
-    3499156.494
+    598342.946,
+    3499656.622,
+    598842.823,
+    3499156.744
+   ],
+   "offset_applied_hr_px": [
+    -0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.3521,
    "x4": {
-    "shift_lr_px": 0.07,
-    "psnr_vs_area_real": 31.003,
+    "shift_lr_px": 0.122,
+    "psnr_vs_area_real": 31.642,
     "psnr_vs_area_sensor": 34.915,
-    "sha256": "a1596241358adbdedd8e341d209367517a6a2d6c66d00ec47db9f16eeed4908f"
+    "sha256": "aaf8f3dc3dba76e4eef4e1edbd329ad3921afdc4e6b3524290e0af2140397f7f"
    },
    "x10": {
-    "shift_lr_px": 0.037,
-    "psnr_vs_area_real": 33.538,
+    "shift_lr_px": 0.048,
+    "psnr_vs_area_real": 33.573,
     "psnr_vs_area_sensor": 32.465,
-    "sha256": "4c3d9f6cc97ac102dbda3bc383cf3c775523127b76e7c734dea005e9fd93b0c7"
+    "sha256": "9cd75b09d288f45530e543b2343bfc32704ca2850326beb0302e55eb4d5412bb"
    }
   },
   {
@@ -985,23 +1113,27 @@
     "BAND_B"
    ],
    "footprint": [
-    595343.628,
-    3496157.227,
-    595843.506,
-    3495657.349
+    595343.678,
+    3496157.477,
+    595843.556,
+    3495657.599
+   ],
+   "offset_applied_hr_px": [
+    -0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.3521,
    "x4": {
-    "shift_lr_px": 0.02,
-    "psnr_vs_area_real": 31.161,
+    "shift_lr_px": 0.077,
+    "psnr_vs_area_real": 31.784,
     "psnr_vs_area_sensor": 34.362,
-    "sha256": "131d13f45f0ef5b3838fae1ddfb9b3421a44bf0e82e2a2b241085d3d03d68ea4"
+    "sha256": "edbfb6a6abab2f0e23a3fa14bae9fe92374e406ed7628b7283df0398df137123"
    },
    "x10": {
-    "shift_lr_px": 0.01,
-    "psnr_vs_area_real": 34.144,
+    "shift_lr_px": 0.038,
+    "psnr_vs_area_real": 34.17,
     "psnr_vs_area_sensor": 32.219,
-    "sha256": "77c34c2989b2fd575c5b418c77e38d8715c8af8701480ca90b8ebd37185f19eb"
+    "sha256": "55f45df34895785937159f1f3fcb1bdf9ad9bb0671ce90663c75a6f264db5320"
    }
   },
   {
@@ -1015,23 +1147,27 @@
     "BAND_B"
    ],
    "footprint": [
-    594843.75,
-    3497656.86,
-    595343.628,
-    3497156.982
+    594843.8,
+    3497657.11,
+    595343.678,
+    3497157.232
+   ],
+   "offset_applied_hr_px": [
+    -0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.3521,
    "x4": {
-    "shift_lr_px": 0.061,
-    "psnr_vs_area_real": 32.171,
+    "shift_lr_px": 0.113,
+    "psnr_vs_area_real": 32.081,
     "psnr_vs_area_sensor": 34.854,
-    "sha256": "95f49230f89bec1753ef3384773d74849fd09ba31058d91846a8724525d61549"
+    "sha256": "58d00ed22a2109120e5b48f6df1a636ae5f1a2b36ff1955410f713bf992ea53c"
    },
    "x10": {
-    "shift_lr_px": 0.025,
-    "psnr_vs_area_real": 34.709,
+    "shift_lr_px": 0.017,
+    "psnr_vs_area_real": 34.616,
     "psnr_vs_area_sensor": 33.002,
-    "sha256": "176462301549c3491b10e05998931021b1420ad2157a59f740f441f44172f72d"
+    "sha256": "8d4aacd4bb1c85ddff7be365357c412e29026b4b050330e4297358400e8974f0"
    }
   },
   {
@@ -1045,23 +1181,27 @@
     "BAND_B"
    ],
    "footprint": [
-    603342.896,
-    3499156.494,
-    603842.773,
-    3498656.616
+    603342.946,
+    3499156.744,
+    603842.823,
+    3498656.866
+   ],
+   "offset_applied_hr_px": [
+    -0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.3525,
    "x4": {
-    "shift_lr_px": 0.059,
-    "psnr_vs_area_real": 30.055,
+    "shift_lr_px": 0.133,
+    "psnr_vs_area_real": 31.342,
     "psnr_vs_area_sensor": 32.555,
-    "sha256": "e6b2388f3761fd19607f2fb82c7ae2f8834c321bf7387455da817384d2ef93bc"
+    "sha256": "2370ddab974ae811dfa6651f7ea9b7769801f9ab6c488764926b7dea9f7947b2"
    },
    "x10": {
-    "shift_lr_px": 0.013,
-    "psnr_vs_area_real": 34.078,
+    "shift_lr_px": 0.035,
+    "psnr_vs_area_real": 34.305,
     "psnr_vs_area_sensor": 30.675,
-    "sha256": "2407236ea4766978b7aface1b167acdb033dfd21113ddc1bbb3d62436481d9db"
+    "sha256": "35094e60ffa77ce683ad7651ddae419e28c2517192db215b1aebb09437e3f026"
    }
   },
   {
@@ -1075,23 +1215,27 @@
     "BAND_B"
    ],
    "footprint": [
-    600343.628,
-    3496157.227,
-    600843.506,
-    3495657.349
+    600343.678,
+    3496157.477,
+    600843.556,
+    3495657.599
+   ],
+   "offset_applied_hr_px": [
+    -0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.3525,
    "x4": {
-    "shift_lr_px": 0.064,
-    "psnr_vs_area_real": 28.247,
+    "shift_lr_px": 0.138,
+    "psnr_vs_area_real": 29.22,
     "psnr_vs_area_sensor": 34.058,
-    "sha256": "2604f17a6e1214d565d74c9f2cff83738d8d108e384639b03c21ee2e3141a631"
+    "sha256": "77d176ef57adf23008cf33af9e4abe80edc00116c5d55f24a0f2628e3d2f9bf6"
    },
    "x10": {
-    "shift_lr_px": 0.049,
-    "psnr_vs_area_real": 30.379,
+    "shift_lr_px": 0.042,
+    "psnr_vs_area_real": 30.591,
     "psnr_vs_area_sensor": 31.792,
-    "sha256": "c6d4c1a0ca8b8a5ed7393ade4c4ca283a94f1169c9eed8ef9d75a6418b748acd"
+    "sha256": "603d3113e9580fb59036a1cb10fb8ea74bd8d2260601dfdc7fbffa72cf4eec3d"
    }
   },
   {
@@ -1105,23 +1249,27 @@
     "BAND_B"
    ],
    "footprint": [
-    603842.773,
-    3498656.616,
-    604342.651,
-    3498156.738
+    603842.823,
+    3498656.866,
+    604342.701,
+    3498156.988
+   ],
+   "offset_applied_hr_px": [
+    -0.1,
+    0.5
    ],
    "ms_native_gsd_m": 1.3525,
    "x4": {
-    "shift_lr_px": 0.077,
-    "psnr_vs_area_real": 30.405,
+    "shift_lr_px": 0.164,
+    "psnr_vs_area_real": 31.871,
     "psnr_vs_area_sensor": 33.918,
-    "sha256": "896dcb9c21bdfc92ae39a53241dd7e6d6b65f4544445d953cc03b8ba83cb7414"
+    "sha256": "c8753c17516f9c99bb616dea02e340597d92603f5b98904dabfe6e4009a7533a"
    },
    "x10": {
-    "shift_lr_px": 0.026,
-    "psnr_vs_area_real": 34.226,
+    "shift_lr_px": 0.066,
+    "psnr_vs_area_real": 34.53,
     "psnr_vs_area_sensor": 31.301,
-    "sha256": "fc9fb56a06d575d3575b33d62419139b3474ed8fba6a47fe2cb54640ae6812a6"
+    "sha256": "b3579fac3d14295eff69d1bfcc4377082ed8d735388ca2bbb4c31e40d62e3c87"
    }
   },
   {
@@ -1135,23 +1283,27 @@
     "BAND_B"
    ],
    "footprint": [
-    598842.773,
-    3495156.25,
-    599342.651,
-    3494656.372
+    598842.798,
+    3495156.425,
+    599342.676,
+    3494656.547
+   ],
+   "offset_applied_hr_px": [
+    -0.05,
+    0.35
    ],
    "ms_native_gsd_m": 1.678,
    "x4": {
-    "shift_lr_px": 0.039,
-    "psnr_vs_area_real": 30.945,
+    "shift_lr_px": 0.05,
+    "psnr_vs_area_real": 30.399,
     "psnr_vs_area_sensor": 33.068,
-    "sha256": "d04d71143cd66776851b2fa184904542fb417b905b2b360b5988ec374381480d"
+    "sha256": "336f67ec9f1378a70bd2d40a4c0c8a112fa0fddd7cee30f73fd0d85329301233"
    },
    "x10": {
-    "shift_lr_px": 0.041,
-    "psnr_vs_area_real": 34.744,
+    "shift_lr_px": 0.007,
+    "psnr_vs_area_real": 34.465,
     "psnr_vs_area_sensor": 29.494,
-    "sha256": "1f5fdcc35de39c4a015b49eb96c61a85dd0222170814585144303587d2e90a0c"
+    "sha256": "f84569ef7505b323e03c392f974c4612ce260170da1371b8d8b7fa0d973bb2b9"
    }
   },
   {
@@ -1165,23 +1317,27 @@
     "BAND_B"
    ],
    "footprint": [
-    594843.75,
-    3492656.86,
-    595343.628,
-    3492156.982
+    594843.775,
+    3492657.035,
+    595343.653,
+    3492157.157
+   ],
+   "offset_applied_hr_px": [
+    -0.05,
+    0.35
    ],
    "ms_native_gsd_m": 1.678,
    "x4": {
-    "shift_lr_px": 0.023,
-    "psnr_vs_area_real": 28.693,
+    "shift_lr_px": 0.073,
+    "psnr_vs_area_real": 28.876,
     "psnr_vs_area_sensor": 34.727,
-    "sha256": "e7788674d4c30e62ed89de410b67435101d54acf1ed2f68c9fbf75f021ee5c00"
+    "sha256": "6a98ee25218706dd4075a84d72e2fe8f7f2d76c39e10aa68dea2e90f3f0b043f"
    },
    "x10": {
-    "shift_lr_px": 0.034,
-    "psnr_vs_area_real": 30.451,
+    "shift_lr_px": 0.037,
+    "psnr_vs_area_real": 30.486,
     "psnr_vs_area_sensor": 33.412,
-    "sha256": "63341e4b36af6777361c82aa0462dd41326156d70d9340fcadc45bddeef4052d"
+    "sha256": "8b046083e65164db0fd3e11de1aa126971af2a01bef39bede675a27f755ab626"
    }
   },
   {
@@ -1195,23 +1351,27 @@
     "BAND_B"
    ],
    "footprint": [
-    606843.262,
-    3495156.25,
-    607343.14,
-    3494656.372
+    606843.387,
+    3495156.538,
+    607343.265,
+    3494656.66
+   ],
+   "offset_applied_hr_px": [
+    -0.25,
+    0.575
    ],
    "ms_native_gsd_m": 1.4285,
    "x4": {
-    "shift_lr_px": 0.082,
-    "psnr_vs_area_real": 31.264,
+    "shift_lr_px": 0.17,
+    "psnr_vs_area_real": 32.093,
     "psnr_vs_area_sensor": 36.002,
-    "sha256": "8e24a3a0c8044fd0334d0005e399447c3fbada179e60c55c2928eae45260f735"
+    "sha256": "037ce86d27fd42a47e370e4e296b642de219f3813d562309e3dfb5c41616e871"
    },
    "x10": {
-    "shift_lr_px": 0.028,
-    "psnr_vs_area_real": 34.18,
+    "shift_lr_px": 0.033,
+    "psnr_vs_area_real": 34.333,
     "psnr_vs_area_sensor": 33.77,
-    "sha256": "872bc19178c5e4a83c64e9a001adc6fd15e22c27050037ff203394fe89ba3104"
+    "sha256": "31e102ef99de2e855189a5d1a2da0735a93498af12b182bc5a171cf1da2ac959"
    }
   },
   {
@@ -1225,23 +1385,27 @@
     "BAND_B"
    ],
    "footprint": [
-    608342.896,
-    3495156.25,
-    608842.773,
-    3494656.372
+    608343.021,
+    3495156.538,
+    608842.898,
+    3494656.66
+   ],
+   "offset_applied_hr_px": [
+    -0.25,
+    0.575
    ],
    "ms_native_gsd_m": 1.4285,
    "x4": {
-    "shift_lr_px": 0.099,
-    "psnr_vs_area_real": 30.611,
+    "shift_lr_px": 0.193,
+    "psnr_vs_area_real": 32.118,
     "psnr_vs_area_sensor": 34.238,
-    "sha256": "9a36a798c2312eb816835ac69242fd00db72fd8333dd644186e95e67be3fb45f"
+    "sha256": "d11b714d9413056e2d0b1777b8b00a06db78fc8a9c6dd22df6c8c64811f75a7f"
    },
    "x10": {
-    "shift_lr_px": 0.034,
-    "psnr_vs_area_real": 34.9,
+    "shift_lr_px": 0.017,
+    "psnr_vs_area_real": 35.401,
     "psnr_vs_area_sensor": 31.667,
-    "sha256": "d2ebdd3ca107c0c9b1038238743a6f92c842d57b7738e6ff4d74ffba70eae966"
+    "sha256": "19b82433741692ce43d6392fea30a55a70d2cf9dfc194be150542ca4909d2a04"
    }
   },
   {
@@ -1255,23 +1419,27 @@
     "BAND_B"
    ],
    "footprint": [
-    609342.651,
-    3494656.372,
-    609842.529,
-    3494156.494
+    609342.776,
+    3494656.66,
+    609842.654,
+    3494156.782
+   ],
+   "offset_applied_hr_px": [
+    -0.25,
+    0.575
    ],
    "ms_native_gsd_m": 1.4285,
    "x4": {
-    "shift_lr_px": 0.084,
-    "psnr_vs_area_real": 31.43,
+    "shift_lr_px": 0.174,
+    "psnr_vs_area_real": 32.691,
     "psnr_vs_area_sensor": 35.241,
-    "sha256": "3a435c6500454f7d0baab94fb493abd604b6131b46f4136517464ee5048a438e"
+    "sha256": "b19d3d2c4cdc39e6293663e707c138811573e08c5070ad143458ce605b0a11ab"
    },
    "x10": {
-    "shift_lr_px": 0.052,
-    "psnr_vs_area_real": 35.761,
+    "shift_lr_px": 0.1,
+    "psnr_vs_area_real": 36.055,
     "psnr_vs_area_sensor": 33.031,
-    "sha256": "dd0ea2aa9777bd27f29c6df2d776172efad2328e72e1aa213bbfd94fb6b5c94b"
+    "sha256": "918297aecb1df127e886b00769cf3622c5497128f3edecfc8010bcdc027cc371"
    }
   },
   {
@@ -1285,23 +1453,27 @@
     "BAND_B"
    ],
    "footprint": [
-    590343.628,
-    3505657.349,
-    590843.506,
-    3505157.471
+    590343.665,
+    3505657.611,
+    590843.543,
+    3505157.733
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3419,
    "x4": {
-    "shift_lr_px": 0.069,
-    "psnr_vs_area_real": 31.52,
+    "shift_lr_px": 0.098,
+    "psnr_vs_area_real": 31.501,
     "psnr_vs_area_sensor": 34.03,
-    "sha256": "34c6e155eca64d0c2fd5ea1461a7eedf84ffaa00f59c3103149aca5a29e8eeeb"
+    "sha256": "35d976d285bed3f5eabddf8c7aed20759c1c98efbbc42cde5069d4a860929540"
    },
    "x10": {
-    "shift_lr_px": 0.084,
-    "psnr_vs_area_real": 33.513,
+    "shift_lr_px": 0.046,
+    "psnr_vs_area_real": 33.543,
     "psnr_vs_area_sensor": 31.57,
-    "sha256": "b4b9e3ddead4a4428e88ef5cce60a3c86ad0df1611e42df88fa3c8abc0cf1368"
+    "sha256": "92efec39d5a1a7d94085624c505a8c395ab7d0d9e39fa46e8f6443172cd095c9"
    }
   },
   {
@@ -1315,23 +1487,27 @@
     "BAND_B"
    ],
    "footprint": [
-    589843.75,
-    3505657.349,
-    590343.628,
-    3505157.471
+    589843.787,
+    3505657.611,
+    590343.665,
+    3505157.733
+   ],
+   "offset_applied_hr_px": [
+    -0.075,
+    0.525
    ],
    "ms_native_gsd_m": 1.3419,
    "x4": {
-    "shift_lr_px": 0.095,
-    "psnr_vs_area_real": 31.417,
+    "shift_lr_px": 0.144,
+    "psnr_vs_area_real": 31.789,
     "psnr_vs_area_sensor": 34.03,
-    "sha256": "2491373007729aa66be213b39cef39fa435a9ef67beca98f244629629d46f978"
+    "sha256": "32e26640e6ea0be3dbab1c36efaf3d7fc4e7f4c71ea414fd6febd588a753e0d3"
    },
    "x10": {
-    "shift_lr_px": 0.015,
-    "psnr_vs_area_real": 33.825,
+    "shift_lr_px": 0.027,
+    "psnr_vs_area_real": 33.92,
     "psnr_vs_area_sensor": 31.68,
-    "sha256": "11b5ba303eb10bc1781e794b6709d55bc83046f7c293258a66343b52cdb99b83"
+    "sha256": "5e41c084e6c0f9856e89ffff6cd71808c94d7de8a52ca44c0e67c21c63c845d5"
    }
   }
  ]

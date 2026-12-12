@@ -11,6 +11,8 @@ operational or commercial use.
 | [Maxar Open Data Program](https://www.maxar.com/open-data) (`s3://maxar-opendata`) | test, val and train tiles | CC BY-NC 4.0 |
 | [OpenAerialMap](https://openaerialmap.org), Maxar image of Beirut, 2020-06-09 | the `beirut` test split | CC BY-NC 4.0 |
 | [OpenAerialMap](https://openaerialmap.org) drone and aerial mosaics (item ids in `satsr/manifests/fine.json`) | phase-2 ground truth at 0.05 m | CC BY 4.0 per item; each tile's licence and provider are in the manifest |
+| [ICGC orto-local](https://datacloud.icgc.cat/datacloud/orto-local/tif_unzip/), 10 cm orthophotos of Catalan towns (files in `satsr/manifests/train2.json`) | phase-2 training tiles | CC BY 4.0 (Institut Cartogràfic i Geològic de Catalunya) |
+| [NOAA Emergency Response Imagery](https://noaa-eri-pds.s3.amazonaws.com/) (files in `satsr/manifests/realfine.json`) | phase-2 real-pair references | public domain (U.S. government work) |
 
 Both are non-commercial licences. A model trained on these tiles inherits
 that restriction for anything derived from the data; for an operational

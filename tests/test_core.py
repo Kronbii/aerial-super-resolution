@@ -225,3 +225,47 @@ def test_to_grid_keeps_a_flat_image_flat():
 
 def test_utm_zone():
     assert utm_epsg(35.5, 33.9) == 32636 and utm_epsg(-3.5, 36.7) == 32630
+
+
+# --- phase-2 real pairs and fidelity measures ---
+
+from satsr import fidelity, realfine  # noqa: E402
+
+
+def test_ncc_offset_finds_a_subpixel_shift():
+    rng = np.random.default_rng(3)
+    big = cv2.GaussianBlur(rng.random((140, 140)).astype(np.float32), (0, 0), 2.0)
+    m = np.float32([[1, 0, -10.3], [0, 1, -7.6]])               # template = big moved by (-10.3, -7.6)
+    tpl = cv2.warpAffine(big, m, (100, 100), flags=cv2.INTER_CUBIC)
+    dx, dy, peak = realfine.ncc_offset(tpl, big)
+    assert abs(dx - 10.3) < 0.15 and abs(dy - 7.6) < 0.15 and peak > 0.95
+
+
+def test_colour_lut_maps_one_distribution_onto_another():
+    src = RNG.integers(0, 128, (64, 64, 3), dtype=np.uint8)
+    ref = (src.astype(np.int32) * 2).clip(0, 255).astype(np.uint8)
+    out = realfine.apply_lut(src, realfine.colour_lut(src, ref))
+    assert np.abs(out.astype(int) - ref.astype(int)).mean() < 2
+
+
+def test_fidelity_scores_identity_and_blur():
+    img = cv2.resize(rand_img(60, 60), (240, 240), interpolation=cv2.INTER_CUBIC)
+    assert fidelity.sharpness_ratio(img, img) == pytest.approx(1.0)
+    assert fidelity.invented_lost(img, img) == (0.0, 0.0)
+    soft = cv2.GaussianBlur(img, (0, 0), 3)
+    assert fidelity.sharpness_ratio(soft, img) < 0.6
+    inv, lost = fidelity.invented_lost(soft, img)
+    assert lost > 20 and inv < lost
+
+
+def test_cluster_ci_counts_clusters_not_tiles():
+    many = {"a": [1.0] * 50, "b": [-1.0] * 50}
+    m, lo, hi, k = fidelity.cluster_ci(many)
+    assert k == 2 and m == pytest.approx(0.0) and lo <= -0.99 and hi >= 0.99
+
+
+def test_calibration_recovers_a_known_blur():
+    from satsr import calibrate
+    ref = cv2.resize(rand_img(80, 80), (400, 400), interpolation=cv2.INTER_CUBIC)
+    lr = np.clip(np.rint(calibrate.shrink(ref, 160, 0.6)), 0, 255).astype(np.uint8)
+    assert abs(calibrate.fit(lr, ref)["sigma"] - 0.6) <= 0.05

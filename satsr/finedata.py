@@ -6,7 +6,8 @@
 Each tile is a 120 m square on the mosaic's UTM grid. Its full-resolution pixels (2-5 cm) are
 read and area-averaged to 0.05 m, so every truth pixel is a mean of measured pixels. Windows
 are chosen per mosaic from a coarse look: fully inside the image, then the most edge-rich
-ones (buildings, roads, vehicles), a fixed number per place, none overlapping another.
+ones (buildings, roads, vehicles), a fixed number per place, at least one tile apart. Each
+tile carries its split: validation places (protocol.FINE["val_places"]) or test.
 """
 
 import argparse
@@ -45,6 +46,14 @@ def utm_epsg(lon: float, lat: float) -> int:
     return (32600 if lat >= 0 else 32700) + int((lon + 180) // 6) + 1
 
 
+def native_m(ds) -> float:
+    """Approximate pixel size in metres (degrees converted at the image's latitude)."""
+    if ds.crs.is_geographic:
+        lat = (ds.bounds.top + ds.bounds.bottom) / 2
+        return abs(ds.res[0]) * 111_320 * np.cos(np.radians(lat))
+    return abs(ds.res[0])
+
+
 def candidates(ds, epsg: int) -> list[tuple[float, float, float]]:
     """(score, x0, y0) of every 120 m window fully inside the image, best first. y0 is the top edge."""
     t = F["tile_m"]
@@ -57,9 +66,20 @@ def candidates(ds, epsg: int) -> list[tuple[float, float, float]]:
         return []
     n = round(t / COARSE_M)
     tr = Affine(COARSE_M, 0, x0, 0, -COARSE_M, y1)
-    with WarpedVRT(ds, crs=f"EPSG:{epsg}", transform=tr, width=nx * n, height=ny * n,
-                   resampling=Resampling.average) as v:
-        img = v.read([1, 2, 3]).transpose(1, 2, 0)
+    # Warp from the overview closest to 1 m, not from the full 2-5 cm image: a large mosaic is
+    # 1-2 GB at full resolution, its overviews a few MB.
+    level = -1
+    for k, of in enumerate(ds.overviews(1)):
+        if native_m(ds) * of <= COARSE_M:
+            level = k
+    src = rasterio.open(ds.name, overview_level=level) if level >= 0 else ds
+    try:
+        with WarpedVRT(src, crs=f"EPSG:{epsg}", transform=tr, width=nx * n, height=ny * n,
+                       resampling=Resampling.average) as v:
+            img = v.read([1, 2, 3]).transpose(1, 2, 0)
+    finally:
+        if src is not ds:
+            src.close()
     valid = img.max(axis=2) > DARK
     edges = cv2.Canny(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY), 60, 120) > 0
     out = []
@@ -118,14 +138,15 @@ def from_item(place: str, item_id: str, want: int, taken: list[tuple[int, float,
         for score, x0, y0 in candidates(ds, epsg):
             if len(out) >= want:
                 break
-            if any(e == epsg and abs(x0 - x) < F["tile_m"] and abs(y0 - y) < F["tile_m"] for e, x, y in taken):
+            gap = F["min_spacing_tiles"] * F["tile_m"]
+            if any(e == epsg and abs(x0 - x) < gap and abs(y0 - y) < gap for e, x, y in taken):
                 continue
             rgb = cut(ds, epsg, x0, y0)
             if rgb is None:
                 continue
             taken.append((epsg, x0, y0))
             out.append(({
-                "place": place, "item_id": item_id, "url": m["uuid"], "title": m.get("title", ""),
+                "place": place, "split": "val" if place in F["val_places"] else "test", "item_id": item_id, "url": m["uuid"], "title": m.get("title", ""),
                 "provider": m.get("provider", ""), "licence": m.get("properties", {}).get("license", ""),
                 "acquired": (m.get("acquisition_start") or "")[:10], "platform": m.get("platform", ""),
                 "native_gsd_m": round(native, 4), "epsg": epsg, "x0": x0, "y0": y0,
@@ -216,8 +237,8 @@ def prune() -> None:
     MANIFEST.write_text(json.dumps(m, indent=1) + "\n")
 
 
-def load(limit: int | None = None) -> list[tuple[dict, np.ndarray]]:
-    tiles = json.loads(MANIFEST.read_text())["tiles"]
+def load(limit: int | None = None, split: str = "test") -> list[tuple[dict, np.ndarray]]:
+    tiles = [t for t in json.loads(MANIFEST.read_text())["tiles"] if t.get("split", "test") == split]
     return [(t, load_tile(OUT / t["file"])) for t in (tiles[:limit] if limit else tiles)]
 
 

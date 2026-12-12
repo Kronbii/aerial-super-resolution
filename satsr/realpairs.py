@@ -49,6 +49,11 @@ SCALES = (4, 10)           # x2 would need 1 m inputs; the MS bands are 1.3-1.7 
 RGB_BANDS = ("BAND_R", "BAND_G", "BAND_B")
 MARGIN = 4                 # MS pixels read around the footprint, for the resampling kernel
 OUT = protocol.DATA_DIR / "realpairs"
+# The multispectral and visual products of one image are offset by up to 0.3 m (NEXT_STEPS.md, E1).
+# satsr/manifests/realpairs_offsets.json holds the offset per image, measured by satsr/align.py
+# (scripts/phase1/measure_offsets.py); building with it moves each footprint so the pair lines up.
+OFFSETS = protocol.MANIFEST_DIR / "realpairs_offsets.json"
+HR_GSD = protocol.HR_GSD_M
 
 
 def asset(item: dict, item_url: str, name: str) -> dict:
@@ -122,15 +127,30 @@ def shift_px(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.hypot(dx, dy))
 
 
+def corrected(box, tile: dict) -> tuple[tuple[float, float, float, float], list[float] | None]:
+    """The footprint moved by the image's measured offset, so the input lines up with the reference.
+    An offset (dx, dy) in HR pixels means the input's content must move right dx and down dy; the
+    footprint (projected metres, north up) therefore moves west by dx and north by dy pixels."""
+    if not OFFSETS.exists():
+        return box, None
+    off = json.loads(OFFSETS.read_text())["images"].get(tile["catalog_id"])
+    if not off:
+        return box, None
+    dx, dy = off["dx"] * HR_GSD, off["dy"] * HR_GSD
+    x0, y0, x1, y1 = box
+    return (x0 - dx, y0 + dy, x1 - dx, y1 + dy), [off["dx"], off["dy"]]
+
+
 def one(split: str, tile: dict) -> dict:
     item = get_json(tile["item"])
     visual, ms = asset(item, tile["item"], "visual"), asset(item, tile["item"], "ms_analytic")
     if visual["href"] != tile["visual"]:
         raise ValueError(f"{tile['file']}: visual asset moved")
-    box = footprint(tile, visual)
+    box, applied = corrected(footprint(tile, visual), tile)
     hr = load_tile(protocol.DATA_DIR / "tiles" / split / tile["file"])
     row = {"file": tile["file"], "event": tile["event"], "platform": tile["platform"],
-           "ms": ms["href"], "ms_bands": RGB_BANDS, "footprint": [round(v, 3) for v in box]}
+           "ms": ms["href"], "ms_bands": RGB_BANDS, "footprint": [round(v, 3) for v in box],
+           "offset_applied_hr_px": applied}
     paths = {s: OUT / split / f"x{s}" / tile["file"] for s in SCALES}
     resume = all(p.exists() for p in paths.values())       # a rerun only measures what is there
     src = None if resume else read_ms(ms, box)

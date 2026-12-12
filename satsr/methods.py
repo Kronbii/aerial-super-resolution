@@ -178,6 +178,28 @@ def _liif(device, fp16):
     return ArbSR("liif", "LIIF, RDN encoder (DIV2K, continuous scale)", load, device, "https://github.com/yinboc/liif")
 
 
+def _phase2(arch: str, label: str):
+    """A model trained by satsr/train2.py: weights/phase2/<arch>_p2.pth, x4 from a 0.5 m input."""
+    def make(device, fp16):
+        path = protocol.WEIGHTS_DIR / "phase2" / f"{arch}_p2.pth"
+
+        def load():
+            sd = torch.load(path, map_location="cpu", weights_only=True)
+            if arch == "imdn":
+                m = IMDN(upscale=4)
+                m.load_state_dict(sd, strict=True)
+                return m
+            from spandrel import ModelLoader
+            from .weights import path_of
+            desc = ModelLoader().load_from_file(path_of({"hat": "hat_x4", "dat": "dat_x4"}[arch]))
+            desc.model.load_state_dict(sd, strict=True)
+            return _Spandrel(desc)
+        loaders = {4: load} if path.exists() else {}
+        return NetSR(f"{arch}_p2", label, "regression CNN" if arch == "imdn" else "regression transformer",
+                     loaders, device=device, fp16=fp16, source="satsr/train2.py", max_tile=0 if arch == "imdn" else 128)
+    return make
+
+
 def tiled_forward(model, x: torch.Tensor, scale: int, tile: int, overlap: int = 16) -> torch.Tensor:
     """Run model over overlapping LR tiles and keep each tile's interior."""
     _, c, h, w = x.shape
@@ -277,6 +299,8 @@ REGISTRY: dict[str, Callable[..., Method]] = {
     "imdn_real": _imdn_tuned("real", "IMDN, fine-tuned on real satellite pairs (this repo)"),
     "imdn_mix": _imdn_tuned("mix", "IMDN, fine-tuned on real pairs + random blur and noise (this repo)"),
     "liif": _liif,
+    "imdn_p2": _phase2("imdn", "IMDN, phase-2 training (Catalan 10 cm, measured blur)"),
+    "hat_p2": _phase2("hat", "HAT, phase-2 training (same data and recipe)"),
     "swinir": _spandrel_method(
         "swinir", "SwinIR-M, classical (DF2K)", "regression transformer",
         {2: "swinir_m_x2", 4: "swinir_m_x4", 8: "swinir_m_x8"}, plans={10: [8]},

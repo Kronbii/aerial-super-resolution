@@ -12,16 +12,43 @@ from pathlib import Path
 import numpy as np
 
 from . import protocol
+from .fidelity import cluster_ci
 
 COLS = [("psnr", "PSNR (dB)", 2), ("ssim", "SSIM", 4), ("lpips", "LPIPS ↓", 4),
         ("ergas", "ERGAS ↓", 2), ("sam", "SAM (°) ↓", 2), ("lr_psnr", "LR-consistency PSNR (dB)", 2)]
 
 
-def paired_gain(row: dict, base: dict, key: str = "psnr") -> tuple[float, float]:
+def image_of(file: str) -> str:
+    """The satellite image (catalog id) a tile comes from; tile files are <n>_<catalog id>_..."""
+    parts = file.split("_")
+    return parts[1] if len(parts) > 2 else file
+
+
+def paired_gain(row: dict, base: dict, key: str = "psnr") -> str:
+    """Gain over base averaged per satellite image, with a 95% interval that resamples images:
+    tiles of one image are not independent (NEXT_STEPS.md, E3). Formatted for a table cell."""
     by_file = {t["file"]: t[key] for t in base["per_tile"]}
-    d = np.array([t[key] - by_file[t["file"]] for t in row["per_tile"] if t["file"] in by_file])
-    half = 1.96 * d.std(ddof=1) / math.sqrt(len(d)) if len(d) > 1 else float("nan")
-    return float(d.mean()), float(half)
+    by: dict[str, list[float]] = {}
+    for t in row["per_tile"]:
+        if t["file"] in by_file and not (math.isnan(t[key]) or math.isnan(by_file[t["file"]])):
+            by.setdefault(image_of(t["file"]), []).append(t[key] - by_file[t["file"]])
+    m, lo, hi, k = cluster_ci(by)
+    nd = 3 if key.startswith("b_") else 2
+    return f"{m:+.{nd}f} [{lo:+.{nd}f}, {hi:+.{nd}f}]"
+
+
+def empty_masks_as_nan(rows: list[dict]) -> None:
+    """Older results scored precision as 1.0 when an output's mask was empty (no buildings at all).
+    Precision is undefined there: set it to NaN (an empty mask has F1 0 and precision 1)."""
+    for r in rows:
+        tiles = r.get("per_tile", [])
+        for t in tiles:
+            if t.get("b_precision") == 1.0 and t.get("b_f1") == 0.0:
+                t["b_precision"] = float("nan")
+        v = [t["b_precision"] for t in tiles if "b_precision" in t]
+        if v:
+            r["mean"]["b_precision"] = float(np.nanmean(v)) if not all(math.isnan(x) for x in v) else float("nan")
+            r["mean"]["empty_tiles"] = int(sum(math.isnan(x) for x in v))
 
 
 DETECTOR_TITLES = {
@@ -34,6 +61,7 @@ def buildings_section(res: dict, label: dict) -> list[str]:
     rows, refs = res.get("buildings") or [], res.get("buildings_reference") or {}
     if not rows or not refs:
         return []
+    empty_masks_as_nan(rows)
     if "kind" in refs:                      # older results: one detector, one reference record
         refs = {"hr": refs}
     b = res["protocol"].get("buildings", protocol.BUILDINGS)
@@ -74,12 +102,13 @@ def buildings_section(res: dict, label: dict) -> list[str]:
                 lines += [f"#### x{s}, {title} (`{deg}`), `{det}` detector", "",
                           "| Method | Mask F1 | Precision | Recall | "
                           + " | ".join(f"Outlined: {cls(c)}" for c in classes)
-                          + " | Invented per km² ↓ | Mask F1 gain vs bicubic (95% CI) |",
+                          + " | Invented per km² ↓ | Mask F1 gain vs bicubic (95% CI, by image) |",
                           "|:---|" + "---:|" * (len(classes) + 5)]
                 for r in sel:
                     m = r["mean"]
-                    gain = "-" if base is None or r is base else "{:+.3f} ± {:.3f}".format(*paired_gain(r, base, "b_f1"))
-                    lines.append(f"| {label.get(r['method'], r['method'])} | {m['b_f1']:.3f} | {m['b_precision']:.3f} | "
+                    gain = "-" if base is None or r is base else paired_gain(r, base, "b_f1")
+                    prec = "-" if math.isnan(m["b_precision"]) else f"{m['b_precision']:.3f}" + (f" ({m['empty_tiles']} empty)" if m.get("empty_tiles") else "")
+                    lines.append(f"| {label.get(r['method'], r['method'])} | {m['b_f1']:.3f} | {prec} | "
                                  f"{m['b_recall']:.3f} | " + " | ".join(f"{m['recall_' + c]:.2f}" for c in classes)
                                  + f" | {m['invented_per_km2']:.1f} | {gain} |")
                 lines.append("")
@@ -121,7 +150,7 @@ def render(res: dict) -> str:
             if not rows:
                 continue
             base = next((r for r in rows if r["method"] == "bicubic"), None)
-            hdr = "| Method | " + " | ".join(c[1] for c in COLS) + " | PSNR gain vs bicubic (95% CI) |"
+            hdr = "| Method | " + " | ".join(c[1] for c in COLS) + " | PSNR gain vs bicubic (95% CI, by image) |"
             lines += [f"### x{s}", "", hdr, "|:---|" + "---:|" * (len(COLS) + 1)]
             for r in rows:
                 cells = []
@@ -131,8 +160,7 @@ def render(res: dict) -> str:
                 if base is None or r is base:
                     gain = "-"
                 else:
-                    g, h = paired_gain(r, base)
-                    gain = f"{g:+.2f} ± {h:.2f}"
+                    gain = paired_gain(r, base)
                 name = label.get(r["method"], r["method"])
                 lines.append(f"| {name} | " + " | ".join(cells) + f" | {gain} |")
             lines.append("")
@@ -152,15 +180,16 @@ def render(res: dict) -> str:
         lines.append("")
 
     events = res["events"]
-    if len(events) > 1:
-        deg = protocol.PRIMARY_DEGRADATION if protocol.PRIMARY_DEGRADATION in degs else degs[0]
-        lines += [f"## PSNR by test event ({deg} degradation, dB)", "",
+    for deg in (degs if len(events) > 1 else []):
+        # Every degradation, real inputs included: a gain can come from one event only (E2).
+        lines += [f"## PSNR by test event ({deg}, dB)", "",
                   "| Scale | Method | " + " | ".join(events) + " |", "|:---:|:---|" + "---:|" * len(events)]
         for r in (r for r in q if r["degradation"] == deg):
             vals = []
             for ev in events:
                 v = [t["psnr"] for t in r["per_tile"] if t["event"] == ev]
-                vals.append(f"{np.mean(v):.2f} (n={len(v)})" if v else "-")
+                imgs = {image_of(t["file"]) for t in r["per_tile"] if t["event"] == ev}
+                vals.append(f"{np.mean(v):.2f} (n={len(v)}, {len(imgs)} images)" if v else "-")
             lines.append(f"| x{r['scale']} | {label.get(r['method'], r['method'])} | " + " | ".join(vals) + " |")
         lines.append("")
 

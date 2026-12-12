@@ -103,7 +103,9 @@ def mask_scores(m: np.ndarray, ref: np.ndarray) -> dict:
     tp = int((m & ref).sum())
     fp = int((m & ~ref).sum())
     fn = int((~m & ref).sum())
-    return {"b_precision": tp / (tp + fp) if tp + fp else 1.0,
+    # Precision is undefined for an empty mask (an output in which nothing looks like a building);
+    # it used to be scored 1.0, which made empty outputs look precise (NEXT_STEPS.md, E7).
+    return {"b_precision": tp / (tp + fp) if tp + fp else float("nan"),
             "b_recall": tp / (tp + fn) if tp + fn else 1.0,
             "b_f1": 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 1.0}
 
@@ -163,8 +165,10 @@ def score(ref: Reference, p_out: np.ndarray, crop: int) -> dict:
 def summarise(per_tile: list[dict]) -> dict:
     out = {}
     for k in ("b_precision", "b_recall", "b_f1"):
-        v = [t[k] for t in per_tile]
-        out[k], out[k + "_std"] = float(np.mean(v)), float(np.std(v))
+        v = np.array([t[k] for t in per_tile], float)
+        ok = v[~np.isnan(v)]
+        out[k], out[k + "_std"] = (float(ok.mean()), float(ok.std())) if len(ok) else (float("nan"), float("nan"))
+    out["empty_tiles"] = int(sum(np.isnan(t["b_precision"]) for t in per_tile))
     for c in CLASSES:
         vis = sum(t[f"visible_{c}"] for t in per_tile)
         out[f"recall_{c}"] = sum(t[f"found_{c}"] for t in per_tile) / vis if vis else float("nan")
