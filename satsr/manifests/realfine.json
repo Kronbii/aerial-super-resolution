@@ -1,0 +1,2638 @@
+{
+ "source": {
+  "satellite": "Maxar Open Data Program, 'visual' product (pan-sharpened RGB, 8-bit); only WorldView-2 and GeoEye-1, whose native resolution is 0.4-0.55 m, so the input is close to a true 0.5 m image",
+  "aerial": "NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB"
+ },
+ "method": "The input is the satellite's 'visual' image area-averaged to 0.5 m on its own UTM grid. Each target\nreference is the aerial image area-averaged onto the same grid at the target pixel size, after the\naerial image is moved onto the satellite image (see protocol.REAL_FINE['registration']) and its colours\nmapped onto the input's. Nothing here looks at any super-resolution output, so tile selection cannot\nfavour a method.",
+ "n": 71,
+ "tiles": [
+  {
+   "offset_m": [
+    -3.885,
+    -2.391
+   ],
+   "ncc": 0.617,
+   "ncc_fine": 0.596,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_05247F00_434700_4007100",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133132230/1030010105247F00",
+   "catalog_id": "1030010105247F00",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.3,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0814415w361245n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1505,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 434700.0,
+   "y0": 4007100.0,
+   "edge_score": 47.0,
+   "sha256": {
+    "input": "86019c196b7cfa35fec8e6c9df178c6a88f5d36268a397d7aadf81b861b0b83e",
+    "ref40": "edb3716563a894b1653aaf280c5fc77895610a52893de98b2fd68649a51b830d",
+    "ref30": "e4bfa094c6b7ec5a98b15807df2b07a75b6981fdea1fa5ffa5a182b6b307a985",
+    "ref20": "b8875e2745b7ddfd2a3455d1a661f5996f8e24c2460626ac83f60f7902f9cb3e"
+   }
+  },
+  {
+   "offset_m": [
+    -0.612,
+    -1.361
+   ],
+   "ncc": 0.786,
+   "ncc_fine": 0.77,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_05247F00_434100_4007040",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133132230/1030010105247F00",
+   "catalog_id": "1030010105247F00",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.3,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0814415w361245n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1505,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 434100.0,
+   "y0": 4007040.0,
+   "edge_score": 44.0,
+   "sha256": {
+    "input": "ba30b35d107665d12587102d53944a25d61158c74c99242c2bddbbf9e09f542a",
+    "ref40": "27f4b0da3e7d083996d7f1452bd5b76ed43306db6eb2cb59a7e466d13c8cfc3c",
+    "ref30": "a45fabbd75e57ece903f4b7b1487381a1000719362e8742a22710c0c0ddb20ec",
+    "ref20": "2e1557a48858ef6349786fbb25f3ea68db453c0ced93d9cdbf63d6b199ffba4d"
+   }
+  },
+  {
+   "offset_m": [
+    -1.831,
+    -1.793
+   ],
+   "ncc": 0.684,
+   "ncc_fine": 0.668,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_05247F00_433980_4006980",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133132230/1030010105247F00",
+   "catalog_id": "1030010105247F00",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.3,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0814415w361245n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1505,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 433980.0,
+   "y0": 4006980.0,
+   "edge_score": 41.0,
+   "sha256": {
+    "input": "83c5418f9ea767742a8815a47fa46de1d4e8cb90536ec4695fa5c86e3c4b9440",
+    "ref40": "7005970259c108aead019b0f009ae417abc28ce232ff9ce58728013eb220d1bb",
+    "ref30": "d7323190e8d7d77d61ce143e2fa5e15503f9b395178ac33b31a749710ec3ebc2",
+    "ref20": "b6eaf3851f14f01ceb1f191356fe9629de175b86864de66d80d78145bec31ec0"
+   }
+  },
+  {
+   "offset_m": [
+    -1.395,
+    -1.16
+   ],
+   "ncc": 0.795,
+   "ncc_fine": 0.78,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_05247F00_434340_4007460",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133132230/1030010105247F00",
+   "catalog_id": "1030010105247F00",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.3,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0814415w361245n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1505,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 434340.0,
+   "y0": 4007460.0,
+   "edge_score": 40.0,
+   "sha256": {
+    "input": "af8150f5b191a55df40a9ffcfcf8e5f06054bbe427d639c2f504e6de974a5535",
+    "ref40": "a18189f86840ff73e61a7e4000ba564f507c1b4a46e2fcbc9b4833b1985e7f30",
+    "ref30": "0279143d4d48ebe1c1343148ea43ed9c065cb86613cb476c7aefe97a0dea9610",
+    "ref20": "85af34310173d5c9a735254871a577b47c8df70934870b867824801cb3480522"
+   }
+  },
+  {
+   "offset_m": [
+    7.377,
+    -2.48
+   ],
+   "ncc": 0.687,
+   "ncc_fine": 0.672,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_05247F00_434640_4006920",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133132230/1030010105247F00",
+   "catalog_id": "1030010105247F00",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.3,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0814415w361245n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1505,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 434640.0,
+   "y0": 4006920.0,
+   "edge_score": 38.0,
+   "sha256": {
+    "input": "d3f0d00e30ff275972c94d0bcca6740d0afb3159ca6239982d4e25a0eae52406",
+    "ref40": "a78fa790abeecfe48c9444334490e7be855fcbdff49742a4c9fa02997212f61b",
+    "ref30": "6675c813d220e4901205f24848f86e8c82633acd125e236d81f006deb3dd3dfe",
+    "ref20": "18c3a962d5ce35743c4f9342dc50fee973ec9d3cf41ae666c023d23102a20d29"
+   }
+  },
+  {
+   "offset_m": [
+    -0.414,
+    -1.201
+   ],
+   "ncc": 0.84,
+   "ncc_fine": 0.825,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_05247F00_433860_4006920",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133132230/1030010105247F00",
+   "catalog_id": "1030010105247F00",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.3,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0814415w361245n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1505,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 433860.0,
+   "y0": 4006920.0,
+   "edge_score": 35.0,
+   "sha256": {
+    "input": "6878028436133f6d57cd35e4e419f315dd6d0738a7550a714c3cf0b4a1496939",
+    "ref40": "ee9ddd9b98c9fc5bc2ce95d7d88e8784c3715a3ff30473f586655335875efb5d",
+    "ref30": "328a25ec7bc0f16b41976586908881df7f72ea7cdb9414ccb045d44a1348dfb3",
+    "ref20": "dda8158c95eb4413fcbaf32ca6c3d861f697ade9c616625aea34bc6b012ff729"
+   }
+  },
+  {
+   "offset_m": [
+    1.505,
+    0.429
+   ],
+   "ncc": 0.723,
+   "ncc_fine": 0.711,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_0630F100_413160_4001340",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133123332/103001010630F100",
+   "catalog_id": "103001010630F100",
+   "platform": "WV02",
+   "gsd": 0.56,
+   "off_nadir": 25.1,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0815830w360945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1508,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 413160.0,
+   "y0": 4001340.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "1aa83ea209613abdca53d4f1cd4d488588d83187969b5782635448cdc1c53f86",
+    "ref40": "88772bf53283dc3777efffea9a414d43f65d9ce3d880df721f24296a2429269e",
+    "ref30": "7e56247e1fa46f7dc5fe7091a8482306b62113202389b80d0b89a19e8abc3d9f",
+    "ref20": "09bf46423a20a3c5a62a7faf52c19cd2d597f98bb4fc4352ba77a4e3c5e861a5"
+   }
+  },
+  {
+   "offset_m": [
+    3.188,
+    0.255
+   ],
+   "ncc": 0.739,
+   "ncc_fine": 0.73,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_0630F100_413280_4001340",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133123332/103001010630F100",
+   "catalog_id": "103001010630F100",
+   "platform": "WV02",
+   "gsd": 0.56,
+   "off_nadir": 25.1,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0815830w360945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1508,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 413280.0,
+   "y0": 4001340.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "4686fa57579b153fad98cf8706a123b543ec7fe55f907fee6732657931df6a20",
+    "ref40": "6fa943895dba34634f2842c3e89ada8f3fef687bfd03577d5deec393eebb8299",
+    "ref30": "0c700689ff7d06c280877b9223cf9e83fd9815b705ab947655f1b72ad5fcafd4",
+    "ref20": "8c9c56e8e1f404306cf6dc0199a88cbb4519e6bb192722ebb230dd7a42aa3921"
+   }
+  },
+  {
+   "offset_m": [
+    -1.362,
+    -0.653
+   ],
+   "ncc": 0.794,
+   "ncc_fine": 0.784,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_0630F100_412620_4001760",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133123332/103001010630F100",
+   "catalog_id": "103001010630F100",
+   "platform": "WV02",
+   "gsd": 0.56,
+   "off_nadir": 25.1,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0815830w360945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1508,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 412620.0,
+   "y0": 4001760.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "708b1813d238738779210b78e53875bd8424d1c80b07be9c0b8afc85f06eed98",
+    "ref40": "0609475f7488eeffedc3bf151b694344bbbcf89c05363c7c2713ad156f1f8540",
+    "ref30": "39e89221b859d1ce6c288d9008909271caab5559762d798896ff85cbbf12b99d",
+    "ref20": "3f92dc30a4c28a8e3c9c5a95d678b2aad8547099cb71d82eabcb217bf7b71754"
+   }
+  },
+  {
+   "offset_m": [
+    -0.449,
+    0.062
+   ],
+   "ncc": 0.745,
+   "ncc_fine": 0.729,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_0630F100_412380_4001640",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133123332/103001010630F100",
+   "catalog_id": "103001010630F100",
+   "platform": "WV02",
+   "gsd": 0.56,
+   "off_nadir": 25.1,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0815830w360945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1508,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 412380.0,
+   "y0": 4001640.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "7d1001720d9474c33c8dca9b5645f597edc51aeb4c4e7372971843e0b9db54ed",
+    "ref40": "21dc5246b794bcc7fd5b76ebedd0a7e5655b56c3f5e2ef2ab0f0c94c506a94a1",
+    "ref30": "487b36f4609726361635055796f4a0c8c70310060b468ac0219a73dbe34a60fb",
+    "ref20": "d36137bfd390989b3217116afd587cdb9b9c1ca47a1677925b6c0fc7644394f1"
+   }
+  },
+  {
+   "offset_m": [
+    -1.805,
+    0.914
+   ],
+   "ncc": 0.642,
+   "ncc_fine": 0.622,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_0630F100_408840_3990120",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301103/103001010630F100",
+   "catalog_id": "103001010630F100",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 25.7,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820045w360345n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 408840.0,
+   "y0": 3990120.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "1be4a0c8c69fa374c6f96b85f7444a95054df5b5fe78142977815824939cf6d5",
+    "ref40": "6fd570c713386c9996b88d7f827554402ab1743fa892d55ac9ff78343089f73e",
+    "ref30": "11262bf88b0bcc31b80b59b4bb68e82825c49fc442d834463fbc7a2ac53c3a0c",
+    "ref20": "59650f84ed5b289d84336c3b345c48cf2d4796eb190c3716c36e1124ddb2f6ef"
+   }
+  },
+  {
+   "offset_m": [
+    -1.373,
+    2.012
+   ],
+   "ncc": 0.738,
+   "ncc_fine": 0.724,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_0630F100_409860_3992160",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301103/103001010630F100",
+   "catalog_id": "103001010630F100",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 25.7,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820045w360430n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 409860.0,
+   "y0": 3992160.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "884fa47a5bbbe599224f15514ef86971cdef7333e7732611c0e11cf4d95bdc70",
+    "ref40": "14ee38f20fb529ab4dbd849ffbbb6629f010d1890cab464051e4c7425de98bf9",
+    "ref30": "3d5dc3f0f8e15c147c248f77db1803c628886cdbe7e202e46031130b9203b3c9",
+    "ref20": "5dfc5234d97cf367515eb23d63a0df61bbb5a3feeb0eb8d0399bbe3af48c4d96"
+   }
+  },
+  {
+   "offset_m": [
+    1.338,
+    1.613
+   ],
+   "ncc": 0.739,
+   "ncc_fine": 0.719,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06516200_384000_3943500",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133303022/1030010106516200",
+   "catalog_id": "1030010106516200",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.5,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0821715w353815n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1512,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 384000.0,
+   "y0": 3943500.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "d4477ade37ceb427be77216e23060e30ae67af140a6825e8b3481d5803632c88",
+    "ref40": "9a143c0638c05d1a8c6f25b1eff9ddaff21b8069ae72ba69fd035d65a5672f57",
+    "ref30": "ea57dd972e195a759404cede9522284c97aac8a8a00f0ae20d7cbcf3b2e5f3e2",
+    "ref20": "c3c52a9bc0215d5a8134f6ddb241b1c16d0aa4692654fe7c707384ea86c592a8"
+   }
+  },
+  {
+   "offset_m": [
+    -0.233,
+    0.272
+   ],
+   "ncc": 0.753,
+   "ncc_fine": 0.741,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06516200_398760_3946380",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133303031/1030010106516200",
+   "catalog_id": "1030010106516200",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.0,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820730w353945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 398760.0,
+   "y0": 3946380.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "fa528eb4f198bf6e247e10c8a3a81044c560dfcf8e653f1ded083d0e37418849",
+    "ref40": "05fcc04ba98b6f36115a6b32c18f5386a0955e299d54951ebbb7322f3726307c",
+    "ref30": "075d79fc6c2aa0ed7a4849e70762b0354669aa72830a13cf9c5dca28b0663e9c",
+    "ref20": "b74683674623ebf494636b360007621b13c46b0dda6eb6fea8c4b79f4bf3d243"
+   }
+  },
+  {
+   "offset_m": [
+    -0.226,
+    0.171
+   ],
+   "ncc": 0.824,
+   "ncc_fine": 0.815,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06516200_398580_3946500",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133303031/1030010106516200",
+   "catalog_id": "1030010106516200",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.0,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820730w353945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 398580.0,
+   "y0": 3946500.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "1e5609f45b0c5e2f6565a66347b107d911da2bc9208c0f11deea55d44d3e1da8",
+    "ref40": "18da9e01e48b771d1a83ad47e6645915bee8c0a19869f7c737ccdb9ee6e22792",
+    "ref30": "022aa87ef47257e2206b1361a30541718d95e199420fb3505d5889fbc20bcee9",
+    "ref20": "8446da68939c89c965d449bfb08869d0db9566fee6eb2a1d241fa87edef729e5"
+   }
+  },
+  {
+   "offset_m": [
+    0.563,
+    -0.119
+   ],
+   "ncc": 0.85,
+   "ncc_fine": 0.841,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06516200_398520_3946200",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133303031/1030010106516200",
+   "catalog_id": "1030010106516200",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.0,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820730w353945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 398520.0,
+   "y0": 3946200.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "ab70caa0ebc80546f7faee4c8f595e3b738f81f34acff07d5822b8d4e5b046fb",
+    "ref40": "1275921fdf3f7421b8f6fdc707dde8129355f4b50015e95a63e41a1109586410",
+    "ref30": "99be2b55bd9954f06066fc8f6708920f4704d0ff39fe30762b193afaef54591b",
+    "ref20": "9e0d89e3611f06bd4609e27cb608c48f31b0137bb8971d4d11d448dae7fe8998"
+   }
+  },
+  {
+   "offset_m": [
+    1.314,
+    -1.646
+   ],
+   "ncc": 0.677,
+   "ncc_fine": 0.669,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06516200_398040_3946920",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133303031/1030010106516200",
+   "catalog_id": "1030010106516200",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.0,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820815w353945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 398040.0,
+   "y0": 3946920.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "2b82b791bd1207e8e45df59225ae565e4ed5c816b724bd343d93aa46ac4060e2",
+    "ref40": "a70287ea247cac40e5e54c77ba1b2c80528e01ade69d82088cd86daebd92d3a3",
+    "ref30": "e2d3f6dc3a0b21d794716d152fc6fa3de52f57a7fe95cc75d7bcc2dc8cc965c0",
+    "ref20": "ef2012f2bf8304ee7c932ede69965982c1fdfcfd1764e9e167ce6f9268284467"
+   }
+  },
+  {
+   "offset_m": [
+    2.415,
+    -2.88
+   ],
+   "ncc": 0.682,
+   "ncc_fine": 0.676,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06516200_397500_3946560",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133303031/1030010106516200",
+   "catalog_id": "1030010106516200",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.0,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0820815w353945n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 397500.0,
+   "y0": 3946560.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "0d12aa98b965f8a01eecd6c0e24727467d23b3cabe7666c17ef9ec024a8ea3f3",
+    "ref40": "8b68abb00beb3e02691648ba581057d063d124efb94076f276be785638fc881a",
+    "ref30": "5788a6d3118af05a34ada0f4d6cc99cf6348a645a1a255e1601ae9ed10248367",
+    "ref20": "7a69eabe618812928f93f0d4a214254359668c6e396ef69572aee0553a0191cf"
+   }
+  },
+  {
+   "offset_m": [
+    3.264,
+    0.513
+   ],
+   "ncc": 0.67,
+   "ncc_fine": 0.659,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06715D00_278820_3925440",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133212231/1030010106715D00",
+   "catalog_id": "1030010106715D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.2,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0832615w352700n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1527,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 278820.0,
+   "y0": 3925440.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "6d8b38d21a5e3580c57d574b8a47a13a25a8629469e46236c43b3b35f8dffc2f",
+    "ref40": "157ae12af64304fa03bd40784b6b19695a26dec0bbf1e45a4e7aeb1f57a0f78c",
+    "ref30": "a0bab2d579f1e3b9720e6335cf3b1e3994dec0294c4d43cb9b6d3523e0e07a10",
+    "ref20": "996bc51eec78743e00347e885dc8aad75eaa164d613777bd903abb426c756ba1"
+   }
+  },
+  {
+   "offset_m": [
+    2.68,
+    0.453
+   ],
+   "ncc": 0.678,
+   "ncc_fine": 0.667,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06715D00_278760_3923820",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133212233/1030010106715D00",
+   "catalog_id": "1030010106715D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.2,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0832615w352615n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1527,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 278760.0,
+   "y0": 3923820.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "94a6e715ac1326e7b6f6ae3533f71cb2659dde614fc8272d9271b0f67e3d3be2",
+    "ref40": "8fc2da265b3c04cf7951bb6304e5608555769197824db90a5933af49d0337b5d",
+    "ref30": "76f26f9013c623fe9ff196f11bbc9a5bf58a5d357ed679a00febdac17a981688",
+    "ref20": "47631bd869408285854f23911ce386e77a8b1b4cdaf6e0f8117fc58224e2662c"
+   }
+  },
+  {
+   "offset_m": [
+    4.015,
+    0.026
+   ],
+   "ncc": 0.611,
+   "ncc_fine": 0.6,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06715D00_278760_3923700",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133212233/1030010106715D00",
+   "catalog_id": "1030010106715D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.2,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0832615w352615n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1527,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 278760.0,
+   "y0": 3923700.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "925b4d926b5de5d21b5fe277f8f2d27769d7419a1ccfc6b95bbaec4f7aad066c",
+    "ref40": "76febafd97e2d41fa669367d5f81870b3f900c296a86c2bf763e8c65e8791fb0",
+    "ref30": "1df1cfbaf0ad0070c98b0757b0afab3a12c35d022a9fbc1617db94ec1d92e025",
+    "ref20": "3dedd58cf5b64881e08cb492fb30ef883c434167402e756295762acdc56607ff"
+   }
+  },
+  {
+   "offset_m": [
+    1.167,
+    -2.04
+   ],
+   "ncc": 0.617,
+   "ncc_fine": 0.608,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06715D00_277800_3922320",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133212233/1030010106715D00",
+   "catalog_id": "1030010106715D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.2,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0832700w352530n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1527,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 277800.0,
+   "y0": 3922320.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "9d3bf98085a0053f511a244b89589d1de5f7c1643f577aea3aa23303bd281974",
+    "ref40": "1cb2e874844be74f797aef1230ed7bd81eb53cd90214a23937a1f6c0612f8886",
+    "ref30": "ae9588638aea7ad104ae43158f8a0d50c45db3a3eddaeab871317dcd8e17381c",
+    "ref20": "a0e33bc23a48c3ee124d6754dc26e5d34130529e5828a58e8135cb25fe4e0409"
+   }
+  },
+  {
+   "offset_m": [
+    1.836,
+    -2.155
+   ],
+   "ncc": 0.716,
+   "ncc_fine": 0.708,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06715D00_277980_3922200",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133212233/1030010106715D00",
+   "catalog_id": "1030010106715D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.2,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0832700w352530n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1527,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 277980.0,
+   "y0": 3922200.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "00d6b2dc210c61a83923cf9f2f8bc45b239317de7b6d5d163a86f9d350f012b3",
+    "ref40": "0bfad99df573a8eacff9a0fc6b9a31ec5125825ae3b672a61b666bf4e1a4044e",
+    "ref30": "d735e86c0b54ffcd096b855a324fd025042d65bccc8cfcda7d06293e7028bf6c",
+    "ref20": "cf9df4fd3e2c9ffc6d1a3089fabb350d0c862737731e1c756f2cf4fda504f458"
+   }
+  },
+  {
+   "offset_m": [
+    0.079,
+    0.063
+   ],
+   "ncc": 0.767,
+   "ncc_fine": 0.756,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06715D00_278100_3923760",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133212233/1030010106715D00",
+   "catalog_id": "1030010106715D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.2,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241005a_RGB/20241005aC0832700w352615n.tif",
+   "aerial_date": "2024-10-05",
+   "aerial_gsd_m": 0.1527,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 278100.0,
+   "y0": 3923760.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "4b28f1a54b7a400d20bddc8cc7310c5cbeb70cfd25a4a647fcd39669f2bd1cfa",
+    "ref40": "8ae7c801d81b06b5ad578540dd65cf87ef9bea467a25fd2405098f709b455e60",
+    "ref30": "938630ef23717f3490e5d14c30b82cd9cc23240a3f2d747185138216f60ceb4f",
+    "ref20": "e251a7064e46bf6c8805d54e69391ab3522233af63d05d7c4c97cf078c8baf4e"
+   }
+  },
+  {
+   "offset_m": [
+    0.84,
+    -0.071
+   ],
+   "ncc": 0.647,
+   "ncc_fine": 0.636,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06951900_394020_3986520",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301030/1030010106951900",
+   "catalog_id": "1030010106951900",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.8,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/20241007aC0821115w360130n.tif",
+   "aerial_date": "2024-10-07",
+   "aerial_gsd_m": 0.1511,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 394020.0,
+   "y0": 3986520.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "bcc345a7edf0dd27da1eaad57650e0d829bbb79d1e1f31e76c31fa0cf722083a",
+    "ref40": "096428a6e8197a8f391e2321a72849dba59a387493a7740e3b5b802843d9cd14",
+    "ref30": "2b1587a2b5b1706b3d2d4993db3696408d3de6b760dd60c9aa9be217cebc89c9",
+    "ref20": "a289d568b1517089255820535df89c2dad6b587d07e6e4173de5e7102a587c9b"
+   }
+  },
+  {
+   "offset_m": [
+    1.599,
+    -1.04
+   ],
+   "ncc": 0.653,
+   "ncc_fine": 0.64,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06951900_392400_3986460",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301030/1030010106951900",
+   "catalog_id": "1030010106951900",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.8,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/20241007aC0821200w360130n.tif",
+   "aerial_date": "2024-10-07",
+   "aerial_gsd_m": 0.1511,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 392400.0,
+   "y0": 3986460.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "b47dcc00f1a104d57ec2c2cff61bf8e1f833b2be5d1644b985bfaf4ede9156ed",
+    "ref40": "36af91cd678fef95159402875f891225edae1baa25bfcc838ec487599b3d0562",
+    "ref30": "4ac4e9678ceb5fd55af8bb545562a628fa23acbd18a70aec92b00f7f121ae4e7",
+    "ref20": "2b81b8bccf35c86720f02c53df87d7daf79ad9c352cdc55ee9a544ec0f634629"
+   }
+  },
+  {
+   "offset_m": [
+    1.818,
+    0.256
+   ],
+   "ncc": 0.754,
+   "ncc_fine": 0.744,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06951900_397980_3986340",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301031/1030010106951900",
+   "catalog_id": "1030010106951900",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.5,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/20241007aC0820815w360130n.tif",
+   "aerial_date": "2024-10-07",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 397980.0,
+   "y0": 3986340.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "71d08a1efa02ad5066bc628c6e6e5140cd4db356d1fbd0fde013e31fea1c0e12",
+    "ref40": "058a8238c5544737c5eaefa0aca672d2fefa00cd019b06e71a46433cb88db41a",
+    "ref30": "2109f440f1381158d758ca92e9adf654ab43f2e1b8a90c029d9397796f635dd5",
+    "ref20": "4162a8b01f3b7112e7fdb4fe87f08f5418ab931ef3c48e79ee540838555cbaf2"
+   }
+  },
+  {
+   "offset_m": [
+    2.835,
+    0.859
+   ],
+   "ncc": 0.601,
+   "ncc_fine": 0.583,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06951900_397740_3986760",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301031/1030010106951900",
+   "catalog_id": "1030010106951900",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.5,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/20241007aC0820815w360130n.tif",
+   "aerial_date": "2024-10-07",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 397740.0,
+   "y0": 3986760.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "c43494f77c3cccd96d4a940f76581ab39ccde33560575867afb4e2fb5c1e2ba8",
+    "ref40": "8a8420edc35b57119bc7ee7b2a1f7fa18208ed3202beeb08aab3a06ec3c0a775",
+    "ref30": "b8033e786f5d6f4beffd6f68598d6429eb42a21fdc94d441ca5bf275f536baf1",
+    "ref20": "660e5defe39797dc1b0294320ae243415b4dee649f8a8e0c97a182e1233e10f9"
+   }
+  },
+  {
+   "offset_m": [
+    -1.168,
+    2.108
+   ],
+   "ncc": 0.629,
+   "ncc_fine": 0.621,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "helene_06951900_398160_3987420",
+   "event": "helene",
+   "split": "test",
+   "item_id": "17/031133301031/1030010106951900",
+   "catalog_id": "1030010106951900",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.5,
+   "satellite_date": "2024-10-05",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/20241007aC0820815w360215n.tif",
+   "aerial_date": "2024-10-07",
+   "aerial_gsd_m": 0.151,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 398160.0,
+   "y0": 3987420.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "df0e01d0d29e2ea730ac7af26d50a36d6d911925bf0dfde3ccc000ce53703448",
+    "ref40": "179794e25558e6656ab600d24b07d87563cd64c3d12fe52d5370eb6eff0e6030",
+    "ref30": "fb0ac8785c5970f1b196b71451c2f105023a2a8c15e4414339879fdea1841ac5",
+    "ref20": "ec8f84fdbdf79dec7dda3425fc540060a88747d748023c7af3352cf610a34d57"
+   }
+  },
+  {
+   "offset_m": [
+    1.648,
+    0.499
+   ],
+   "ncc": 0.739,
+   "ncc_fine": 0.723,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "texas_flood_16430E00_477780_3330300",
+   "event": "texas_flood",
+   "split": "val",
+   "item_id": "14/031313311213/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.7,
+   "satellite_date": "2025-07-08",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300645n.tif",
+   "aerial_date": "2025-07-20",
+   "aerial_gsd_m": 0.1497,
+   "gap_days": 12,
+   "epsg": 32614,
+   "x0": 477780.0,
+   "y0": 3330300.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "399b2bcd1a27c17083601c6dd85e036ac723aaca8fdc042623218a1b98ee904a",
+    "ref40": "81f800b8061ab081ca16612e28dc64d959b66d63969defe4b0a675e829337626",
+    "ref30": "5ffc3601137477654fc19f94a1b6ad8aa89e122455d5e3ed96dc997438fe96ce",
+    "ref20": "78b8a1259ee4daac295e1877b384278b1143bdcb8de62764c15d2378e2d0c7f8"
+   }
+  },
+  {
+   "offset_m": [
+    0.565,
+    1.885
+   ],
+   "ncc": 0.794,
+   "ncc_fine": 0.778,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "texas_flood_16430E00_474960_3330180",
+   "event": "texas_flood",
+   "split": "val",
+   "item_id": "14/031313311213/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.7,
+   "satellite_date": "2025-07-08",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+   "aerial_date": "2025-07-20",
+   "aerial_gsd_m": 0.1498,
+   "gap_days": 12,
+   "epsg": 32614,
+   "x0": 474960.0,
+   "y0": 3330180.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "ef137db6ceb389fb85b247d9e16f96b731c1db5ecf36eacfbd0c2e17d95df492",
+    "ref40": "56313369a06efc0acf58e263c9c004c720dd950c56c18e784dbad80961178a7c",
+    "ref30": "821af1daff057964d94cfa82843c4d140655b07f56e1a13f10caeb17aef0259f",
+    "ref20": "0de173c38e5cc7385721b4b7fea5c37c6fa0e2cd5807d6862f8041fb26e17dd2"
+   }
+  },
+  {
+   "offset_m": [
+    1.083,
+    1.113
+   ],
+   "ncc": 0.649,
+   "ncc_fine": 0.626,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "texas_flood_16430E00_469080_3326400",
+   "event": "texas_flood",
+   "split": "val",
+   "item_id": "14/031313311221/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "satellite_date": "2025-07-08",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300430n.tif",
+   "aerial_date": "2025-07-11",
+   "aerial_gsd_m": 0.1498,
+   "gap_days": 3,
+   "epsg": 32614,
+   "x0": 469080.0,
+   "y0": 3326400.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "b44be6d2c62b1c17acc27b992f4a1061366ea99136b238f12f523fca98b9c169",
+    "ref40": "c49daac48b315613ee9002e7f2f1e955f6fb9ece6e9a0f05d73d6807ca840321",
+    "ref30": "761d1569c0c2cb0a798c3e93f4a1b53704cefb56de3ad19e5c39a346c062fa0f",
+    "ref20": "0c85d78497e16666dda78bcca3628bf5ca98419a663806fb29a0c6cf9227d67f"
+   }
+  },
+  {
+   "offset_m": [
+    2.028,
+    0.292
+   ],
+   "ncc": 0.869,
+   "ncc_fine": 0.858,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "texas_flood_16430E00_469080_3328320",
+   "event": "texas_flood",
+   "split": "val",
+   "item_id": "14/031313311221/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "satellite_date": "2025-07-08",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300515n.tif",
+   "aerial_date": "2025-07-11",
+   "aerial_gsd_m": 0.1498,
+   "gap_days": 3,
+   "epsg": 32614,
+   "x0": 469080.0,
+   "y0": 3328320.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "28478e1c1cff2175f0640818d8f9513a4c5d42d53004d6bfade31821c08e95d2",
+    "ref40": "2ded9c18500b1feb5d18162a47a1c2ce30a08c855afbf6639195c372ae01bb0f",
+    "ref30": "69cdde813d09beb463d9de85f823db1abe2974940e25d207ebbdb81b26af95fd",
+    "ref20": "2aaed34fdbaa52f892d0f162e9d370f62e893871e4adadc013be13d55129cd79"
+   }
+  },
+  {
+   "offset_m": [
+    -6.652,
+    -1.119
+   ],
+   "ncc": 0.664,
+   "ncc_fine": 0.657,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "texas_flood_16430E00_467820_3326280",
+   "event": "texas_flood",
+   "split": "val",
+   "item_id": "14/031313311221/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "satellite_date": "2025-07-08",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300430n.tif",
+   "aerial_date": "2025-07-11",
+   "aerial_gsd_m": 0.1498,
+   "gap_days": 3,
+   "epsg": 32614,
+   "x0": 467820.0,
+   "y0": 3326280.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "ac9ceb25bd92a1e8934e53ba1c5763d150e710d889b773bcd8d46b7ae1a115e0",
+    "ref40": "0823ebc2fd5562642f995d0ad59d8ed093f2bc00fad6a7ea3487419f993a11f6",
+    "ref30": "06c3cb21a715f65d92adef33aec3a93727620fd831feb40606a7cd7355014d21",
+    "ref20": "051d87bc8f454d48b6404cfa338aec74a73380f0ef48a10192c454d6f0250f4a"
+   }
+  },
+  {
+   "offset_m": [
+    1.93,
+    -0.406
+   ],
+   "ncc": 0.624,
+   "ncc_fine": 0.604,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "texas_flood_16430E00_467520_3326460",
+   "event": "texas_flood",
+   "split": "val",
+   "item_id": "14/031313311221/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "satellite_date": "2025-07-08",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300430n.tif",
+   "aerial_date": "2025-07-11",
+   "aerial_gsd_m": 0.1498,
+   "gap_days": 3,
+   "epsg": 32614,
+   "x0": 467520.0,
+   "y0": 3326460.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "5cb2b1ba8ce9113568282c472b3551b457005851557357235474a500cb8a8fd5",
+    "ref40": "f6481a02077198bc479abcfb828c90f63a8be817a8e09f579de437826b90eaed",
+    "ref30": "b0931dc533e409ba98ea84ceaa481f6aef2bb6c82bf93624f57f005358fb9396",
+    "ref20": "6478543dc85bc2cad809e48ee2cee308eb85b3a7a1a03412c05667bf4c225f82"
+   }
+  },
+  {
+   "offset_m": [
+    2.691,
+    -2.384
+   ],
+   "ncc": 0.675,
+   "ncc_fine": 0.661,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0B698000_395040_3782040",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103032/103001010B698000",
+   "catalog_id": "103001010B698000",
+   "platform": "WV02",
+   "gsd": 0.52,
+   "off_nadir": 20.5,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341030n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 395040.0,
+   "y0": 3782040.0,
+   "edge_score": 10.0,
+   "sha256": {
+    "input": "1e5b13e99c502e91c31ed63d43e7909021cda40793c79c60e134078f62a9ca3c",
+    "ref40": "2df690c2c4898ede3fc320739d248c9ffca380b3200b1674ac8dece74bb26ba0",
+    "ref30": "da8ef7c465beef92381cbc9134e43331ba119f4b5d21b58cbfc656ee3cfa1d84",
+    "ref20": "87b1b78f7cdd279baccbf262c3e32a9852e374c1cb705515130632049e1b68cc",
+    "ref10": "ff7f9edee24be6089a8a5c990dd6abb1d9da999dcb63210739554201a6eb1309"
+   }
+  },
+  {
+   "offset_m": [
+    2.592,
+    -3.222
+   ],
+   "ncc": 0.724,
+   "ncc_fine": 0.71,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0B698000_395040_3781800",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103032/103001010B698000",
+   "catalog_id": "103001010B698000",
+   "platform": "WV02",
+   "gsd": 0.52,
+   "off_nadir": 20.5,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341030n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 395040.0,
+   "y0": 3781800.0,
+   "edge_score": 10.0,
+   "sha256": {
+    "input": "e19cd08b483cf9882a10b244bbeb107e2a813c5baf70e97312d0988e082d16ed",
+    "ref40": "6d414b833758a1a4cfefd59e0802a41ad9b0b439c31f4f79c6961d993d03449e",
+    "ref30": "d19b60ddabef6e7faae93a18bc7252649f87128401f7f76a8f01e609c6c18245",
+    "ref20": "b319a7446545ebf262f9d71cb6114dac3ff8a3c2d6694160b674568de82159ac",
+    "ref10": "5d8cbebf01d8fd2494aaffafdd27cb809586f3ba4f0eefe599c834603019be26"
+   }
+  },
+  {
+   "offset_m": [
+    1.681,
+    -3.267
+   ],
+   "ncc": 0.778,
+   "ncc_fine": 0.768,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0B698000_395040_3781620",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103032/103001010B698000",
+   "catalog_id": "103001010B698000",
+   "platform": "WV02",
+   "gsd": 0.52,
+   "off_nadir": 20.5,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341030n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 395040.0,
+   "y0": 3781620.0,
+   "edge_score": 10.0,
+   "sha256": {
+    "input": "bd6f3a6cba6a1eca08a1418624ebfd4d59d69230bd071f2591b6dc2edb7df3d1",
+    "ref40": "c4dd8759131f4989ed666e6cbcb85e72822cfae4d6eb4521d63145978e83b789",
+    "ref30": "ef607a5a3cc7d1e2e91e6991901e5a684f8016ebb8515e30688f78e7c470ec06",
+    "ref20": "c5d1605535416069890a50af1dcea1af0faf98cc51c64dd24a33786b7705c8c9",
+    "ref10": "fda697c0205a863c590603f5360acb388079f27d802a03946e763c5436467285"
+   }
+  },
+  {
+   "offset_m": [
+    -2.184,
+    -0.026
+   ],
+   "ncc": 0.728,
+   "ncc_fine": 0.686,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C12B000_349260_3768060",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102221/103001010C12B000",
+   "catalog_id": "103001010C12B000",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 29.1,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183815w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0758,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 349260.0,
+   "y0": 3768060.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "e4cd916382170899a1446ccd519bbdbda19686940da626091cb411758b4277dd",
+    "ref40": "1a0e4dca136e270226aad188b4d21d424faa61606cdbc553626f228169e17c08",
+    "ref30": "799440b5d710c8a6001e7762fd286dc165450cf18725e769b7eeae4f7fe883b0",
+    "ref20": "893f1813e8bf228caead80f04c6c44873a15452d84ba6e362af3a242149a52ee",
+    "ref10": "fc0b003677707b5884ff8b507541c12f661a5a7bcbb146e183554cf0c3d4b60b"
+   }
+  },
+  {
+   "offset_m": [
+    -1.514,
+    0.074
+   ],
+   "ncc": 0.761,
+   "ncc_fine": 0.724,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C12B000_348540_3767820",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102221/103001010C12B000",
+   "catalog_id": "103001010C12B000",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 29.1,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183900w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0758,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 348540.0,
+   "y0": 3767820.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "e3218912ec441e3e52d040bd1cfe074e4640d225dcc7567aa067908769178e2b",
+    "ref40": "89938e006f602f2f5624f871d59220a297030c4633f9805ecff6a5d3f576250c",
+    "ref30": "dfeea5accca77661406c7e7abbff6676b680485a822c5089501db91268134426",
+    "ref20": "bad4b2da477218c605bef288eefe4ff8c53c3166f1e5a1dfa4114192ad52800f",
+    "ref10": "730f789527b7d8041307d2b2d197fe89d5d6ac7280b4769c3ca73d11ec864e6c"
+   }
+  },
+  {
+   "offset_m": [
+    -2.603,
+    -0.039
+   ],
+   "ncc": 0.691,
+   "ncc_fine": 0.654,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C12B000_348420_3768120",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102221/103001010C12B000",
+   "catalog_id": "103001010C12B000",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 29.1,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183900w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0758,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 348420.0,
+   "y0": 3768120.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "a85e667f299093d2843427493382bec6140a0d1c8a78c8caa279d7f9c3fc34aa",
+    "ref40": "93e7244d1932f5d80bd42d1bbf1af77755d4ea4c61d6d2ff46825360e6f1cbaa",
+    "ref30": "eb3aa0dfa49eca6e1358bfbeb509086d1525c3203f15214c4110d109ae34dfe8",
+    "ref20": "290973b78c1323118592b0f67211b3639d7410e5e80c084ea44415943c53e8b4",
+    "ref10": "5c7a56a112fe7b95cbb8fd1bf99a1b8c9ff74883dd963029355985b22bcbcc2f"
+   }
+  },
+  {
+   "offset_m": [
+    3.126,
+    -1.706
+   ],
+   "ncc": 0.748,
+   "ncc_fine": 0.723,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C360000_394740_3785460",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/103001010C360000",
+   "catalog_id": "103001010C360000",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.0,
+   "satellite_date": "2025-01-14",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 14,
+   "epsg": 32611,
+   "x0": 394740.0,
+   "y0": 3785460.0,
+   "edge_score": 10.0,
+   "sha256": {
+    "input": "0c2db5382b92688c717acba2def02ab25d253d4922c81ec96ac4846b843420ee",
+    "ref40": "d5f06f38e2a5b22bb0a557be22bb490ce4928d755bd3fd0750760a266943dc2c",
+    "ref30": "69e88778a2db85f1e95f490ed4272e2542ddf09fd124c8c950c609d06ad7539d",
+    "ref20": "60ef5e75e86e3e90c02a591cc3271bf835457eaf586f22823983cd03306f00ea",
+    "ref10": "d929a34e2b2d8b1270a10c97fa61806c505d48ed7a0d18e2f8f205f3c28d47f6"
+   }
+  },
+  {
+   "offset_m": [
+    3.17,
+    -1.512
+   ],
+   "ncc": 0.682,
+   "ncc_fine": 0.66,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C360000_394800_3785280",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/103001010C360000",
+   "catalog_id": "103001010C360000",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.0,
+   "satellite_date": "2025-01-14",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 14,
+   "epsg": 32611,
+   "x0": 394800.0,
+   "y0": 3785280.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "f1dc3f9dffafded4ea34d2ed31e45bf1a013c281f54e70d39268ac5e05c3ac75",
+    "ref40": "1ab08db2101e24fbf823e55cb72bd9d83263277c17d9e9ee9d986313b39f1633",
+    "ref30": "c0ba1a785d9acf68642cb3959c709afe6fad7c661c34526aed10e13dd5fc8842",
+    "ref20": "cd8e839846610d2cf22e49c8a37048d6a96ab76457e7f2617847a863ecd48f08",
+    "ref10": "892d36c64be976b52e764ac1017f418e20634de6c9833f89844430cfc94dc326"
+   }
+  },
+  {
+   "offset_m": [
+    3.168,
+    -1.634
+   ],
+   "ncc": 0.687,
+   "ncc_fine": 0.666,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C360000_394680_3785340",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/103001010C360000",
+   "catalog_id": "103001010C360000",
+   "platform": "WV02",
+   "gsd": 0.53,
+   "off_nadir": 21.0,
+   "satellite_date": "2025-01-14",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 14,
+   "epsg": 32611,
+   "x0": 394680.0,
+   "y0": 3785340.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "f7a72b66c132e7776bc14a9a46254873009c0459c0931711d1c2d607f78c3dfb",
+    "ref40": "fb723d9c802f8ff135f4c6573e64af213555d70069ed907cce943076422b8cf8",
+    "ref30": "b4c63ef66a17d39045118440368631c97f7c904fe0170fe374a6417bf6e84b16",
+    "ref20": "c612f2de5c4798d262f59575bb1530828b588def43140888f38fe07ec3bdb760",
+    "ref10": "4dff2101672ad49912644f2b59ccd1fc0fba335398aef999d580dae0dc2c0789"
+   }
+  },
+  {
+   "offset_m": [
+    3.48,
+    -4.026
+   ],
+   "ncc": 0.728,
+   "ncc_fine": 0.705,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C487900_394680_3785700",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/103001010C487900",
+   "catalog_id": "103001010C487900",
+   "platform": "WV02",
+   "gsd": 0.59,
+   "off_nadir": 28.2,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 394680.0,
+   "y0": 3785700.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "9ca654b0f6277a973e4a4dcf426ef49edf47c09014e61f2230ccf7b8c8747ce4",
+    "ref40": "125acb8c3c93a601224b1f9c4edaed093652704de8ff0915e76f9a5fcf9a7c12",
+    "ref30": "f9e3a5a50e6c93692905bc9cace08376dd99d17a7b783d7d52f930053fb4167a",
+    "ref20": "1454875a0b3bcc35a2c679dea55250cbbb7dd7d8fb70c7c63fb7661b00d9e750",
+    "ref10": "fb6d36f2544288647dd4433a5adaf350dd016bef260f01a790d24245146af8f1"
+   }
+  },
+  {
+   "offset_m": [
+    3.77,
+    -3.536
+   ],
+   "ncc": 0.664,
+   "ncc_fine": 0.651,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C487900_394620_3785580",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/103001010C487900",
+   "catalog_id": "103001010C487900",
+   "platform": "WV02",
+   "gsd": 0.59,
+   "off_nadir": 28.2,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 394620.0,
+   "y0": 3785580.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "d3f739ea9d5e459b2e092249805fbd5ff8b249c8753c63e9798111260dd27b08",
+    "ref40": "6e7f2789dedd8874c61bade9ba280eaa6baa33fdfe0ef11bcf22f9e1a883fcd8",
+    "ref30": "bac43cae5ccbddd4fe2d4900f60f3d5b0cd2775f53c44a108c4700cbd6d09dbe",
+    "ref20": "c9fe23a9ff50ab1d1eb7cd16de6a0f9f5d1695bcd1eb509e096f7bbbb44eab0b",
+    "ref10": "067917f2b9a2c29977a297baacd55652119b20fc67f82e6e21eab51f8f987671"
+   }
+  },
+  {
+   "offset_m": [
+    3.629,
+    -3.752
+   ],
+   "ncc": 0.746,
+   "ncc_fine": 0.732,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C487900_394800_3785580",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/103001010C487900",
+   "catalog_id": "103001010C487900",
+   "platform": "WV02",
+   "gsd": 0.59,
+   "off_nadir": 28.2,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 394800.0,
+   "y0": 3785580.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "65829345c71cf9948ccc6126d1bd7da8f970c0441237dd2fbf556624ff812f58",
+    "ref40": "55bab1f5324e89490bcaf6933c48d4d6943aa8cd6bceeb284372434b76909111",
+    "ref30": "528ecc430d8b5feff4e8327ec5f67fb04736aeb5a9053586572a23ed11875f90",
+    "ref20": "3d8f26dc115f08c9fc3d3d9c031eff983b16d5a1493f356561d48fd6c0f8aa2e",
+    "ref10": "ef0e0e1bdf34713f6b23699d2c5def211bcf9a6a383aa0b9fcf86874e7c42c2a"
+   }
+  },
+  {
+   "offset_m": [
+    3.329,
+    -3.93
+   ],
+   "ncc": 0.73,
+   "ncc_fine": 0.711,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C675C00_364800_3766140",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102320/103001010C675C00",
+   "catalog_id": "103001010C675C00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 15.7,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1182830w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 364800.0,
+   "y0": 3766140.0,
+   "edge_score": 14.0,
+   "sha256": {
+    "input": "b25ea415eed5a773415703b09d3b4f1e2702e44a8846c78e2b61de08448069d3",
+    "ref40": "54c4c6624ed294ca592f8537419bb5095c18c5fdda812a9cc515600b2bdc4472",
+    "ref30": "412dea5a73f5b390580eaeacd4258c5381634a49b4e4e98a6e102e614f185408",
+    "ref20": "4112352562616c467a1fc300d6071e676162e473ac9b59ab268b84b52880d07e",
+    "ref10": "15859c53b34a8bc207def7d69daa8fd4a3c390f1b6f5f7150752c3c881138351"
+   }
+  },
+  {
+   "offset_m": [
+    3.315,
+    -1.342
+   ],
+   "ncc": 0.727,
+   "ncc_fine": 0.71,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C675C00_364740_3766920",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102320/103001010C675C00",
+   "catalog_id": "103001010C675C00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 15.7,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1182830w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 364740.0,
+   "y0": 3766920.0,
+   "edge_score": 12.0,
+   "sha256": {
+    "input": "fcdfc8e74da4b8c5ee7b07bb8e20f9cafd60b225114670039d08d3d4d63e7df0",
+    "ref40": "e119d9b451994a8d33059c4b974a4a566aaa4f956a7e5babe670a3a7cca8f47b",
+    "ref30": "d3d7e9d55bcd87c3e7bfe1f0ac20540bc2245b4936903b90caf7d373c8259714",
+    "ref20": "587f61d41839df94994fa9d940d5733a02c2e8dcec5e8d2d6b93f737372172d1",
+    "ref10": "ae17fd96e6f907cff5658f7c6cd757de113f2218f1e631ea88eb0f4f85322978"
+   }
+  },
+  {
+   "offset_m": [
+    2.763,
+    -4.997
+   ],
+   "ncc": 0.695,
+   "ncc_fine": 0.678,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C675C00_364440_3767220",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102320/103001010C675C00",
+   "catalog_id": "103001010C675C00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 15.7,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1182830w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 364440.0,
+   "y0": 3767220.0,
+   "edge_score": 12.0,
+   "sha256": {
+    "input": "660b0b0029a09038b20d3f4d26081d83e06e734a65f26976e38a4400e89ce0f2",
+    "ref40": "378474f84f0c303008e06f26d568d2bbc65305fffc5c49c5a71debb5759ccda0",
+    "ref30": "a6e2d56a1c903cc280918a5dba71f38ea6cb2c943530d5cfc79eea5d4e39fe0d",
+    "ref20": "a6357a8b8ad635d1b33c8dd19acc8164ff9e80481f388daf93a232cd8040a2d4",
+    "ref10": "f285110499a3c9ea203a2716d3b8423dae88618433ce5510a5b430281286af22"
+   }
+  },
+  {
+   "offset_m": [
+    3.44,
+    -1.907
+   ],
+   "ncc": 0.628,
+   "ncc_fine": 0.589,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C7D2D00_349080_3767700",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102221/103001010C7D2D00",
+   "catalog_id": "103001010C7D2D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.0,
+   "satellite_date": "2025-01-14",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183815w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0758,
+   "gap_days": 14,
+   "epsg": 32611,
+   "x0": 349080.0,
+   "y0": 3767700.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "c327cf86839420cdbf8db6bae8fc01e675894b30fd23605459c3bdaabe3c46f5",
+    "ref40": "9f0091c27b5204ebda306970338dde3903085990f03be786e2f1301243147ed1",
+    "ref30": "86811aefdb13366436edba181f1dacb7c98e30e609f69ee7e4b51d0f807164b5",
+    "ref20": "b30cf1e3e101d1069413326de25cfb6d877d9cb597e7bb1196413b1848c91b2c",
+    "ref10": "4ef6350f6df2597713b1d005130c0e6678ba5978f9c395d97f74643582a33b36"
+   }
+  },
+  {
+   "offset_m": [
+    2.862,
+    -0.782
+   ],
+   "ncc": 0.702,
+   "ncc_fine": 0.678,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C7D2D00_349380_3768120",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102221/103001010C7D2D00",
+   "catalog_id": "103001010C7D2D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.0,
+   "satellite_date": "2025-01-14",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183815w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0758,
+   "gap_days": 14,
+   "epsg": 32611,
+   "x0": 349380.0,
+   "y0": 3768120.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "276de1c4e1750e3885abf78eb25494692c940ea07a740a779ee903f6a7c6cea3",
+    "ref40": "88f401e2e4d4637960b8a19b38932177e9609f9e5c9e99c9c14ee70c643c43df",
+    "ref30": "8d5a83009490126108125148cd4ce3dafb9119a29f83b4529c8496e447a48ab0",
+    "ref20": "1a45cd450694e68cca2d37e3234324b2f89a77ce287931e6cb5ab8594a7dbafa",
+    "ref10": "4b5d27c20c53d4e837c68833ce536bc0544425e34e56be66c7199bb1f0ba67b1"
+   }
+  },
+  {
+   "offset_m": [
+    2.579,
+    -0.516
+   ],
+   "ncc": 0.752,
+   "ncc_fine": 0.729,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C7D2D00_348660_3767760",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102221/103001010C7D2D00",
+   "catalog_id": "103001010C7D2D00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.0,
+   "satellite_date": "2025-01-14",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183900w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0758,
+   "gap_days": 14,
+   "epsg": 32611,
+   "x0": 348660.0,
+   "y0": 3767760.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "2cad1167f16665fbf79f877d4582eb144bab6cec016577cf06ba84f59136e586",
+    "ref40": "741352a18dd778005484f295f788ab6b358595e6acdeb62364c07be5a443f39a",
+    "ref30": "310e7d3d28f95673bb3e9f41e38d3b0d8ee9494c5ea72e6e26d075be61e02408",
+    "ref20": "f8499b588710da96f8942b6961fee21d38d8a331acb82f87ec0d4f3cf54fbfbf",
+    "ref10": "514748d65ca4a028e89128788616946c124e1f8006fdcbbc51796f17cbf4c004"
+   }
+  },
+  {
+   "offset_m": [
+    2.406,
+    -3.742
+   ],
+   "ncc": 0.837,
+   "ncc_fine": 0.825,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C7DD700_358980_3767040",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102231/103001010C7DD700",
+   "catalog_id": "103001010C7DD700",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.4,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183215w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 358980.0,
+   "y0": 3767040.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "b0db7a809c3f4a3f80582d9a4cba0ba555b99154962b8eb41c975aa9a9d1ad5b",
+    "ref40": "5f920f03ce05f101a3d288dffb0fa3d99143f46adc9fdb1d4ffdb2b1fefd448c",
+    "ref30": "c646f7055cbbd963dc7a7cc0c153c64b9b2231d1572e38955e656882c64bfa3b",
+    "ref20": "3b067671923fc28d2222f8c257edfbb7552c3584a63ee88eb293eba3fb1f699d",
+    "ref10": "9dd9efd724d1b15e6d0151c5c089ef19e6476c0eef86214b242b42f9a151fe9b"
+   }
+  },
+  {
+   "offset_m": [
+    2.435,
+    -3.619
+   ],
+   "ncc": 0.867,
+   "ncc_fine": 0.837,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C7DD700_358980_3767160",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102231/103001010C7DD700",
+   "catalog_id": "103001010C7DD700",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.4,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183215w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 358980.0,
+   "y0": 3767160.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "d7d08a1cbd5175144f9c9c7a72928206af2d8ebacda7867ea99b0f7a53fba467",
+    "ref40": "a007698728b68b49fb99c553b9f7ee90967e3d0c2b6a303fa93a781150693824",
+    "ref30": "2706f8715fa160f31048475355c3cda98080a86a03d3f16a5123c63133419f1f",
+    "ref20": "7787c9ceb31bbb6e8ff1d17d8144a40175de6ede021a78f0851d87d6728dd514",
+    "ref10": "025a97c9c18e2b1d7b2b91cce60e00798019abe03e7b5cb06bd04aad28301499"
+   }
+  },
+  {
+   "offset_m": [
+    2.267,
+    -3.425
+   ],
+   "ncc": 0.684,
+   "ncc_fine": 0.66,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0C7DD700_358560_3767220",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102231/103001010C7DD700",
+   "catalog_id": "103001010C7DD700",
+   "platform": "WV02",
+   "gsd": 0.55,
+   "off_nadir": 24.4,
+   "satellite_date": "2025-01-19",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183215w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 9,
+   "epsg": 32611,
+   "x0": 358560.0,
+   "y0": 3767220.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "dc22ea0163bd4af84d156c91cf1f4868b7a3e528b8da0e8b981d015f8bcdcc46",
+    "ref40": "e8e4533ab1b3e85defd91922ae792a426a1438e9b1abf078ca955a4c8be218fc",
+    "ref30": "088e7d827e8b4b4d269c959ad0d4ac2faa2d63d230a2eee2a8b8094706eaa1c0",
+    "ref20": "88b4a77639d0649e4bca25521a99b632817a428b2062867b08eb809bf080b5c6",
+    "ref10": "79d79ab11298cd7d9a039dce4af8a137fcbb72ec029d0965ff1f565cc593f7f8"
+   }
+  },
+  {
+   "offset_m": [
+    -1.564,
+    -2.493
+   ],
+   "ncc": 0.7,
+   "ncc_fine": 0.686,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0CD31000_364260_3767040",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102320/103001010CD31000",
+   "catalog_id": "103001010CD31000",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 27.0,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1182830w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 364260.0,
+   "y0": 3767040.0,
+   "edge_score": 12.0,
+   "sha256": {
+    "input": "b8e9e5bcb3b8e2c955726c7f1ecff49bda195663340468f5fcf62f42954f835f",
+    "ref40": "3ec0963ce6ff3e8142bf7f0a178a4276d77b377866cb593f0efaa7316be36641",
+    "ref30": "bde0806c5f4aaa7afccd2113a1c2d9c902b51c4f567876dda6ef23a2f9ada443",
+    "ref20": "22e0c3a710e2040de654d0b8d9582b982d3d7419510f88536d629ddd7847a4e3",
+    "ref10": "6dda21f1e5bc1fb597a68725cc3173a6a8108f1c8040bfb48d3b5a9cbd3fede9"
+   }
+  },
+  {
+   "offset_m": [
+    -2.797,
+    -0.541
+   ],
+   "ncc": 0.665,
+   "ncc_fine": 0.645,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0CD31000_364860_3766260",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102320/103001010CD31000",
+   "catalog_id": "103001010CD31000",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 27.0,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1182830w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 364860.0,
+   "y0": 3766260.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "c3b44fe68f97f18da425fb5d74a3e9e8c4ab00fef9ca28d135cad70a27193792",
+    "ref40": "d2ea5ba414775b505e031116f7eb630597593833342142d444fc58e6d331e8fa",
+    "ref30": "419e0dcf4ecdeb81ac73b513a7a558e1190cd5ca8240d10a69843f95d7ef61bd",
+    "ref20": "843189baa4e16ead486a884f3cfcefe2fcf4d68cf48b9b5c2a528eb24a81a60b",
+    "ref10": "f420698be097fdf9aeecefa40fea2124b926acaa99b06caa6aa72479e174c91e"
+   }
+  },
+  {
+   "offset_m": [
+    -4.042,
+    -3.092
+   ],
+   "ncc": 0.611,
+   "ncc_fine": 0.593,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_0CD31000_363960_3767160",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102320/103001010CD31000",
+   "catalog_id": "103001010CD31000",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 27.0,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1182830w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 363960.0,
+   "y0": 3767160.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "00a8a7fac55f83af54b0284700ae10ff81ffedae0b39f477dff6ffd096bd45c8",
+    "ref40": "6685160baa7d5f1fefa609e874b3b1da79c15f2adbc6c44faf81b2f09c74b1e3",
+    "ref30": "f981da3074f4164359f055fa4abd7d40c7381f2fc93b42f80145c1af4b243276",
+    "ref20": "8dfec0a0e5729f355260069ad7264913a533e67de480132cfcd297852de1625f",
+    "ref10": "3dca66311b303fb33812b57034ea9d34a691452c2944570b6cb774330e57383c"
+   }
+  },
+  {
+   "offset_m": [
+    3.843,
+    1.303
+   ],
+   "ncc": 0.703,
+   "ncc_fine": 0.69,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_40277300_393540_3785100",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/1050010040277300",
+   "catalog_id": "1050010040277300",
+   "platform": "GE01",
+   "gsd": 0.42,
+   "off_nadir": 7.2,
+   "satellite_date": "2025-01-10",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180945w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 18,
+   "epsg": 32611,
+   "x0": 393540.0,
+   "y0": 3785100.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "37ba91b0887ba1d3737323eed0d8e67ffb84d5b5eb1aacc1109fa8696ae7421f",
+    "ref40": "c6eb1bc6fe79c64e09196f581f0b403983c6fa51e435f3c53d79c70951f02054",
+    "ref30": "6a3f19fc3eea4e659f0088d43c9db3ab3926d0edddcc6752ffbaecff4c3e030e",
+    "ref20": "38a34c396d33bc38aa630369973356aa4882398fe8ed425e5ffc4bd836730cd5",
+    "ref10": "2ae2b5212074b64f057ef0fa973b19fb22ccd1f8839ad9a3a156238e80e46548"
+   }
+  },
+  {
+   "offset_m": [
+    3.838,
+    1.626
+   ],
+   "ncc": 0.686,
+   "ncc_fine": 0.666,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_40277300_393240_3785160",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/1050010040277300",
+   "catalog_id": "1050010040277300",
+   "platform": "GE01",
+   "gsd": 0.42,
+   "off_nadir": 7.2,
+   "satellite_date": "2025-01-10",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180945w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 18,
+   "epsg": 32611,
+   "x0": 393240.0,
+   "y0": 3785160.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "ac25861618491305aa2396e7224ed055bf4b9980e5b221c346de438aad1e0ffe",
+    "ref40": "a494d5a94f01e8f2467cef0de53648eef2f6db8f55008014a4d91a862fbe0367",
+    "ref30": "731a7ab26d3790ab0eb0b793e143ac4ab6b5c07eca4aa54892af6d390aadc25b",
+    "ref20": "365c711e508fc4777250ee242b8002e2984050b79e7ada282e50a4501efd5d5f",
+    "ref10": "2fef4cf235b3aa4579564e5f87f3fa14860665c4fb3c31566692bab850c75585"
+   }
+  },
+  {
+   "offset_m": [
+    4.447,
+    2.443
+   ],
+   "ncc": 0.669,
+   "ncc_fine": 0.652,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_40277300_392940_3785040",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/1050010040277300",
+   "catalog_id": "1050010040277300",
+   "platform": "GE01",
+   "gsd": 0.42,
+   "off_nadir": 7.2,
+   "satellite_date": "2025-01-10",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180945w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 18,
+   "epsg": 32611,
+   "x0": 392940.0,
+   "y0": 3785040.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "9396f09d18a7b49338b87eec121aa1a3a45cf982b6cf335116b4bcd246d410a4",
+    "ref40": "48e0d6dde41f96a82aa7042068fbcaa5261c352256e370d8bbb69c83e09d1c43",
+    "ref30": "f77ed5f7eef31ff3b2b068575651ff281a8546463a317d6f8cfdea2f97eb2fda",
+    "ref20": "418f5856ff58ff370bdec0fec4a281ffa6e2eeb5dd6d84354d8b136c987d69fb",
+    "ref10": "c6a85250b34dbde3ca25a021a9235801d6a98edb2cab5e892a32b375110bc43c"
+   }
+  },
+  {
+   "offset_m": [
+    3.445,
+    -1.17
+   ],
+   "ncc": 0.645,
+   "ncc_fine": 0.627,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_40277500_356100_3770940",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102213/1050010040277500",
+   "catalog_id": "1050010040277500",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.2,
+   "satellite_date": "2025-01-10",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183345w340430n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 18,
+   "epsg": 32611,
+   "x0": 356100.0,
+   "y0": 3770940.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "6741ef784782a8abe3422565818f388c64683087b81ae4a4cdbd4937648b6a5a",
+    "ref40": "607f01180f23a95d695ceda7e7b77b92f14abefb9efd6f578cb266e76b8e2ff3",
+    "ref30": "fef6378cc79d8c1974ea5c3b2786da79fb706a9c7d0bc07822976d2ff16f690e",
+    "ref20": "b7a99da54a3db49f37f24da1408df5ae35933fe055f28b1063599fa78c252ec7",
+    "ref10": "f55af5284d9e1a27f7bc715509c05d2c67ca2d3968cefb908a68b5684b586039"
+   }
+  },
+  {
+   "offset_m": [
+    2.817,
+    1.372
+   ],
+   "ncc": 0.623,
+   "ncc_fine": 0.605,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_40277500_356040_3771300",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102213/1050010040277500",
+   "catalog_id": "1050010040277500",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.2,
+   "satellite_date": "2025-01-10",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183345w340430n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 18,
+   "epsg": 32611,
+   "x0": 356040.0,
+   "y0": 3771300.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "f9c2ae4add1a5c4b84b9cae4fae4555c169ded8fcb0e3e6b689a29e82ea21165",
+    "ref40": "42ac92016fa38606ce116bc60344f4bf80c195cc06b71278452af2123dac3f30",
+    "ref30": "30e6b2135d341bc19b4645636ddd110f79ac62cbe552a55ade31b588f66024a5",
+    "ref20": "fc9d8514eb1209023fdeb36c7d8e025296822cacf63abd7aa2294f4c1f796a36",
+    "ref10": "95331cda9087d389759fb6da40a91c0ed0546b69e5f3da78d65b4618916ea57a"
+   }
+  },
+  {
+   "offset_m": [
+    3.175,
+    -0.299
+   ],
+   "ncc": 0.658,
+   "ncc_fine": 0.64,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_40277500_355920_3771240",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311102213/1050010040277500",
+   "catalog_id": "1050010040277500",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.2,
+   "satellite_date": "2025-01-10",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1183345w340430n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0757,
+   "gap_days": 18,
+   "epsg": 32611,
+   "x0": 355920.0,
+   "y0": 3771240.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "41b1a77e15f4de9a3c827be97b3b4c2a157afd96bb236838f5e2ae942c5d5392",
+    "ref40": "594688070b8e0aea9bbab9a89f56eec83a745bd19d0f82c03b6522b5350115d5",
+    "ref30": "00de370c1ef8cf3815cc4456d0bc945035664d19cd8c9338c11f4da5f68f1b8e",
+    "ref20": "3d577dde672db917e2e5d03a50a16515fcf354d0ab68bcbf19f5ea4a10c664ec",
+    "ref10": "accea756b51f65f086b1b5b42dc4c9afa4893fe0749c5168f9afc4260f4682dc"
+   }
+  },
+  {
+   "offset_m": [
+    -4.504,
+    -8.428
+   ],
+   "ncc": 0.751,
+   "ncc_fine": 0.7,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_4042BF00_339060_3767160",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311013331/105001004042BF00",
+   "catalog_id": "105001004042BF00",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.2,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1184500w340215n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0759,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 339060.0,
+   "y0": 3767160.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "4208596e8399c3787cdeb974b5bbdb79129cd407edb07bf2ebc9abb4655a18c7",
+    "ref40": "e0106c32cf25756f7b347d5c71d9efb2db4ec3742d3274d5eee18960c65949c8",
+    "ref30": "b43ffe13febdf3cff9360b32b903f1aec6e299186e524b5e6a040d11e35a5040",
+    "ref20": "4efc23b38058f7bfbb00afecee87d385eb73d247dfacc0f9def4e5d35db92632",
+    "ref10": "b07df37d16aeff7f19fdc5bdf46592543ba96994230a0ae0633269de478b29a1"
+   }
+  },
+  {
+   "offset_m": [
+    -2.18,
+    -3.102
+   ],
+   "ncc": 0.614,
+   "ncc_fine": 0.593,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_4042BF00_339360_3768480",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311013331/105001004042BF00",
+   "catalog_id": "105001004042BF00",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.2,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1184500w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0759,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 339360.0,
+   "y0": 3768480.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "ba6bdf9df89c53eaa12ae8588146e3709c2b7aa12296a6c9e1517fba83eb2923",
+    "ref40": "4cc279bdedca69273a55353ca8b0878e61b9a081acd869559629cce6e6ad1edf",
+    "ref30": "badc390a1c8797fe15ba15cbdad4f47c2df8f5bfd8693d94bb4dc5f93d84595a",
+    "ref20": "9c3c306511b2eba9c0fedbbaf24ca457a4a888b56faefc8929b5d64ca545474c",
+    "ref10": "7c2a1b1c49a72f724e1054fb011cbef2d71f4eb4f2c7ddfdf6658d47c9394621"
+   }
+  },
+  {
+   "offset_m": [
+    -0.705,
+    -1.426
+   ],
+   "ncc": 0.672,
+   "ncc_fine": 0.65,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_4042BF00_339420_3768600",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311013331/105001004042BF00",
+   "catalog_id": "105001004042BF00",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.2,
+   "satellite_date": "2025-01-16",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1184500w340300n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0759,
+   "gap_days": 12,
+   "epsg": 32611,
+   "x0": 339420.0,
+   "y0": 3768600.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "339ac3a00b43bf119b0a25e37d6884cdd905d1e71b243202e69974ec5da6afdf",
+    "ref40": "e6c7dd00fcf7d250f5515a0d49a1d19340e44d851eb5087e4e41d4e3c2c79ce4",
+    "ref30": "888d26c9dee618f40df4acd3c7cd3d6b255961066bff9528ae23fb5155348ee1",
+    "ref20": "66b8ec1ce8f84421d66d5e2d6a4da8fd684f8cd52e29b3726f07f6e1504327c3",
+    "ref10": "b96af6047b6fa045fe32a5f3ff0ee3f6382d044c0207cf03be5888cb90984a2b"
+   }
+  },
+  {
+   "offset_m": [
+    3.116,
+    1.023
+   ],
+   "ncc": 0.812,
+   "ncc_fine": 0.782,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_404AD000_394680_3785220",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/10500100404AD000",
+   "catalog_id": "10500100404AD000",
+   "platform": "GE01",
+   "gsd": 0.5,
+   "off_nadir": 26.8,
+   "satellite_date": "2025-01-18",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 10,
+   "epsg": 32611,
+   "x0": 394680.0,
+   "y0": 3785220.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "3d62cd00fdeff4b8c5b9274d3e21e5a6e083dfb9b28cc2e5cef63b3f4b0f6b9b",
+    "ref40": "7c9089f40d788f7cdce78143f7f836e029314b960db40a2809b63e6e7f37a868",
+    "ref30": "5e9fd751da84d93e032abf87096b7475960f9e604e0c3dc17c38bf112dea7e56",
+    "ref20": "3ff7f06144f34520152b3abfe08280ce59a50b061befaa4dcc6c7ec52ac8f018",
+    "ref10": "5ae2dc560591365a6b607828300f74acd37fd66b7b843f634c899c513c922735"
+   }
+  },
+  {
+   "offset_m": [
+    3.007,
+    1.256
+   ],
+   "ncc": 0.642,
+   "ncc_fine": 0.62,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_404AD000_394620_3785100",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/10500100404AD000",
+   "catalog_id": "10500100404AD000",
+   "platform": "GE01",
+   "gsd": 0.5,
+   "off_nadir": 26.8,
+   "satellite_date": "2025-01-18",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 10,
+   "epsg": 32611,
+   "x0": 394620.0,
+   "y0": 3785100.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "d6a2596d45b98a21aceabf968944fc63d9f49b09e50b84008bb41f0eda7131bf",
+    "ref40": "87c75b69259aee51f996e49420f8f968287f8275ef5f1565bb59ed3102394f46",
+    "ref30": "641962fe43066710831a21bc8901a2a562dd2d059a1c8be477861eb13de07e71",
+    "ref20": "67758e0631e72d7ab3426a88bec09a9cf72a997d98eb9bab21612db1dbf70bc0",
+    "ref10": "73e59ea7fbd3320c4e0c3ffbb9c081e54530f9841472eb7cb8bbecbe336332f2"
+   }
+  },
+  {
+   "offset_m": [
+    3.8,
+    1.124
+   ],
+   "ncc": 0.608,
+   "ncc_fine": 0.593,
+   "targets": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "file": "la_fires_404AD000_395040_3785400",
+   "event": "la_fires",
+   "split": "test",
+   "item_id": "11/031311103030/10500100404AD000",
+   "catalog_id": "10500100404AD000",
+   "platform": "GE01",
+   "gsd": 0.5,
+   "off_nadir": 26.8,
+   "satellite_date": "2025-01-18",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_California_Fires/20250128a_RGB/20250128aC1180900w341245n.tif",
+   "aerial_date": "2025-01-28",
+   "aerial_gsd_m": 0.0755,
+   "gap_days": 10,
+   "epsg": 32611,
+   "x0": 395040.0,
+   "y0": 3785400.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "ca7cc70796be58c4a8acdb67c10581bf34fd872009082b7181c9086ddc784ea7",
+    "ref40": "a7caf805c0279967dbe02f3029897495c66e476a4e65795fdeee7df21c150649",
+    "ref30": "c9df557e43e48ae2fe78efed6aca3f234c2b682ca86fe81f470194951cd76ef1",
+    "ref20": "5aa5e25e160fdad51d2e38d75bbfa6f1bfe3519e1e262405518332781eb04e9a",
+    "ref10": "eb7c7a191e252c60517ed4585ebf7c64ca60e2c323dc6560834f31ee6568aec9"
+   }
+  }
+ ]
+}
