@@ -1,0 +1,128 @@
+{
+ "split": "val",
+ "source": "Microsoft Global ML Building Footprints, CDLA-Permissive-2.0",
+ "method": "python -m satsr.labels --split test",
+ "n": 20,
+ "tiles": [
+  {
+   "file": "00000_1040010030544E00_120000303013_0_8190.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 36,
+   "building_fraction": 0.0222
+  },
+  {
+   "file": "00001_1050010032B2A600_120000303123_11466_13104.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 74,
+   "building_fraction": 0.065
+  },
+  {
+   "file": "00002_1050010032B2A600_120000303123_8190_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 21,
+   "building_fraction": 0.0108
+  },
+  {
+   "file": "00003_104005003ADC5C00_120000321013_1638_3276.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 27,
+   "building_fraction": 0.0237
+  },
+  {
+   "file": "00004_104005003ADC5C00_120000321013_1638_4914.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 58,
+   "building_fraction": 0.0506
+  },
+  {
+   "file": "00005_103005009DF96A00_120000303133_6552_14742.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 25,
+   "building_fraction": 0.0142
+  },
+  {
+   "file": "00006_103005009DF96A00_120000303133_14742_11466.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 30,
+   "building_fraction": 0.0383
+  },
+  {
+   "file": "00007_1050410012C31100_031111212301_1638_8190.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 41,
+   "building_fraction": 0.0414
+  },
+  {
+   "file": "00008_1050410012C31100_031111212301_1638_9828.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 28,
+   "building_fraction": 0.0183
+  },
+  {
+   "file": "00009_103005009DF96A00_031111212022_1638_11466.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 29,
+   "building_fraction": 0.0348
+  },
+  {
+   "file": "00010_10300500CCF8B300_120000303120_8190_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 41,
+   "building_fraction": 0.0358
+  },
+  {
+   "file": "00011_1050010032B2A600_120000303130_13104_0.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 23,
+   "building_fraction": 0.0192
+  },
+  {
+   "file": "00012_1050010032B2A600_120000303130_4914_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 34,
+   "building_fraction": 0.0197
+  },
+  {
+   "file": "00013_1050010032B2A600_120000303130_4914_13104.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 29,
+   "building_fraction": 0.0211
+  },
+  {
+   "file": "00014_10300500CCF8B300_120000303121_1638_3276.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 23,
+   "building_fraction": 0.0166
+  },
+  {
+   "file": "00015_10300500CCF8B300_120000303121_1638_4914.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 28,
+   "building_fraction": 0.0936
+  },
+  {
+   "file": "00016_1050410012C31100_031111212302_9828_4914.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 31,
+   "building_fraction": 0.0276
+  },
+  {
+   "file": "00017_1050010032B2A600_120000303132_4914_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 25,
+   "building_fraction": 0.022
+  },
+  {
+   "file": "00018_1050010032B2A600_120000303120_3276_9828.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 36,
+   "building_fraction": 0.0272
+  },
+  {
+   "file": "00019_1050010032B2A600_120000303120_13104_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "footprints": 32,
+   "building_fraction": 0.0172
+  }
+ ]
+}

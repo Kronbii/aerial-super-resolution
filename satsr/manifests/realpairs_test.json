@@ -1,0 +1,1338 @@
+{
+ "split": "test",
+ "protocol_version": "0.1",
+ "scales": [
+  4,
+  10
+ ],
+ "source": {
+  "name": "Maxar Open Data Program",
+  "catalog": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+  "asset": "ms_analytic (multispectral, 16-bit, native 1.3-1.7 m)",
+  "licence": "CC BY-NC 4.0"
+ },
+ "method": "python -m satsr.realpairs --split test",
+ "n": 44,
+ "tiles": [
+  {
+   "file": "00000_10500100364AF200_031313122323_4914_0.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122323/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    366343.384,
+    3365156.25,
+    366843.262,
+    3364656.372
+   ],
+   "ms_native_gsd_m": 1.7115,
+   "x4": {
+    "shift_lr_px": 0.031,
+    "psnr_vs_area_real": 29.29,
+    "psnr_vs_area_sensor": 32.384,
+    "sha256": "f64fb07988e0415ea8af33dba3b314fff278460220597d490d7c00322c0a5b31"
+   },
+   "x10": {
+    "shift_lr_px": 0.018,
+    "psnr_vs_area_real": 32.533,
+    "psnr_vs_area_sensor": 30.797,
+    "sha256": "d6d24752dca303a314e034cbd6ffdfa903f79c2a9105e90944fabb14fc2904ef"
+   }
+  },
+  {
+   "file": "00001_10500100364AF200_031313122323_14742_4914.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122323/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369342.651,
+    3363656.616,
+    369842.529,
+    3363156.738
+   ],
+   "ms_native_gsd_m": 1.7115,
+   "x4": {
+    "shift_lr_px": 0.021,
+    "psnr_vs_area_real": 29.567,
+    "psnr_vs_area_sensor": 34.896,
+    "sha256": "f9b0db9e1d4b4d4f3424a22f0b2af7e576371d0ec227e829331c284ee87ef9a6"
+   },
+   "x10": {
+    "shift_lr_px": 0.022,
+    "psnr_vs_area_real": 32.007,
+    "psnr_vs_area_sensor": 34.201,
+    "sha256": "0624443d1eedc8d7b9308c7a71440a9a9bd5236df44c41982ba62b26641bff49"
+   }
+  },
+  {
+   "file": "00002_10500100364AF200_031313122323_11466_4914.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122323/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    368342.896,
+    3363656.616,
+    368842.773,
+    3363156.738
+   ],
+   "ms_native_gsd_m": 1.7115,
+   "x4": {
+    "shift_lr_px": 0.026,
+    "psnr_vs_area_real": 30.29,
+    "psnr_vs_area_sensor": 33.542,
+    "sha256": "3927f8fe60afee836dceb0c60f81ef22b090bd6492b8c430f0b7768c1d29e344"
+   },
+   "x10": {
+    "shift_lr_px": 0.05,
+    "psnr_vs_area_real": 35.414,
+    "psnr_vs_area_sensor": 33.162,
+    "sha256": "dd801a2f882f7f48ae3c1b522cd809dcbbafcdc57ddacf8075b0d679753ecae8"
+   }
+  },
+  {
+   "file": "00003_10500100364AF200_031313122332_0_0.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122332/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369843.75,
+    3365156.25,
+    370343.628,
+    3364656.372
+   ],
+   "ms_native_gsd_m": 1.7126,
+   "x4": {
+    "shift_lr_px": 0.052,
+    "psnr_vs_area_real": 29.662,
+    "psnr_vs_area_sensor": 32.592,
+    "sha256": "b182e65b73dbe00d6b085b2f1f09dc7d1c5e3f6793ad509f4aa529abbac773bd"
+   },
+   "x10": {
+    "shift_lr_px": 0.042,
+    "psnr_vs_area_real": 35.043,
+    "psnr_vs_area_sensor": 31.568,
+    "sha256": "9bb7d946cecc3359c03e4631945b29402b85a1ea7637d9c6c34502163bafc0f5"
+   }
+  },
+  {
+   "file": "00004_10500100364AF200_031313122332_0_1638.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122332/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369843.75,
+    3364656.372,
+    370343.628,
+    3364156.494
+   ],
+   "ms_native_gsd_m": 1.7126,
+   "x4": {
+    "shift_lr_px": 0.05,
+    "psnr_vs_area_real": 29.205,
+    "psnr_vs_area_sensor": 31.68,
+    "sha256": "948ce518f418911950338e740ab6a524285bf517740f4935862ef64de74e739f"
+   },
+   "x10": {
+    "shift_lr_px": 0.032,
+    "psnr_vs_area_real": 34.966,
+    "psnr_vs_area_sensor": 30.457,
+    "sha256": "20f5555333e850774314870795cb82bcabb172717ceb7c4cae37f29afd1c1566"
+   }
+  },
+  {
+   "file": "00005_10500100364AF200_031313122332_0_4914.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122332/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369843.75,
+    3363656.616,
+    370343.628,
+    3363156.738
+   ],
+   "ms_native_gsd_m": 1.7126,
+   "x4": {
+    "shift_lr_px": 0.08,
+    "psnr_vs_area_real": 31.182,
+    "psnr_vs_area_sensor": 35.749,
+    "sha256": "9093773c958694ab7d23ddb524c24201531a004cc0acf10aa5d82c0fa57a0548"
+   },
+   "x10": {
+    "shift_lr_px": 0.015,
+    "psnr_vs_area_real": 34.662,
+    "psnr_vs_area_sensor": 34.71,
+    "sha256": "3c4840d444e6500e145baca66bf608117729a944b02cbdd188679858b019307f"
+   }
+  },
+  {
+   "file": "00006_10500100364AF200_031313122320_11466_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122320/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    363342.896,
+    3365657.349,
+    363842.773,
+    3365157.471
+   ],
+   "ms_native_gsd_m": 1.7159,
+   "x4": {
+    "shift_lr_px": 0.016,
+    "psnr_vs_area_real": 27.876,
+    "psnr_vs_area_sensor": 35.091,
+    "sha256": "b0daede2e0d1994679613ae604c48d65306b90c9d318e0259458d284a8111c08"
+   },
+   "x10": {
+    "shift_lr_px": 0.023,
+    "psnr_vs_area_real": 28.609,
+    "psnr_vs_area_sensor": 33.244,
+    "sha256": "7b645c2360d34036ea4273d764d74c34a5d1e3017f17bfe0261db13c02ba1369"
+   }
+  },
+  {
+   "file": "00007_10500100364AF200_031313122322_14742_1638.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122322/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    364342.651,
+    3364656.372,
+    364842.529,
+    3364156.494
+   ],
+   "ms_native_gsd_m": 1.7098,
+   "x4": {
+    "shift_lr_px": 0.019,
+    "psnr_vs_area_real": 29.144,
+    "psnr_vs_area_sensor": 32.043,
+    "sha256": "b57a8a4d624d17e461182b1fdd49aff404f30b50e1aa665a8a2f09fa07a4800e"
+   },
+   "x10": {
+    "shift_lr_px": 0.023,
+    "psnr_vs_area_real": 33.652,
+    "psnr_vs_area_sensor": 31.42,
+    "sha256": "4987e80bc870fdae545140a081ae8b32cb206e4c2539debe97158cc86653239a"
+   }
+  },
+  {
+   "file": "00008_1050050059DEBF00_031313122320_9828_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122320/2023-06-29/1050050059DEBF00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    362843.018,
+    3365657.349,
+    363342.896,
+    3365157.471
+   ],
+   "ms_native_gsd_m": 1.6753,
+   "x4": {
+    "shift_lr_px": 0.071,
+    "psnr_vs_area_real": 29.693,
+    "psnr_vs_area_sensor": 32.949,
+    "sha256": "af051f22c65f9e9073ea572eaa5c238c6f339fb1c62e542051a982241c413e2a"
+   },
+   "x10": {
+    "shift_lr_px": 0.059,
+    "psnr_vs_area_real": 33.163,
+    "psnr_vs_area_sensor": 31.626,
+    "sha256": "f5b9a76a30b77655685d63b57d6af84b6cdee633e44247962e6ee8805830df85"
+   }
+  },
+  {
+   "file": "00009_10500100364AF200_031313122321_14742_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122321/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369342.651,
+    3365657.349,
+    369842.529,
+    3365157.471
+   ],
+   "ms_native_gsd_m": 1.7181,
+   "x4": {
+    "shift_lr_px": 0.011,
+    "psnr_vs_area_real": 30.341,
+    "psnr_vs_area_sensor": 33.07,
+    "sha256": "9a0c2e0e0c1ff63c44068120afa0f93c584111faf84cd4cc13468aae0aa5426c"
+   },
+   "x10": {
+    "shift_lr_px": 0.038,
+    "psnr_vs_area_real": 35.894,
+    "psnr_vs_area_sensor": 31.198,
+    "sha256": "3584cb0e01ef7fa76343bf2ac4d00a0fdb675138e8688ba4c19a81e20389c995"
+   }
+  },
+  {
+   "file": "00010_10500100364AF200_031313122321_1638_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122321/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    365343.628,
+    3365657.349,
+    365843.506,
+    3365157.471
+   ],
+   "ms_native_gsd_m": 1.7181,
+   "x4": {
+    "shift_lr_px": 0.065,
+    "psnr_vs_area_real": 27.122,
+    "psnr_vs_area_sensor": 39.605,
+    "sha256": "5a2f3011d00d4f41b1630e66bbfd067d620b9c15c56af4c4c5ebc9b36e8e287e"
+   },
+   "x10": {
+    "shift_lr_px": 0.085,
+    "psnr_vs_area_real": 27.443,
+    "psnr_vs_area_sensor": 36.451,
+    "sha256": "49d60076ea0476ed3b4b9fe532949167cd9b76ec08b348502ed696f0fbabe50b"
+   }
+  },
+  {
+   "file": "00011_10500100364AF200_031313122321_13104_13104.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122321/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    368842.773,
+    3366157.227,
+    369342.651,
+    3365657.349
+   ],
+   "ms_native_gsd_m": 1.7181,
+   "x4": {
+    "shift_lr_px": 0.027,
+    "psnr_vs_area_real": 29.344,
+    "psnr_vs_area_sensor": 32.665,
+    "sha256": "b91f32f5955de34e7f065789bbbe5f8186ae6704a5493bb1aa63544ed255d60f"
+   },
+   "x10": {
+    "shift_lr_px": 0.014,
+    "psnr_vs_area_real": 33.65,
+    "psnr_vs_area_sensor": 31.121,
+    "sha256": "f906e09e6c1cc32a3f59bc65acc0a437483b0bf97f5a161ab08a40b6f1a25c4d"
+   }
+  },
+  {
+   "file": "00012_10500100364AF200_031313122330_0_13104.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122330/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369843.75,
+    3366157.227,
+    370343.628,
+    3365657.349
+   ],
+   "ms_native_gsd_m": 1.7193,
+   "x4": {
+    "shift_lr_px": 0.055,
+    "psnr_vs_area_real": 30.618,
+    "psnr_vs_area_sensor": 34.942,
+    "sha256": "6f29c09ff499b876804cb960acc98010c379f95defef4a6001aa1f95de8a0db7"
+   },
+   "x10": {
+    "shift_lr_px": 0.053,
+    "psnr_vs_area_real": 34.37,
+    "psnr_vs_area_sensor": 32.743,
+    "sha256": "8f36bcbcef30a73432219019372332cdef07c4e2d48e0f1206bbcc88daf002ad"
+   }
+  },
+  {
+   "file": "00013_10500100364AF200_031313122330_0_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Libya-Floods-Sept-2023/ard/34/031313122330/2023-09-16/10500100364AF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    369843.75,
+    3365657.349,
+    370343.628,
+    3365157.471
+   ],
+   "ms_native_gsd_m": 1.7193,
+   "x4": {
+    "shift_lr_px": 0.05,
+    "psnr_vs_area_real": 29.849,
+    "psnr_vs_area_sensor": 33.089,
+    "sha256": "ec86e5557c7e4919fcbb2f661f9ee2ae7af6664ebf58525a957f010fca559f60"
+   },
+   "x10": {
+    "shift_lr_px": 0.029,
+    "psnr_vs_area_real": 34.713,
+    "psnr_vs_area_sensor": 32.017,
+    "sha256": "961a60c10532f8d7b2ce6df697479763d698dcd8d58321a3bb323dc82d925173"
+   }
+  },
+  {
+   "file": "01000_8c061358-66fa-497f-971e-ff8781108894-inv_120202010022_13104_11466.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010022/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    583842.773,
+    3501657.104,
+    584342.651,
+    3501157.227
+   ],
+   "ms_native_gsd_m": 1.3432,
+   "x4": {
+    "shift_lr_px": 0.097,
+    "psnr_vs_area_real": 28.723,
+    "psnr_vs_area_sensor": 32.997,
+    "sha256": "ca32c2677bda913f6ea1d3c605feea06a1cc00087065f0a95d75ff905be09631"
+   },
+   "x10": {
+    "shift_lr_px": 0.082,
+    "psnr_vs_area_real": 30.851,
+    "psnr_vs_area_sensor": 30.894,
+    "sha256": "68771670e62cba7b5102509b13f192259ed670806abd0a0152ddc196dc4761d7"
+   }
+  },
+  {
+   "file": "01001_8c061358-66fa-497f-971e-ff8781108894-inv_120202010022_14742_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010022/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    584342.651,
+    3501157.227,
+    584842.529,
+    3500657.349
+   ],
+   "ms_native_gsd_m": 1.3432,
+   "x4": {
+    "shift_lr_px": 0.105,
+    "psnr_vs_area_real": 27.942,
+    "psnr_vs_area_sensor": 31.814,
+    "sha256": "0a25af6ae1f7913f4f5221d060623b9974ec850ebdce6807476825c3dc8215d5"
+   },
+   "x10": {
+    "shift_lr_px": 0.056,
+    "psnr_vs_area_real": 30.694,
+    "psnr_vs_area_sensor": 30.06,
+    "sha256": "1285e15af4c91e9323a9b572a7a9f060421c5ae40386e4c5995c24c115d8a531"
+   }
+  },
+  {
+   "file": "01002_8c061358-66fa-497f-971e-ff8781108894-inv_120202010022_14742_11466.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010022/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    584342.651,
+    3501657.104,
+    584842.529,
+    3501157.227
+   ],
+   "ms_native_gsd_m": 1.3432,
+   "x4": {
+    "shift_lr_px": 0.02,
+    "psnr_vs_area_real": 29.238,
+    "psnr_vs_area_sensor": 35.009,
+    "sha256": "b495d6260b2cc2e4ef2676684f513537a8d604bc414a1462ca6ec91401b1cd6d"
+   },
+   "x10": {
+    "shift_lr_px": 0.022,
+    "psnr_vs_area_real": 30.78,
+    "psnr_vs_area_sensor": 33.848,
+    "sha256": "f56877bb14c16b25c4a347a82c6aacb70601c7e8c6fa8a0f74b128218a3093d0"
+   }
+  },
+  {
+   "file": "01003_104001005FC0C600_120202010211_11466_11466.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010211/2020-08-22/104001005FC0C600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    598342.896,
+    3496657.104,
+    598842.773,
+    3496157.227
+   ],
+   "ms_native_gsd_m": 1.4231,
+   "x4": {
+    "shift_lr_px": 0.069,
+    "psnr_vs_area_real": 28.824,
+    "psnr_vs_area_sensor": 30.715,
+    "sha256": "f3532e261da7c07e723bc7f77140fddad4b58bb20ab8128beb4864724e9ff2c2"
+   },
+   "x10": {
+    "shift_lr_px": 0.064,
+    "psnr_vs_area_real": 33.095,
+    "psnr_vs_area_sensor": 28.836,
+    "sha256": "798bb554191425f65bef9095e818ce9f8d5819903d9d4982f856b8bc0115634a"
+   }
+  },
+  {
+   "file": "01004_104001005FC0C600_120202010211_4914_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010211/2020-08-22/104001005FC0C600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    596343.384,
+    3498656.616,
+    596843.262,
+    3498156.738
+   ],
+   "ms_native_gsd_m": 1.4231,
+   "x4": {
+    "shift_lr_px": 0.083,
+    "psnr_vs_area_real": 26.252,
+    "psnr_vs_area_sensor": 30.721,
+    "sha256": "8235b2eeee4548e007b8eed9fc8c36a070f5a0d98d9b07e106c7a4838ec0030e"
+   },
+   "x10": {
+    "shift_lr_px": 0.041,
+    "psnr_vs_area_real": 29.357,
+    "psnr_vs_area_sensor": 29.09,
+    "sha256": "5c45580010fa20c0189599bd6a316de4c417d936721813a67751d0becfaf9903"
+   }
+  },
+  {
+   "file": "01005_104001005FC0C600_120202010211_9828_9828.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010211/2020-08-22/104001005FC0C600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    597843.018,
+    3497156.982,
+    598342.896,
+    3496657.104
+   ],
+   "ms_native_gsd_m": 1.4231,
+   "x4": {
+    "shift_lr_px": 0.085,
+    "psnr_vs_area_real": 29.042,
+    "psnr_vs_area_sensor": 31.629,
+    "sha256": "8f63c1ae4a93ac94ea66e84c719ff3f05da845134c5b249ec92733f78c7823ec"
+   },
+   "x10": {
+    "shift_lr_px": 0.06,
+    "psnr_vs_area_real": 33.119,
+    "psnr_vs_area_sensor": 29.309,
+    "sha256": "88863407280a866881b84ee610cf79b940e746f0ca0c87709dcc1ea7e6eaded4"
+   }
+  },
+  {
+   "file": "01006_104005004ADBF200_120202010030_14742_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010030/2022-10-08/104005004ADBF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    594342.651,
+    3506157.227,
+    594842.529,
+    3505657.349
+   ],
+   "ms_native_gsd_m": 1.2777,
+   "x4": {
+    "shift_lr_px": 0.051,
+    "psnr_vs_area_real": 36.287,
+    "psnr_vs_area_sensor": 42.892,
+    "sha256": "415559e1e4526ae8c18a7a8f1b5ebdf6faef53a0215c40d713c3a0f100ec23f2"
+   },
+   "x10": {
+    "shift_lr_px": 0.013,
+    "psnr_vs_area_real": 37.346,
+    "psnr_vs_area_sensor": 40.424,
+    "sha256": "99c0be8a2d5a3f861003787744f376fa30d440f57dd5e8ce19b3e16db7920dd3"
+   }
+  },
+  {
+   "file": "01007_104005004ADBF200_120202010030_4914_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010030/2022-10-08/104005004ADBF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    591343.384,
+    3506157.227,
+    591843.262,
+    3505657.349
+   ],
+   "ms_native_gsd_m": 1.2777,
+   "x4": {
+    "shift_lr_px": 0.054,
+    "psnr_vs_area_real": 36.72,
+    "psnr_vs_area_sensor": 43.483,
+    "sha256": "bb6a1e0ce885df96a97dd78962e552a49e18b05abd7fee009e56a6d80cc6cc67"
+   },
+   "x10": {
+    "shift_lr_px": 0.005,
+    "psnr_vs_area_real": 37.929,
+    "psnr_vs_area_sensor": 41.503,
+    "sha256": "34625f934ffb6fa7a16449d5bddd84ccb76ebab3de2790c2ed435a0d8701e66c"
+   }
+  },
+  {
+   "file": "01008_104005004ADBF200_120202010030_6552_14742.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010030/2022-10-08/104005004ADBF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    591843.262,
+    3505657.349,
+    592343.14,
+    3505157.471
+   ],
+   "ms_native_gsd_m": 1.2777,
+   "x4": {
+    "shift_lr_px": 0.086,
+    "psnr_vs_area_real": 31.66,
+    "psnr_vs_area_sensor": 38.896,
+    "sha256": "8ca0d50deef15deb31d8c681cacf223a9cd96a9d5d0a33113e508e41f9312e5d"
+   },
+   "x10": {
+    "shift_lr_px": 0.029,
+    "psnr_vs_area_real": 32.636,
+    "psnr_vs_area_sensor": 36.555,
+    "sha256": "aa76a2642c9559ec7fdddb2d8cb1f4c46dd7d4f7cb065e4f9b7668ca4a13b3c8"
+   }
+  },
+  {
+   "file": "01009_104005004ADBF200_120202010213_0_8190.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010213/2022-10-08/104005004ADBF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    594843.75,
+    3492656.86,
+    595343.628,
+    3492156.982
+   ],
+   "ms_native_gsd_m": 1.2901,
+   "x4": {
+    "shift_lr_px": 0.01,
+    "psnr_vs_area_real": 38.616,
+    "psnr_vs_area_sensor": 42.455,
+    "sha256": "0dcbfe5b97b4a65c37f97b73146b4160d46743710b6d519c3aaee1948e5bd26b"
+   },
+   "x10": {
+    "shift_lr_px": 0.032,
+    "psnr_vs_area_real": 40.843,
+    "psnr_vs_area_sensor": 41.092,
+    "sha256": "611fd99bc931840f0620168ef9482ae0703ac35d2fa58f32118d986e49bc0d23"
+   }
+  },
+  {
+   "file": "01010_104005004ADBF200_120202010213_9828_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010213/2022-10-08/104005004ADBF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    597843.018,
+    3495156.25,
+    598342.896,
+    3494656.372
+   ],
+   "ms_native_gsd_m": 1.2901,
+   "x4": {
+    "shift_lr_px": 0.045,
+    "psnr_vs_area_real": 37.784,
+    "psnr_vs_area_sensor": 43.487,
+    "sha256": "6ff61bb2fce23acf884de4e1a7a60a89e02233f1d5724a4e0b9a8140326013fb"
+   },
+   "x10": {
+    "shift_lr_px": 0.025,
+    "psnr_vs_area_real": 39.479,
+    "psnr_vs_area_sensor": 41.476,
+    "sha256": "d8274bfe6366fe59de72d02c6af92ff68cef3b60d4e66223b9708b3f0ba81dea"
+   }
+  },
+  {
+   "file": "01011_104005004ADBF200_120202010213_4914_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010213/2022-10-08/104005004ADBF200-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    596343.384,
+    3493656.616,
+    596843.262,
+    3493156.738
+   ],
+   "ms_native_gsd_m": 1.2901,
+   "x4": {
+    "shift_lr_px": 0.07,
+    "psnr_vs_area_real": 33.534,
+    "psnr_vs_area_sensor": 37.614,
+    "sha256": "893735a8df4fc0f2978aad3975906939f3c6fd4a69e6aa10d0804da3ba4031f6"
+   },
+   "x10": {
+    "shift_lr_px": 0.026,
+    "psnr_vs_area_real": 35.488,
+    "psnr_vs_area_sensor": 35.087,
+    "sha256": "f85cb2536da050db44a6b0eef42628ea4fe73077784ae3e7f3dc4e61ee27fe82"
+   }
+  },
+  {
+   "file": "01012_1050010031762F00_120202010120_11466_9828.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010120/2023-02-06/1050010031762F00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    603342.896,
+    3507156.982,
+    603842.773,
+    3506657.104
+   ],
+   "ms_native_gsd_m": 1.7016,
+   "x4": {
+    "shift_lr_px": 0.038,
+    "psnr_vs_area_real": 29.789,
+    "psnr_vs_area_sensor": 37.219,
+    "sha256": "bd3bd921c81326fae7e28abe8bf7dea67f4d0ee9faaf3de3d8c6364fc54c5d65"
+   },
+   "x10": {
+    "shift_lr_px": 0.098,
+    "psnr_vs_area_real": 32.084,
+    "psnr_vs_area_sensor": 35.68,
+    "sha256": "088ce7f34bdf182a776252b6cbacf19204ae31ffc195a1aba4ad66768650e991"
+   }
+  },
+  {
+   "file": "01013_1050010031762F00_120202010120_6552_6552.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010120/2023-02-06/1050010031762F00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    601843.262,
+    3508156.738,
+    602343.14,
+    3507656.86
+   ],
+   "ms_native_gsd_m": 1.7016,
+   "x4": {
+    "shift_lr_px": 0.021,
+    "psnr_vs_area_real": 33.527,
+    "psnr_vs_area_sensor": 37.14,
+    "sha256": "44a1253410bc3b8ae1b68cd229df2414a7c0bdb98eb7a1f4bc610c8570c4a1f7"
+   },
+   "x10": {
+    "shift_lr_px": 0.038,
+    "psnr_vs_area_real": 36.486,
+    "psnr_vs_area_sensor": 35.568,
+    "sha256": "076fd19f4c5294fd0bdaf6d4dd46a4bc9b85f3f5c94609e80a04226933a9374c"
+   }
+  },
+  {
+   "file": "01014_8c061358-66fa-497f-971e-ff8781108894-inv_120202010203_14742_3276.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010203/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    589342.651,
+    3494156.494,
+    589842.529,
+    3493656.616
+   ],
+   "ms_native_gsd_m": 1.3443,
+   "x4": {
+    "shift_lr_px": 0.053,
+    "psnr_vs_area_real": 30.248,
+    "psnr_vs_area_sensor": 33.429,
+    "sha256": "954dbcd391c8d4fb2fc7055ab9bcefcfc0bf83009ba511b225aecd469156430a"
+   },
+   "x10": {
+    "shift_lr_px": 0.074,
+    "psnr_vs_area_real": 33.411,
+    "psnr_vs_area_sensor": 31.03,
+    "sha256": "4888993420cc39e3d279be28cd17df50e1959341eedea4a2ee6f9c76e9e4d618"
+   }
+  },
+  {
+   "file": "01015_8c061358-66fa-497f-971e-ff8781108894-inv_120202010203_9828_3276.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010203/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    587843.018,
+    3494156.494,
+    588342.896,
+    3493656.616
+   ],
+   "ms_native_gsd_m": 1.3443,
+   "x4": {
+    "shift_lr_px": 0.011,
+    "psnr_vs_area_real": 33.578,
+    "psnr_vs_area_sensor": 39.849,
+    "sha256": "2b76296998404deeaf56d862ecdd1fa36aca7ea8b75d0929c60b6e47c563feed"
+   },
+   "x10": {
+    "shift_lr_px": 0.104,
+    "psnr_vs_area_real": 34.919,
+    "psnr_vs_area_sensor": 37.877,
+    "sha256": "933502c1b7f69977a47e39c0de4e2c88f90722b99d2399d453a24e4cc289ed42"
+   }
+  },
+  {
+   "file": "01016_8c061358-66fa-497f-971e-ff8781108894-inv_120202010203_14742_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010203/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    589342.651,
+    3493656.616,
+    589842.529,
+    3493156.738
+   ],
+   "ms_native_gsd_m": 1.3443,
+   "x4": {
+    "shift_lr_px": 0.06,
+    "psnr_vs_area_real": 31.242,
+    "psnr_vs_area_sensor": 34.433,
+    "sha256": "ff5009acc5fb69d45c5ef28ddc9beae875147d1a5a46e49a5a4566b2c9320ef2"
+   },
+   "x10": {
+    "shift_lr_px": 0.077,
+    "psnr_vs_area_real": 35.109,
+    "psnr_vs_area_sensor": 32.36,
+    "sha256": "678f0aad32cf8da7491896e689fecb5eec93e2fc55853a65ffaf5a6236703483"
+   }
+  },
+  {
+   "file": "01017_10400100846B5A00_120202010211_11466_1638.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010211/2023-04-28/10400100846B5A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    598342.896,
+    3499656.372,
+    598842.773,
+    3499156.494
+   ],
+   "ms_native_gsd_m": 1.3521,
+   "x4": {
+    "shift_lr_px": 0.07,
+    "psnr_vs_area_real": 31.003,
+    "psnr_vs_area_sensor": 34.915,
+    "sha256": "a1596241358adbdedd8e341d209367517a6a2d6c66d00ec47db9f16eeed4908f"
+   },
+   "x10": {
+    "shift_lr_px": 0.037,
+    "psnr_vs_area_real": 33.538,
+    "psnr_vs_area_sensor": 32.465,
+    "sha256": "4c3d9f6cc97ac102dbda3bc383cf3c775523127b76e7c734dea005e9fd93b0c7"
+   }
+  },
+  {
+   "file": "01018_10400100846B5A00_120202010211_1638_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010211/2023-04-28/10400100846B5A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    595343.628,
+    3496157.227,
+    595843.506,
+    3495657.349
+   ],
+   "ms_native_gsd_m": 1.3521,
+   "x4": {
+    "shift_lr_px": 0.02,
+    "psnr_vs_area_real": 31.161,
+    "psnr_vs_area_sensor": 34.362,
+    "sha256": "131d13f45f0ef5b3838fae1ddfb9b3421a44bf0e82e2a2b241085d3d03d68ea4"
+   },
+   "x10": {
+    "shift_lr_px": 0.01,
+    "psnr_vs_area_real": 34.144,
+    "psnr_vs_area_sensor": 32.219,
+    "sha256": "77c34c2989b2fd575c5b418c77e38d8715c8af8701480ca90b8ebd37185f19eb"
+   }
+  },
+  {
+   "file": "01019_10400100846B5A00_120202010211_0_8190.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010211/2023-04-28/10400100846B5A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    594843.75,
+    3497656.86,
+    595343.628,
+    3497156.982
+   ],
+   "ms_native_gsd_m": 1.3521,
+   "x4": {
+    "shift_lr_px": 0.061,
+    "psnr_vs_area_real": 32.171,
+    "psnr_vs_area_sensor": 34.854,
+    "sha256": "95f49230f89bec1753ef3384773d74849fd09ba31058d91846a8724525d61549"
+   },
+   "x10": {
+    "shift_lr_px": 0.025,
+    "psnr_vs_area_real": 34.709,
+    "psnr_vs_area_sensor": 33.002,
+    "sha256": "176462301549c3491b10e05998931021b1420ad2157a59f740f441f44172f72d"
+   }
+  },
+  {
+   "file": "01020_10400100846B5A00_120202010300_11466_3276.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010300/2023-04-28/10400100846B5A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    603342.896,
+    3499156.494,
+    603842.773,
+    3498656.616
+   ],
+   "ms_native_gsd_m": 1.3525,
+   "x4": {
+    "shift_lr_px": 0.059,
+    "psnr_vs_area_real": 30.055,
+    "psnr_vs_area_sensor": 32.555,
+    "sha256": "e6b2388f3761fd19607f2fb82c7ae2f8834c321bf7387455da817384d2ef93bc"
+   },
+   "x10": {
+    "shift_lr_px": 0.013,
+    "psnr_vs_area_real": 34.078,
+    "psnr_vs_area_sensor": 30.675,
+    "sha256": "2407236ea4766978b7aface1b167acdb033dfd21113ddc1bbb3d62436481d9db"
+   }
+  },
+  {
+   "file": "01021_10400100846B5A00_120202010300_1638_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010300/2023-04-28/10400100846B5A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    600343.628,
+    3496157.227,
+    600843.506,
+    3495657.349
+   ],
+   "ms_native_gsd_m": 1.3525,
+   "x4": {
+    "shift_lr_px": 0.064,
+    "psnr_vs_area_real": 28.247,
+    "psnr_vs_area_sensor": 34.058,
+    "sha256": "2604f17a6e1214d565d74c9f2cff83738d8d108e384639b03c21ee2e3141a631"
+   },
+   "x10": {
+    "shift_lr_px": 0.049,
+    "psnr_vs_area_real": 30.379,
+    "psnr_vs_area_sensor": 31.792,
+    "sha256": "c6d4c1a0ca8b8a5ed7393ade4c4ca283a94f1169c9eed8ef9d75a6418b748acd"
+   }
+  },
+  {
+   "file": "01022_10400100846B5A00_120202010300_13104_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010300/2023-04-28/10400100846B5A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    603842.773,
+    3498656.616,
+    604342.651,
+    3498156.738
+   ],
+   "ms_native_gsd_m": 1.3525,
+   "x4": {
+    "shift_lr_px": 0.077,
+    "psnr_vs_area_real": 30.405,
+    "psnr_vs_area_sensor": 33.918,
+    "sha256": "896dcb9c21bdfc92ae39a53241dd7e6d6b65f4544445d953cc03b8ba83cb7414"
+   },
+   "x10": {
+    "shift_lr_px": 0.026,
+    "psnr_vs_area_real": 34.226,
+    "psnr_vs_area_sensor": 31.301,
+    "sha256": "fc9fb56a06d575d3575b33d62419139b3474ed8fba6a47fe2cb54640ae6812a6"
+   }
+  },
+  {
+   "file": "01023_1050010031762F00_120202010213_13104_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010213/2023-02-06/1050010031762F00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    598842.773,
+    3495156.25,
+    599342.651,
+    3494656.372
+   ],
+   "ms_native_gsd_m": 1.678,
+   "x4": {
+    "shift_lr_px": 0.039,
+    "psnr_vs_area_real": 30.945,
+    "psnr_vs_area_sensor": 33.068,
+    "sha256": "d04d71143cd66776851b2fa184904542fb417b905b2b360b5988ec374381480d"
+   },
+   "x10": {
+    "shift_lr_px": 0.041,
+    "psnr_vs_area_real": 34.744,
+    "psnr_vs_area_sensor": 29.494,
+    "sha256": "1f5fdcc35de39c4a015b49eb96c61a85dd0222170814585144303587d2e90a0c"
+   }
+  },
+  {
+   "file": "01024_1050010031762F00_120202010213_0_8190.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010213/2023-02-06/1050010031762F00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    594843.75,
+    3492656.86,
+    595343.628,
+    3492156.982
+   ],
+   "ms_native_gsd_m": 1.678,
+   "x4": {
+    "shift_lr_px": 0.023,
+    "psnr_vs_area_real": 28.693,
+    "psnr_vs_area_sensor": 34.727,
+    "sha256": "e7788674d4c30e62ed89de410b67435101d54acf1ed2f68c9fbf75f021ee5c00"
+   },
+   "x10": {
+    "shift_lr_px": 0.034,
+    "psnr_vs_area_real": 30.451,
+    "psnr_vs_area_sensor": 33.412,
+    "sha256": "63341e4b36af6777361c82aa0462dd41326156d70d9340fcadc45bddeef4052d"
+   }
+  },
+  {
+   "file": "01025_104001005FC0C600_120202010303_6552_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010303/2020-08-22/104001005FC0C600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    606843.262,
+    3495156.25,
+    607343.14,
+    3494656.372
+   ],
+   "ms_native_gsd_m": 1.4285,
+   "x4": {
+    "shift_lr_px": 0.082,
+    "psnr_vs_area_real": 31.264,
+    "psnr_vs_area_sensor": 36.002,
+    "sha256": "8e24a3a0c8044fd0334d0005e399447c3fbada179e60c55c2928eae45260f735"
+   },
+   "x10": {
+    "shift_lr_px": 0.028,
+    "psnr_vs_area_real": 34.18,
+    "psnr_vs_area_sensor": 33.77,
+    "sha256": "872bc19178c5e4a83c64e9a001adc6fd15e22c27050037ff203394fe89ba3104"
+   }
+  },
+  {
+   "file": "01026_104001005FC0C600_120202010303_11466_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010303/2020-08-22/104001005FC0C600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    608342.896,
+    3495156.25,
+    608842.773,
+    3494656.372
+   ],
+   "ms_native_gsd_m": 1.4285,
+   "x4": {
+    "shift_lr_px": 0.099,
+    "psnr_vs_area_real": 30.611,
+    "psnr_vs_area_sensor": 34.238,
+    "sha256": "9a36a798c2312eb816835ac69242fd00db72fd8333dd644186e95e67be3fb45f"
+   },
+   "x10": {
+    "shift_lr_px": 0.034,
+    "psnr_vs_area_real": 34.9,
+    "psnr_vs_area_sensor": 31.667,
+    "sha256": "d2ebdd3ca107c0c9b1038238743a6f92c842d57b7738e6ff4d74ffba70eae966"
+   }
+  },
+  {
+   "file": "01027_104001005FC0C600_120202010303_14742_1638.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010303/2020-08-22/104001005FC0C600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    609342.651,
+    3494656.372,
+    609842.529,
+    3494156.494
+   ],
+   "ms_native_gsd_m": 1.4285,
+   "x4": {
+    "shift_lr_px": 0.084,
+    "psnr_vs_area_real": 31.43,
+    "psnr_vs_area_sensor": 35.241,
+    "sha256": "3a435c6500454f7d0baab94fb493abd604b6131b46f4136517464ee5048a438e"
+   },
+   "x10": {
+    "shift_lr_px": 0.052,
+    "psnr_vs_area_real": 35.761,
+    "psnr_vs_area_sensor": 33.031,
+    "sha256": "dd0ea2aa9777bd27f29c6df2d776172efad2328e72e1aa213bbfd94fb6b5c94b"
+   }
+  },
+  {
+   "file": "01028_8c061358-66fa-497f-971e-ff8781108894-inv_120202010030_1638_14742.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010030/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    590343.628,
+    3505657.349,
+    590843.506,
+    3505157.471
+   ],
+   "ms_native_gsd_m": 1.3419,
+   "x4": {
+    "shift_lr_px": 0.069,
+    "psnr_vs_area_real": 31.52,
+    "psnr_vs_area_sensor": 34.03,
+    "sha256": "34c6e155eca64d0c2fd5ea1461a7eedf84ffaa00f59c3103149aca5a29e8eeeb"
+   },
+   "x10": {
+    "shift_lr_px": 0.084,
+    "psnr_vs_area_real": 33.513,
+    "psnr_vs_area_sensor": 31.57,
+    "sha256": "b4b9e3ddead4a4428e88ef5cce60a3c86ad0df1611e42df88fa3c8abc0cf1368"
+   }
+  },
+  {
+   "file": "01029_8c061358-66fa-497f-971e-ff8781108894-inv_120202010030_0_14742.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "platform": "WV04",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Morocco-Earthquake-Sept-2023/ard/29/120202010030/2018-09-01/8c061358-66fa-497f-971e-ff8781108894-inv-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    589843.75,
+    3505657.349,
+    590343.628,
+    3505157.471
+   ],
+   "ms_native_gsd_m": 1.3419,
+   "x4": {
+    "shift_lr_px": 0.095,
+    "psnr_vs_area_real": 31.417,
+    "psnr_vs_area_sensor": 34.03,
+    "sha256": "2491373007729aa66be213b39cef39fa435a9ef67beca98f244629629d46f978"
+   },
+   "x10": {
+    "shift_lr_px": 0.015,
+    "psnr_vs_area_real": 33.825,
+    "psnr_vs_area_sensor": 31.68,
+    "sha256": "11b5ba303eb10bc1781e794b6709d55bc83046f7c293258a66343b52cdb99b83"
+   }
+  }
+ ]
+}

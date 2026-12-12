@@ -1,0 +1,27 @@
+[project]
+name = "satsr"
+version = "0.1.0"
+description = "Super-resolution for satellite imagery, with a reproducible benchmark"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4",
+    "torchvision",
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+    "rasterio",
+    "requests",
+    "scikit-image",
+    "lpips",
+    "spandrel",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["satsr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

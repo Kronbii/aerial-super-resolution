@@ -1,0 +1,219 @@
+[
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022120310/2023-08-29/104001008A509B00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022120310/2023-08-29/104001008A509B00-visual.tif",
+  "catalog_id": "104001008A509B00",
+  "platform": "WV03",
+  "gsd_nominal": 0.33,
+  "datetime": "2023-08-29 01:48:33Z",
+  "quadkey": "120022120310",
+  "epsg": 32653,
+  "off_nadir": 15.9,
+  "clouds_percent": 0,
+  "col": 13104,
+  "row": 8190,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0037,
+   "low_freq_std": 17.5373,
+   "line_segments": 852,
+   "edge_density": 0.0915
+  },
+  "sha256": "e419e60d3001cada5b48f1cc50c70237e244c652db10e9050f798189fef3ee90",
+  "file": "01000_104001008A509B00_120022120310_13104_8190.png"
+ },
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00-visual.tif",
+  "catalog_id": "1050010038321E00",
+  "platform": "GE01",
+  "gsd_nominal": 0.42,
+  "datetime": "2023-12-30 01:41:13Z",
+  "quadkey": "120022031332",
+  "epsg": 32653,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 1638,
+  "row": 8190,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0242,
+   "low_freq_std": 41.4963,
+   "line_segments": 1402,
+   "edge_density": 0.1472
+  },
+  "sha256": "bc88b2dc1e35bd2bbc3947dc405c3d178d636340c91b1a32c4043920689e8808",
+  "file": "01001_1050010038321E00_120022031332_1638_8190.png"
+ },
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00-visual.tif",
+  "catalog_id": "1050010038321E00",
+  "platform": "GE01",
+  "gsd_nominal": 0.42,
+  "datetime": "2023-12-30 01:41:13Z",
+  "quadkey": "120022031332",
+  "epsg": 32653,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 0,
+  "row": 9828,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0096,
+   "low_freq_std": 44.9782,
+   "line_segments": 1446,
+   "edge_density": 0.1638
+  },
+  "sha256": "e74176182179a04a79bac1db890b0e20676947dbe8e4a63623dd267effa18192",
+  "file": "01002_1050010038321E00_120022031332_0_9828.png"
+ },
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00-visual.tif",
+  "catalog_id": "1050010038321E00",
+  "platform": "GE01",
+  "gsd_nominal": 0.42,
+  "datetime": "2023-12-30 01:41:13Z",
+  "quadkey": "120022031332",
+  "epsg": 32653,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 0,
+  "row": 8190,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0248,
+   "low_freq_std": 47.373,
+   "line_segments": 1198,
+   "edge_density": 0.1579
+  },
+  "sha256": "ecfe55d76d8acf143722f9e7ba2f048363b8fcad1a5f805846a15431092a732b",
+  "file": "01003_1050010038321E00_120022031332_0_8190.png"
+ },
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022031332/2023-12-30/1050010038321E00-visual.tif",
+  "catalog_id": "1050010038321E00",
+  "platform": "GE01",
+  "gsd_nominal": 0.42,
+  "datetime": "2023-12-30 01:41:13Z",
+  "quadkey": "120022031332",
+  "epsg": 32653,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 1638,
+  "row": 9828,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0152,
+   "low_freq_std": 45.7969,
+   "line_segments": 678,
+   "edge_density": 0.1211
+  },
+  "sha256": "2880bfb7d86dae93432ba51e53a9dde173b117d30b121bb9f0c8e7a986c98301",
+  "file": "01004_1050010038321E00_120022031332_1638_9828.png"
+ },
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022120132/2023-08-29/104001008A509B00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022120132/2023-08-29/104001008A509B00-visual.tif",
+  "catalog_id": "104001008A509B00",
+  "platform": "WV03",
+  "gsd_nominal": 0.33,
+  "datetime": "2023-08-29 01:48:32Z",
+  "quadkey": "120022120132",
+  "epsg": 32653,
+  "off_nadir": 15.8,
+  "clouds_percent": 0,
+  "col": 11466,
+  "row": 3276,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0029,
+   "low_freq_std": 17.1744,
+   "line_segments": 205,
+   "edge_density": 0.0498
+  },
+  "sha256": "ce062d65a98c925c0b9bd7325f59ca6931c3f7deb7c9d3798e69b6b21de015f8",
+  "file": "01005_104001008A509B00_120022120132_11466_3276.png"
+ },
+ {
+  "event": "Japan-Earthquake-Jan-2024",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022120132/2023-08-29/104001008A509B00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Japan-Earthquake-Jan-2024/ard/53/120022120132/2023-08-29/104001008A509B00-visual.tif",
+  "catalog_id": "104001008A509B00",
+  "platform": "WV03",
+  "gsd_nominal": 0.33,
+  "datetime": "2023-08-29 01:48:32Z",
+  "quadkey": "120022120132",
+  "epsg": 32653,
+  "off_nadir": 15.8,
+  "clouds_percent": 0,
+  "col": 11466,
+  "row": 4914,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0047,
+   "low_freq_std": 22.4305,
+   "line_segments": 283,
+   "edge_density": 0.0665
+  },
+  "sha256": "86cd86300814dbc5ac37de558691b7697d356e630b927c4b85a406f4b35e6034",
+  "file": "01006_104001008A509B00_120022120132_11466_4914.png"
+ }
+]

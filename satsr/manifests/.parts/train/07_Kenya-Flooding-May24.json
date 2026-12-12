@@ -1,0 +1,622 @@
+[
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111032202",
+  "epsg": 32737,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 14742,
+  "row": 14742,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0007,
+   "low_freq_std": 20.6848,
+   "line_segments": 107,
+   "edge_density": 0.0224
+  },
+  "sha256": "aae1f6224af16ad38c0e122b313bb7ba794f1369c1c3028679a04c23984e80d1",
+  "file": "07000_104001008E063C00_211111032202_14742_14742.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111032202",
+  "epsg": 32737,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 1638,
+  "row": 6552,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0034,
+   "low_freq_std": 13.1224,
+   "line_segments": 117,
+   "edge_density": 0.0095
+  },
+  "sha256": "97d7c1ad26d114450345ad550623df634c4d0270e2f0436e55fafbd8761e6307",
+  "file": "07001_104001008E063C00_211111032202_1638_6552.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111032202",
+  "epsg": 32737,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 0,
+  "row": 6552,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0,
+   "low_freq_std": 12.1193,
+   "line_segments": 130,
+   "edge_density": 0.0133
+  },
+  "sha256": "eb23202cc5dfa466b7c04c15acb6d721d141ca8772f550d4090c697f3a31b8aa",
+  "file": "07002_104001008E063C00_211111032202_0_6552.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032202/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111032202",
+  "epsg": 32737,
+  "off_nadir": 10.3,
+  "clouds_percent": 0,
+  "col": 14742,
+  "row": 13104,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0007,
+   "low_freq_std": 11.157,
+   "line_segments": 210,
+   "edge_density": 0.0351
+  },
+  "sha256": "19a55cb9867e633df2b903ce0328941a19a5fb2f9106c4bb911fe31c4b83dfb4",
+  "file": "07003_104001008E063C00_211111032202_14742_13104.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023132/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023132/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:01Z",
+  "quadkey": "211111023132",
+  "epsg": 32737,
+  "off_nadir": 11.4,
+  "clouds_percent": 0,
+  "col": 13104,
+  "row": 0,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0013,
+   "low_freq_std": 15.8866,
+   "line_segments": 429,
+   "edge_density": 0.0614
+  },
+  "sha256": "622abc9e23e9c85a8a869dc5cf96c68dee7211743591a684754ed5963f3509a7",
+  "file": "07004_104001008E063C00_211111023132_13104_0.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023130/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023130/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:02Z",
+  "quadkey": "211111023130",
+  "epsg": 32737,
+  "off_nadir": 12.2,
+  "clouds_percent": 0,
+  "col": 14742,
+  "row": 1638,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0001,
+   "low_freq_std": 8.0119,
+   "line_segments": 225,
+   "edge_density": 0.0643
+  },
+  "sha256": "e15e4008391f2a4faa3220fe63546260b02f139b4820877a52d99a962ee101d5",
+  "file": "07005_104001008E063C00_211111023130_14742_1638.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023130/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023130/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:02Z",
+  "quadkey": "211111023130",
+  "epsg": 32737,
+  "off_nadir": 12.2,
+  "clouds_percent": 0,
+  "col": 14742,
+  "row": 9828,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0014,
+   "low_freq_std": 10.4857,
+   "line_segments": 72,
+   "edge_density": 0.0097
+  },
+  "sha256": "6ad57005d3978056b758cca5b3da38db5fee892f2d07952bf6779e0eba139a57",
+  "file": "07006_104001008E063C00_211111023130_14742_9828.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032023/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032023/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:01Z",
+  "quadkey": "211111032023",
+  "epsg": 32737,
+  "off_nadir": 12.0,
+  "clouds_percent": 0,
+  "col": 0,
+  "row": 4914,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0022,
+   "low_freq_std": 20.9785,
+   "line_segments": 364,
+   "edge_density": 0.0494
+  },
+  "sha256": "cbc681b024ed8a8f4a31a4618b696b23d9b283b8fe5e8dfedd9a72fde7963005",
+  "file": "07007_104001008E063C00_211111032023_0_4914.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032220/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032220/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:58Z",
+  "quadkey": "211111032220",
+  "epsg": 32737,
+  "off_nadir": 9.8,
+  "clouds_percent": 0,
+  "col": 6552,
+  "row": 6552,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0,
+   "low_freq_std": 9.3276,
+   "line_segments": 115,
+   "edge_density": 0.0082
+  },
+  "sha256": "fbf7dfaf607f321306daa2af0cc46d035c2a535d8c263544a2c65d21e266c434",
+  "file": "07008_104001008E063C00_211111032220_6552_6552.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023313/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023313/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111023313",
+  "epsg": 32737,
+  "off_nadir": 10.0,
+  "clouds_percent": 0,
+  "col": 4914,
+  "row": 8190,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0033,
+   "low_freq_std": 18.1775,
+   "line_segments": 209,
+   "edge_density": 0.0184
+  },
+  "sha256": "dd800669c669eda442ad6f473a328f14bb14a1aa88078d806b44f50bbb89f789",
+  "file": "07009_104001008E063C00_211111023313_4914_8190.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023313/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023313/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111023313",
+  "epsg": 32737,
+  "off_nadir": 10.0,
+  "clouds_percent": 0,
+  "col": 8190,
+  "row": 8190,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0,
+   "low_freq_std": 9.5418,
+   "line_segments": 141,
+   "edge_density": 0.009
+  },
+  "sha256": "f63b7f4b132a8815f0f91099dba37ac6164b42a48495801856f48729aaccdfae",
+  "file": "07010_104001008E063C00_211111023313_8190_8190.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023313/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023313/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111023313",
+  "epsg": 32737,
+  "off_nadir": 10.0,
+  "clouds_percent": 0,
+  "col": 6552,
+  "row": 4914,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0004,
+   "low_freq_std": 13.4492,
+   "line_segments": 234,
+   "edge_density": 0.0173
+  },
+  "sha256": "18304cf03f53f830dc162e8849c3f59555f9db4acee7335c053ea68412faee7f",
+  "file": "07011_104001008E063C00_211111023313_6552_4914.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032203/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032203/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111032203",
+  "epsg": 32737,
+  "off_nadir": 10.5,
+  "clouds_percent": 0,
+  "col": 0,
+  "row": 11466,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.003,
+   "low_freq_std": 15.9173,
+   "line_segments": 403,
+   "edge_density": 0.0495
+  },
+  "sha256": "6ee2d4df2a963568eaeb47aa8197057052d52d74c4ebd0948715992f8ea076de",
+  "file": "07012_104001008E063C00_211111032203_0_11466.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032203/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032203/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111032203",
+  "epsg": 32737,
+  "off_nadir": 10.5,
+  "clouds_percent": 0,
+  "col": 0,
+  "row": 13104,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0027,
+   "low_freq_std": 18.4683,
+   "line_segments": 337,
+   "edge_density": 0.0785
+  },
+  "sha256": "f05b20bb505e9f2344de5bf0cc3f1b57c12a93f13e73dca7a017086e60cc416f",
+  "file": "07013_104001008E063C00_211111032203_0_13104.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023113/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023113/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:02Z",
+  "quadkey": "211111023113",
+  "epsg": 32737,
+  "off_nadir": 12.8,
+  "clouds_percent": 0,
+  "col": 9828,
+  "row": 13104,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0057,
+   "low_freq_std": 19.9827,
+   "line_segments": 1275,
+   "edge_density": 0.1541
+  },
+  "sha256": "6be54f7f558a3c8af35c1cbc3a5857fc7fc5aa3850814e08823a40598975b0d9",
+  "file": "07014_104001008E063C00_211111023113_9828_13104.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032200/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032200/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:00Z",
+  "quadkey": "211111032200",
+  "epsg": 32737,
+  "off_nadir": 11.1,
+  "clouds_percent": 0,
+  "col": 6552,
+  "row": 4914,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0001,
+   "low_freq_std": 11.2237,
+   "line_segments": 74,
+   "edge_density": 0.007
+  },
+  "sha256": "669988c728cfb298f48b008af62189d5a560c708a5aae22905e97ed86e20af38",
+  "file": "07015_104001008E063C00_211111032200_6552_4914.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032200/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111032200/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:00Z",
+  "quadkey": "211111032200",
+  "epsg": 32737,
+  "off_nadir": 11.1,
+  "clouds_percent": 0,
+  "col": 4914,
+  "row": 4914,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0003,
+   "low_freq_std": 12.5576,
+   "line_segments": 69,
+   "edge_density": 0.0051
+  },
+  "sha256": "b8de791cae21753788bcce7f013134477c5a6d993bf87b7404be6171a8aa3d67",
+  "file": "07016_104001008E063C00_211111032200_4914_4914.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023131/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023131/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:02Z",
+  "quadkey": "211111023131",
+  "epsg": 32737,
+  "off_nadir": 12.3,
+  "clouds_percent": 0,
+  "col": 9828,
+  "row": 6552,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0001,
+   "low_freq_std": 11.4494,
+   "line_segments": 162,
+   "edge_density": 0.0255
+  },
+  "sha256": "40c3804077d8b7df0d8c4326c1b32432f6abe6074c5b81bfdfd791fd6c015003",
+  "file": "07017_104001008E063C00_211111023131_9828_6552.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023131/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023131/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:01:02Z",
+  "quadkey": "211111023131",
+  "epsg": 32737,
+  "off_nadir": 12.3,
+  "clouds_percent": 0,
+  "col": 13104,
+  "row": 6552,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0003,
+   "low_freq_std": 8.6785,
+   "line_segments": 96,
+   "edge_density": 0.0192
+  },
+  "sha256": "3fa7e2732f18c852ddc8bc9842091f901d9b9b5d512b550d9445bce9a135411a",
+  "file": "07018_104001008E063C00_211111023131_13104_6552.png"
+ },
+ {
+  "event": "Kenya-Flooding-May24",
+  "item": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023312/2023-11-30/104001008E063C00.json",
+  "visual": "https://maxar-opendata.s3.amazonaws.com/events/Kenya-Flooding-May24/ard/37/211111023312/2023-11-30/104001008E063C00-visual.tif",
+  "catalog_id": "104001008E063C00",
+  "platform": "WV03",
+  "gsd_nominal": 0.32,
+  "datetime": "2023-11-30 08:00:59Z",
+  "quadkey": "211111023312",
+  "epsg": 32737,
+  "off_nadir": 9.9,
+  "clouds_percent": 0,
+  "col": 14742,
+  "row": 9828,
+  "read_w": 1638,
+  "read_h": 1638,
+  "source_gsd_m": [
+   0.3052,
+   0.3052
+  ],
+  "hr_gsd_m": 0.5,
+  "stats": {
+   "nodata": false,
+   "cloud_fraction": 0.0,
+   "low_freq_std": 14.5066,
+   "line_segments": 70,
+   "edge_density": 0.0274
+  },
+  "sha256": "b44381f5ccf272751f3dc6c00b1611dae4c199f196f96c3bc883ae344e69a66f",
+  "file": "07019_104001008E063C00_211111023312_14742_9828.png"
+ }
+]

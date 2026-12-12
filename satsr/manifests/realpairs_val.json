@@ -1,0 +1,618 @@
+{
+ "split": "val",
+ "protocol_version": "0.1",
+ "scales": [
+  4,
+  10
+ ],
+ "source": {
+  "name": "Maxar Open Data Program",
+  "catalog": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+  "asset": "ms_analytic (multispectral, 16-bit, native 1.3-1.7 m)",
+  "licence": "CC BY-NC 4.0"
+ },
+ "method": "python -m satsr.realpairs --split test",
+ "n": 20,
+ "tiles": [
+  {
+   "file": "00000_1040010030544E00_120000303013_0_8190.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303013/2017-08-08/1040010030544E00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    714843.75,
+    4912656.86,
+    715343.628,
+    4912156.982
+   ],
+   "ms_native_gsd_m": 1.3166,
+   "x4": {
+    "shift_lr_px": 0.035,
+    "psnr_vs_area_real": 33.249,
+    "psnr_vs_area_sensor": 34.388,
+    "sha256": "cb348f7121679f94d4786e88f0b08f0b7335134708fa7d2c4940f14fa6265677"
+   },
+   "x10": {
+    "shift_lr_px": 0.01,
+    "psnr_vs_area_real": 37.06,
+    "psnr_vs_area_sensor": 33.359,
+    "sha256": "b735cbad4d2ad5da0fe8931433ac841820d2d514dc9e9dbd26f52584177b86e4"
+   }
+  },
+  {
+   "file": "00001_1050010032B2A600_120000303123_11466_13104.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303123/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    728342.896,
+    4901157.227,
+    728842.773,
+    4900657.349
+   ],
+   "ms_native_gsd_m": 1.726,
+   "x4": {
+    "shift_lr_px": 0.056,
+    "psnr_vs_area_real": 32.285,
+    "psnr_vs_area_sensor": 37.302,
+    "sha256": "ca82e25ebb7dbc23eb863ae027e5425ed43bbb32338e19acbe77d7deda9b2e0f"
+   },
+   "x10": {
+    "shift_lr_px": 0.049,
+    "psnr_vs_area_real": 36.78,
+    "psnr_vs_area_sensor": 34.527,
+    "sha256": "6eb30fe0e06d9b5cefb0f8a54ed20559490d49ff54c86dace908e148275ff3b1"
+   }
+  },
+  {
+   "file": "00002_1050010032B2A600_120000303123_8190_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303123/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    727343.14,
+    4904656.372,
+    727843.018,
+    4904156.494
+   ],
+   "ms_native_gsd_m": 1.726,
+   "x4": {
+    "shift_lr_px": 0.058,
+    "psnr_vs_area_real": 34.505,
+    "psnr_vs_area_sensor": 38.934,
+    "sha256": "86925edfb92edc29238953d236641c38b3d007d22ea5bc70ea2737cae234b967"
+   },
+   "x10": {
+    "shift_lr_px": 0.027,
+    "psnr_vs_area_real": 40.491,
+    "psnr_vs_area_sensor": 36.534,
+    "sha256": "e049d5b7a3f92b2fe7b3a07eff1e14673ea1584520cd16e65f1a9c0b2034b472"
+   }
+  },
+  {
+   "file": "00003_104005003ADC5C00_120000321013_1638_3276.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000321013/2021-10-29/104005003ADC5C00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    715343.628,
+    4874156.494,
+    715843.506,
+    4873656.616
+   ],
+   "ms_native_gsd_m": 1.3977,
+   "x4": {
+    "shift_lr_px": 0.084,
+    "psnr_vs_area_real": 35.475,
+    "psnr_vs_area_sensor": 40.561,
+    "sha256": "7dd93b1bdd8f94efca3d790fb9e5a567092ffe261618359118bce9bffa722a98"
+   },
+   "x10": {
+    "shift_lr_px": 0.057,
+    "psnr_vs_area_real": 39.069,
+    "psnr_vs_area_sensor": 38.646,
+    "sha256": "7135add87c84bdf1b6a1746c2be564ac99a8af0886e0410c310777258a2f2dca"
+   }
+  },
+  {
+   "file": "00004_104005003ADC5C00_120000321013_1638_4914.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV03",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000321013/2021-10-29/104005003ADC5C00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    715343.628,
+    4873656.616,
+    715843.506,
+    4873156.738
+   ],
+   "ms_native_gsd_m": 1.3977,
+   "x4": {
+    "shift_lr_px": 0.131,
+    "psnr_vs_area_real": 35.793,
+    "psnr_vs_area_sensor": 40.062,
+    "sha256": "3aafb706780acee13771efd86d450e83c901b9324a29a8604e24297810e255d1"
+   },
+   "x10": {
+    "shift_lr_px": 0.037,
+    "psnr_vs_area_real": 39.223,
+    "psnr_vs_area_sensor": 37.661,
+    "sha256": "af62b330fe3f675b6a1af8d0d3c3fd329c748892fd4d1bf3f572bd71d1db7d9b"
+   }
+  },
+  {
+   "file": "00005_103005009DF96A00_120000303133_6552_14742.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV02",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303133/2020-04-16/103005009DF96A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    736843.262,
+    4900657.349,
+    737343.14,
+    4900157.471
+   ],
+   "ms_native_gsd_m": 1.8569,
+   "x4": {
+    "shift_lr_px": 0.023,
+    "psnr_vs_area_real": 33.7,
+    "psnr_vs_area_sensor": 37.87,
+    "sha256": "70e32b84803b8115ec4a900a7d70e80e58bff380e4187cdca9744ce4b7499ab9"
+   },
+   "x10": {
+    "shift_lr_px": 0.086,
+    "psnr_vs_area_real": 38.42,
+    "psnr_vs_area_sensor": 36.204,
+    "sha256": "3ce0f5c8243a644211b677ecf0187fecf6ceeff57c1eaa67650ac2bd054036b5"
+   }
+  },
+  {
+   "file": "00006_103005009DF96A00_120000303133_14742_11466.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV02",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303133/2020-04-16/103005009DF96A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    739342.651,
+    4901657.104,
+    739842.529,
+    4901157.227
+   ],
+   "ms_native_gsd_m": 1.8569,
+   "x4": {
+    "shift_lr_px": 0.066,
+    "psnr_vs_area_real": 32.743,
+    "psnr_vs_area_sensor": 36.978,
+    "sha256": "75a4852093422c00600d55d85685129b78f6c688421772cbff9e45744bd94ae9"
+   },
+   "x10": {
+    "shift_lr_px": 0.036,
+    "psnr_vs_area_real": 36.385,
+    "psnr_vs_area_sensor": 33.831,
+    "sha256": "de633fe783139f21dfc2a0344dc71b898121a04935f47542b8a786fe5ef83566"
+   }
+  },
+  {
+   "file": "00007_1050410012C31100_031111212301_1638_8190.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/33/031111212301/2015-05-28/1050410012C31100-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    285343.628,
+    4897656.86,
+    285843.506,
+    4897156.982
+   ],
+   "ms_native_gsd_m": 1.8187,
+   "x4": {
+    "shift_lr_px": 0.012,
+    "psnr_vs_area_real": 32.666,
+    "psnr_vs_area_sensor": 38.621,
+    "sha256": "1f97918031b609005aeecf1485913e0380349fa929e2db0c1d10be8a09e1be02"
+   },
+   "x10": {
+    "shift_lr_px": 0.018,
+    "psnr_vs_area_real": 36.754,
+    "psnr_vs_area_sensor": 34.592,
+    "sha256": "6d008b498ee19848af8d96c5b494c71705a8dbfae506aaec093521b1505b6b37"
+   }
+  },
+  {
+   "file": "00008_1050410012C31100_031111212301_1638_9828.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/33/031111212301/2015-05-28/1050410012C31100-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    285343.628,
+    4897156.982,
+    285843.506,
+    4896657.104
+   ],
+   "ms_native_gsd_m": 1.8187,
+   "x4": {
+    "shift_lr_px": 0.062,
+    "psnr_vs_area_real": 35.132,
+    "psnr_vs_area_sensor": 41.468,
+    "sha256": "cbd7cc9145b5159f862b3de213a1c633986c7410beb10b97d9c1c38e23496332"
+   },
+   "x10": {
+    "shift_lr_px": 0.03,
+    "psnr_vs_area_real": 39.89,
+    "psnr_vs_area_sensor": 38.324,
+    "sha256": "563cf7416e4b4e3a665ef2586bae49053a8974869b3bafa3111812f3c70ebcd4"
+   }
+  },
+  {
+   "file": "00009_103005009DF96A00_031111212022_1638_11466.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV02",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/33/031111212022/2020-04-16/103005009DF96A00-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    260343.628,
+    4901657.104,
+    260843.506,
+    4901157.227
+   ],
+   "ms_native_gsd_m": 1.8569,
+   "x4": {
+    "shift_lr_px": 0.117,
+    "psnr_vs_area_real": 32.472,
+    "psnr_vs_area_sensor": 37.091,
+    "sha256": "f2bd2ad1f469f4eb74167265022f95d038f9bb4ecde7ea029e0560b88ac11e4e"
+   },
+   "x10": {
+    "shift_lr_px": 0.055,
+    "psnr_vs_area_real": 35.655,
+    "psnr_vs_area_sensor": 34.272,
+    "sha256": "2a863af7e207fa879d7ff7f0d8da9c2649e751a054f2e905eef12b7c9d4e0534"
+   }
+  },
+  {
+   "file": "00010_10300500CCF8B300_120000303120_8190_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV02",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303120/2022-05-21/10300500CCF8B300-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    722343.14,
+    4909656.372,
+    722843.018,
+    4909156.494
+   ],
+   "ms_native_gsd_m": 1.9445,
+   "x4": {
+    "shift_lr_px": 0.036,
+    "psnr_vs_area_real": 31.633,
+    "psnr_vs_area_sensor": 36.864,
+    "sha256": "683a196166ad1ed65ff7285b183fb61e325056bf195daad3fb239756bac1c9c6"
+   },
+   "x10": {
+    "shift_lr_px": 0.016,
+    "psnr_vs_area_real": 36.373,
+    "psnr_vs_area_sensor": 34.621,
+    "sha256": "e9727d63422d695eedcc2b15a9b1c25378eebae300dce9eeda71e97f38bf29e9"
+   }
+  },
+  {
+   "file": "00011_1050010032B2A600_120000303130_13104_0.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303130/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    733842.773,
+    4910156.25,
+    734342.651,
+    4909656.372
+   ],
+   "ms_native_gsd_m": 1.7464,
+   "x4": {
+    "shift_lr_px": 0.012,
+    "psnr_vs_area_real": 31.868,
+    "psnr_vs_area_sensor": 36.995,
+    "sha256": "3e33d29290408baf4537c43d161ac04463d0b320b0d1e765428a9dd9c04b64c4"
+   },
+   "x10": {
+    "shift_lr_px": 0.07,
+    "psnr_vs_area_real": 38.155,
+    "psnr_vs_area_sensor": 36.292,
+    "sha256": "5c9a4e80b8e4cff0285ee02286037cb2b447f389d819f2c4e818fc662e55f58c"
+   }
+  },
+  {
+   "file": "00012_1050010032B2A600_120000303130_4914_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303130/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    731343.384,
+    4909656.372,
+    731843.262,
+    4909156.494
+   ],
+   "ms_native_gsd_m": 1.7464,
+   "x4": {
+    "shift_lr_px": 0.02,
+    "psnr_vs_area_real": 32.893,
+    "psnr_vs_area_sensor": 38.487,
+    "sha256": "b252383e34e8a00192591548ae9a8fcb2b8f81f64236be21514c6a450e0c78ec"
+   },
+   "x10": {
+    "shift_lr_px": 0.022,
+    "psnr_vs_area_real": 39.043,
+    "psnr_vs_area_sensor": 36.682,
+    "sha256": "4300d3b241a481ff8e23fe4a2c06d5f8f0625536319bd2ea528bf327dfd98a8b"
+   }
+  },
+  {
+   "file": "00013_1050010032B2A600_120000303130_4914_13104.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303130/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    731343.384,
+    4906157.227,
+    731843.262,
+    4905657.349
+   ],
+   "ms_native_gsd_m": 1.7464,
+   "x4": {
+    "shift_lr_px": 0.026,
+    "psnr_vs_area_real": 34.761,
+    "psnr_vs_area_sensor": 38.736,
+    "sha256": "22647374cd3f8e13bbce8dcaf9656b1f8268e9d0118e0c0603f5d57c9f80a377"
+   },
+   "x10": {
+    "shift_lr_px": 0.043,
+    "psnr_vs_area_real": 39.882,
+    "psnr_vs_area_sensor": 35.914,
+    "sha256": "f3cc8c1b660c08f12f5ceb8699973cd96a0556066dbc597a39e35f3b8aad4bbc"
+   }
+  },
+  {
+   "file": "00014_10300500CCF8B300_120000303121_1638_3276.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV02",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303121/2022-05-21/10300500CCF8B300-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    725343.628,
+    4909156.494,
+    725843.506,
+    4908656.616
+   ],
+   "ms_native_gsd_m": 1.9453,
+   "x4": {
+    "shift_lr_px": 0.165,
+    "psnr_vs_area_real": 29.827,
+    "psnr_vs_area_sensor": 34.047,
+    "sha256": "f879c18da90b8e1a7caa6f3f4eba65dd8102fee38206871c36484237f8f762b4"
+   },
+   "x10": {
+    "shift_lr_px": 0.023,
+    "psnr_vs_area_real": 38.117,
+    "psnr_vs_area_sensor": 34.863,
+    "sha256": "37b852b9adf788c5a568f58b216c7f323fd332833e9f05b2d4b93a0378c2a32d"
+   }
+  },
+  {
+   "file": "00015_10300500CCF8B300_120000303121_1638_4914.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "WV02",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303121/2022-05-21/10300500CCF8B300-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    725343.628,
+    4908656.616,
+    725843.506,
+    4908156.738
+   ],
+   "ms_native_gsd_m": 1.9453,
+   "x4": {
+    "shift_lr_px": 0.062,
+    "psnr_vs_area_real": 31.362,
+    "psnr_vs_area_sensor": 37.064,
+    "sha256": "025a043915e14530470317f33f728aa2662e0b7566012649f7804e9e7ca81341"
+   },
+   "x10": {
+    "shift_lr_px": 0.013,
+    "psnr_vs_area_real": 33.639,
+    "psnr_vs_area_sensor": 33.569,
+    "sha256": "692d004f974c5e18ea20f14592174fccad6dbfa1f6eab1a222ba26f37f6baac4"
+   }
+  },
+  {
+   "file": "00016_1050410012C31100_031111212302_9828_4914.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/33/031111212302/2015-05-28/1050410012C31100-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    282843.018,
+    4893656.616,
+    283342.896,
+    4893156.738
+   ],
+   "ms_native_gsd_m": 1.8389,
+   "x4": {
+    "shift_lr_px": 0.096,
+    "psnr_vs_area_real": 31.354,
+    "psnr_vs_area_sensor": 38.395,
+    "sha256": "3ec82bfe7cae66b4887f39829aeceeb98babc921aaf5a8750ea39ab7cd970602"
+   },
+   "x10": {
+    "shift_lr_px": 0.066,
+    "psnr_vs_area_real": 36.493,
+    "psnr_vs_area_sensor": 34.459,
+    "sha256": "e9290f25f6e118042d4e67e602777b10f3bacc4bb5383944d2e9f894f016c4f0"
+   }
+  },
+  {
+   "file": "00017_1050010032B2A600_120000303132_4914_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303132/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    731343.384,
+    4904656.372,
+    731843.262,
+    4904156.494
+   ],
+   "ms_native_gsd_m": 1.7372,
+   "x4": {
+    "shift_lr_px": 0.053,
+    "psnr_vs_area_real": 34.179,
+    "psnr_vs_area_sensor": 37.951,
+    "sha256": "3df11cbe2a9b6a191dfccd946fc53a7684bd97862c52e23ea90e2c7e82085f44"
+   },
+   "x10": {
+    "shift_lr_px": 0.032,
+    "psnr_vs_area_real": 39.375,
+    "psnr_vs_area_sensor": 36.134,
+    "sha256": "88d128fe13787a776b744fc9302f92cd6122a8f8f8263d4a045130b025eb72ac"
+   }
+  },
+  {
+   "file": "00018_1050010032B2A600_120000303120_3276_9828.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303120/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    720843.506,
+    4907156.982,
+    721343.384,
+    4906657.104
+   ],
+   "ms_native_gsd_m": 1.7243,
+   "x4": {
+    "shift_lr_px": 0.033,
+    "psnr_vs_area_real": 32.85,
+    "psnr_vs_area_sensor": 38.348,
+    "sha256": "eda88d59c06e5f02eea533eea87f34f663f87dca023adda3492b22fdb93bc9d2"
+   },
+   "x10": {
+    "shift_lr_px": 0.056,
+    "psnr_vs_area_real": 35.606,
+    "psnr_vs_area_sensor": 35.201,
+    "sha256": "99357caca66f80c18d4ab222eb6fd8211e96d1235e64dd41256465d1b607aa52"
+   }
+  },
+  {
+   "file": "00019_1050010032B2A600_120000303120_13104_1638.png",
+   "event": "Emilia-Romagna-Italy-flooding-may23",
+   "platform": "GE01",
+   "ms": "https://maxar-opendata.s3.amazonaws.com/events/Emilia-Romagna-Italy-flooding-may23/ard/32/120000303120/2023-04-06/1050010032B2A600-ms.tif",
+   "ms_bands": [
+    "BAND_R",
+    "BAND_G",
+    "BAND_B"
+   ],
+   "footprint": [
+    723842.773,
+    4909656.372,
+    724342.651,
+    4909156.494
+   ],
+   "ms_native_gsd_m": 1.7243,
+   "x4": {
+    "shift_lr_px": 0.042,
+    "psnr_vs_area_real": 31.026,
+    "psnr_vs_area_sensor": 36.573,
+    "sha256": "37825606d687ba7b3414b977bcb0ac7b955732c09ec3cb3b48be00427344b27c"
+   },
+   "x10": {
+    "shift_lr_px": 0.014,
+    "psnr_vs_area_real": 36.305,
+    "psnr_vs_area_sensor": 33.425,
+    "sha256": "343bc45e62c104a6287446bd40a07627012082557dd2c7a25218d01594c77d52"
+   }
+  }
+ ]
+}

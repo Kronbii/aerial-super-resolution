@@ -1,0 +1,2204 @@
+{
+ "split": "train",
+ "source": "Microsoft Global ML Building Footprints, CDLA-Permissive-2.0",
+ "method": "python -m satsr.labels --split test",
+ "n": 366,
+ "tiles": [
+  {
+   "file": "00000_1040010082698700_031133012313_3276_6552.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00001_10300100E2B30500_031133023112_9828_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00002_10300100E2B30500_031133023112_13104_9828.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00003_10300100E2B30500_031133023112_14742_11466.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00004_10300100E2B30500_031133023112_11466_13104.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00005_10300100E2B30500_031133023112_11466_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00006_10300100E2B30500_031133023112_14742_13104.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00007_10300100E2B30500_031133023112_13104_13104.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00008_10300100E2B30500_031133023112_13104_11466.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00009_10300100E2B30500_031133023112_14742_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00010_1040010083278E00_031133012300_11466_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00011_1040010083278E00_031133012300_9828_4914.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 37,
+   "building_fraction": 0.0221
+  },
+  {
+   "file": "00012_1040010083278E00_031133012300_13104_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00013_1040010083278E00_031133012300_8190_8190.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 2,
+   "building_fraction": 0.0005
+  },
+  {
+   "file": "00014_1040010083278E00_031133012300_9828_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00015_1040010083278E00_031133012300_6552_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00016_1040010083278E00_031133012300_6552_11466.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00017_1040010083278E00_031133012300_6552_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00018_1040010083278E00_031133012300_9828_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 32,
+   "building_fraction": 0.015
+  },
+  {
+   "file": "00019_1040010083278E00_031133012300_8190_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00020_10300100E2514200_031131330322_11466_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00021_10300100E2514200_031131330322_13104_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00022_10300100E2514200_031131330322_4914_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00023_10300100E2514200_031131330322_1638_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00024_10300100E2514200_031131330322_0_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00025_10300100E2514200_031131330322_6552_4914.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00026_10300100E2514200_031131330322_13104_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00027_10300100E2514200_031131330322_4914_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00028_10300100E2514200_031131330322_11466_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00029_10300100E2514200_031131330322_0_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 14,
+   "building_fraction": 0.008
+  },
+  {
+   "file": "00030_104001008209EE00_031133110200_9828_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0001
+  },
+  {
+   "file": "00031_104001008209EE00_031133110200_4914_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00032_104001008209EE00_031133110200_13104_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00033_104001008209EE00_031133110200_6552_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00034_104001008209EE00_031133110200_3276_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0007
+  },
+  {
+   "file": "00035_104001008209EE00_031133110200_4914_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0001
+  },
+  {
+   "file": "00036_104001008209EE00_031133110200_8190_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00037_104001008209EE00_031133110200_9828_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00038_104001008209EE00_031133110200_8190_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 2,
+   "building_fraction": 0.0017
+  },
+  {
+   "file": "00039_1040010082530900_031133012101_3276_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "00040_1040010082530900_031133012101_8190_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00041_1040010082530900_031133012101_6552_11466.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "00042_1040010082530900_031133012101_4914_14742.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00043_1040010067C49900_120020232102_11466_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00044_1040010067C49900_120020232102_13104_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00045_1040010067C49900_120020232102_3276_4914.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00046_1040010067C49900_120020232102_3276_8190.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 37,
+   "building_fraction": 0.0173
+  },
+  {
+   "file": "00047_1040010067C49900_120020232102_13104_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00048_1040010067C49900_120020232102_14742_4914.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00049_1040010067C49900_120020232102_9828_4914.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 8,
+   "building_fraction": 0.0067
+  },
+  {
+   "file": "00050_1040010067C49900_120020232102_8190_8190.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00051_1040010067C49900_120020232102_6552_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 19,
+   "building_fraction": 0.02
+  },
+  {
+   "file": "00052_1040010067C49900_120020232102_14742_9828.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00053_104001008209EE00_031133110020_14742_6552.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00054_104001008209EE00_031133110020_3276_9828.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.001
+  },
+  {
+   "file": "00055_104001008209EE00_031133110020_9828_8190.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00056_104001008209EE00_031133110020_8190_11466.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00057_104001008209EE00_031133110020_13104_9828.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00058_104001008209EE00_031133110020_14742_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 18,
+   "building_fraction": 0.0115
+  },
+  {
+   "file": "00059_104001008209EE00_031133110020_4914_13104.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00060_104001008209EE00_031133110020_13104_1638.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 10,
+   "building_fraction": 0.0051
+  },
+  {
+   "file": "00061_104001008209EE00_031133110020_14742_9828.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00062_104001008209EE00_031133110020_6552_11466.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00063_1040010080453800_031131330330_14742_9828.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0003
+  },
+  {
+   "file": "00064_1040010080453800_031131330330_13104_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00065_10300100E0287700_031133012303_3276_8190.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00066_10300100E0287700_031133012303_13104_0.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 1,
+   "building_fraction": 0.0001
+  },
+  {
+   "file": "00067_10300500D9F8E600_031133113033_6552_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00068_10300500D9F8E600_031133113033_4914_3276.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "00069_10300100E383D900_031133100003_1638_13104.png",
+   "event": "Kahramanmaras-turkey-earthquake-23",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "01000_104001008A509B00_120022120310_13104_8190.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 245,
+   "building_fraction": 0.1017
+  },
+  {
+   "file": "01001_1050010038321E00_120022031332_1638_8190.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 23,
+   "building_fraction": 0.0142
+  },
+  {
+   "file": "01002_1050010038321E00_120022031332_0_9828.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 128,
+   "building_fraction": 0.0534
+  },
+  {
+   "file": "01003_1050010038321E00_120022031332_0_8190.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 72,
+   "building_fraction": 0.0321
+  },
+  {
+   "file": "01004_1050010038321E00_120022031332_1638_9828.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 12,
+   "building_fraction": 0.0033
+  },
+  {
+   "file": "01005_104001008A509B00_120022120132_11466_3276.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 44,
+   "building_fraction": 0.0356
+  },
+  {
+   "file": "01006_104001008A509B00_120022120132_11466_4914.png",
+   "event": "Japan-Earthquake-Jan-2024",
+   "footprints": 26,
+   "building_fraction": 0.0243
+  },
+  {
+   "file": "04000_104001008A5FB500_213131121132_4914_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 2,
+   "building_fraction": 0.0008
+  },
+  {
+   "file": "04001_104001008A5FB500_213131121132_14742_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04002_104001008A5FB500_213131121132_3276_3276.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.0004
+  },
+  {
+   "file": "04003_104001008A5FB500_213131121132_11466_4914.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 2,
+   "building_fraction": 0.0022
+  },
+  {
+   "file": "04004_104001008A5FB500_213131121132_6552_4914.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04005_104001008A5FB500_213131121132_9828_3276.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04006_104001008A5FB500_213131121132_1638_4914.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.0006
+  },
+  {
+   "file": "04007_104001008A5FB500_213131121132_3276_4914.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04008_104001008A5FB500_213131121132_4914_0.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "04009_104001008A5FB500_213131121132_8190_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04010_10300100ED169800_213131103313_8190_4914.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 64,
+   "building_fraction": 0.069
+  },
+  {
+   "file": "04011_10300100ED169800_213131103313_9828_14742.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 27,
+   "building_fraction": 0.0192
+  },
+  {
+   "file": "04012_10300100ED169800_213131103313_11466_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04013_10300100ED169800_213131103313_14742_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 27,
+   "building_fraction": 0.0338
+  },
+  {
+   "file": "04014_10300100ED169800_213131103313_6552_0.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04015_10300100ED169800_213131103313_6552_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04016_10300100ED169800_213131103313_13104_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 13,
+   "building_fraction": 0.0068
+  },
+  {
+   "file": "04017_10300100ED169800_213131103313_6552_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "04018_10300100ED169800_213131103313_8190_0.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04019_10300100ED169800_213131103313_6552_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 4,
+   "building_fraction": 0.0023
+  },
+  {
+   "file": "04020_104001007F8F6300_213131133012_9828_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04021_1040010089157600_213131121033_9828_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04022_104001007F8F6300_213131133023_4914_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04023_104001007F8F6300_213131133023_6552_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04024_104001007F8F6300_213131133023_4914_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04025_104001007F8F6300_213131133023_3276_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04026_104001007F8F6300_213131133023_6552_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04027_104001007F8F6300_213131133023_3276_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04028_104001007F8F6300_213131133023_3276_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04029_104001007F8F6300_213131133023_4914_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04030_104001007F8F6300_213131133023_6552_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04031_104001008A5FB500_213131103331_1638_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04032_104001007F8F6300_213131131213_3276_14742.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04033_104001007F8F6300_213131131213_9828_0.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04034_104001007F8F6300_213131131213_0_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04035_104001007F8F6300_213131131213_9828_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04036_104001007F8F6300_213131131213_4914_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04037_104001007F8F6300_213131131213_0_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04038_104001007F8F6300_213131133021_4914_3276.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 6,
+   "building_fraction": 0.0036
+  },
+  {
+   "file": "04039_104001007F8F6300_213131133021_8190_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 3,
+   "building_fraction": 0.0007
+  },
+  {
+   "file": "04040_104001007F8F6300_213131133021_8190_3276.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 2,
+   "building_fraction": 0.0003
+  },
+  {
+   "file": "04041_104001007F8F6300_213131133021_3276_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04042_104001007F8F6300_213131133021_4914_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04043_104001007F8F6300_213131133021_9828_0.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 9,
+   "building_fraction": 0.0034
+  },
+  {
+   "file": "04044_104001008A5FB500_213131121103_13104_14742.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 4,
+   "building_fraction": 0.0023
+  },
+  {
+   "file": "04045_104001008A5FB500_213131121103_14742_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04046_104001008A5FB500_213131121103_14742_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 28,
+   "building_fraction": 0.0091
+  },
+  {
+   "file": "04047_104001008A5FB500_213131121103_6552_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04048_104001008A5FB500_213131121103_8190_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 9,
+   "building_fraction": 0.004
+  },
+  {
+   "file": "04049_104001008A5FB500_213131121103_13104_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 2,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "04050_104001008A5FB500_213131121103_13104_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04051_104001008A5FB500_213131121103_9828_13104.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 11,
+   "building_fraction": 0.0051
+  },
+  {
+   "file": "04052_104001008A5FB500_213131121103_11466_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 4,
+   "building_fraction": 0.0006
+  },
+  {
+   "file": "04053_104001008A5FB500_213131121103_6552_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.0003
+  },
+  {
+   "file": "04054_1040010064D36600_213131110202_14742_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 9,
+   "building_fraction": 0.002
+  },
+  {
+   "file": "04055_1040010064D36600_213131110202_13104_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 3,
+   "building_fraction": 0.0018
+  },
+  {
+   "file": "04056_1040010064D36600_213131110202_11466_8190.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04057_1040010064D36600_213131110202_8190_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04058_1040010064D36600_213131110202_14742_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 4,
+   "building_fraction": 0.0009
+  },
+  {
+   "file": "04059_1040010064D36600_213131110202_9828_9828.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 17,
+   "building_fraction": 0.008
+  },
+  {
+   "file": "04060_1040010064D36600_213131110202_9828_6552.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.0007
+  },
+  {
+   "file": "04061_1040010064D36600_213131110202_9828_14742.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 10,
+   "building_fraction": 0.0044
+  },
+  {
+   "file": "04062_1040010064D36600_213131110202_11466_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 21,
+   "building_fraction": 0.0121
+  },
+  {
+   "file": "04063_1040010064D36600_213131110202_14742_6552.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 7,
+   "building_fraction": 0.003
+  },
+  {
+   "file": "04064_1040010091A74400_213131131322_14742_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 10,
+   "building_fraction": 0.0141
+  },
+  {
+   "file": "04065_104001007F8F6300_213131131232_3276_6552.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 7,
+   "building_fraction": 0.0017
+  },
+  {
+   "file": "04066_104001007F8F6300_213131131232_4914_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04067_104001007F8F6300_213131131232_3276_4914.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "04068_104001007F8F6300_213131131232_3276_11466.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 37,
+   "building_fraction": 0.0859
+  },
+  {
+   "file": "04069_104001007F8F6300_213131131232_1638_1638.png",
+   "event": "Brazil-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05000_1040010077B01400_120200201011_0_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05001_1040010077B01400_120200201011_3276_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05002_1040010077B01400_120200201011_1638_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05003_1040010077B01400_120200201011_1638_3276.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05004_1040010077B01400_120200201011_0_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05005_1040010077B01400_120200201011_0_6552.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05006_1040010077B01400_120200201011_3276_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05007_1040010077B01400_120200201011_1638_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05008_1040010077B01400_120200201011_3276_3276.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05009_1040010077B01400_120200201011_3276_6552.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05010_10300100C028B900_120200200112_4914_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 6,
+   "building_fraction": 0.0026
+  },
+  {
+   "file": "05011_10300100C028B900_120200200112_3276_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 3,
+   "building_fraction": 0.0003
+  },
+  {
+   "file": "05012_10300100C028B900_120200200112_4914_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05013_1040010077468F00_120200201011_13104_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05014_1040010077468F00_120200201011_1638_3276.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05015_1040010077468F00_120200201011_11466_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05016_1040010077468F00_120200201011_8190_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05017_1040010077468F00_120200201011_0_3276.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05018_1040010077468F00_120200201011_13104_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05019_1040010077468F00_120200201011_9828_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05020_1040010077468F00_120200201011_0_6552.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05021_1040010077468F00_120200201011_3276_6552.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05022_1040010077468F00_120200201011_4914_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05023_1040010077468F00_120200023322_14742_0.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 32,
+   "building_fraction": 0.0189
+  },
+  {
+   "file": "05024_1040010077468F00_120200023322_13104_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 2,
+   "building_fraction": 0.0009
+  },
+  {
+   "file": "05025_10300100C028B900_120200200330_11466_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 3,
+   "building_fraction": 0.0006
+  },
+  {
+   "file": "05026_10300100C028B900_120200200330_6552_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05027_10300100C028B900_120200200330_9828_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05028_10300100C028B900_120200200330_11466_0.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 16,
+   "building_fraction": 0.0078
+  },
+  {
+   "file": "05029_10300100C028B900_120200200330_14742_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 7,
+   "building_fraction": 0.0085
+  },
+  {
+   "file": "05030_10300100C028B900_120200200330_13104_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05031_10300100C028B900_120200200330_13104_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 14,
+   "building_fraction": 0.015
+  },
+  {
+   "file": "05032_10300100C028B900_120200200330_14742_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 26,
+   "building_fraction": 0.0248
+  },
+  {
+   "file": "05033_10300100C028B900_120200200330_14742_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 15,
+   "building_fraction": 0.0062
+  },
+  {
+   "file": "05034_10300100C028B900_120200200330_13104_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 5,
+   "building_fraction": 0.0038
+  },
+  {
+   "file": "05035_1040010077B01400_120200201002_8190_1638.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 4,
+   "building_fraction": 0.0007
+  },
+  {
+   "file": "05036_1040010077B01400_120200201002_9828_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05037_1040010077B01400_120200201002_8190_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "05038_1040010077B01400_120200201002_8190_0.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 8,
+   "building_fraction": 0.0028
+  },
+  {
+   "file": "05039_1040010077B01400_120200201002_6552_0.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 1,
+   "building_fraction": 0.0001
+  },
+  {
+   "file": "05040_1040010077B01400_120200201002_6552_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05041_1040010077B01400_120200201002_6552_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05042_1040010077B01400_120200201002_8190_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05043_1040010077B01400_120200201002_6552_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 6,
+   "building_fraction": 0.0019
+  },
+  {
+   "file": "05044_1040010077468F00_120200023233_11466_1638.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 2,
+   "building_fraction": 0.0007
+  },
+  {
+   "file": "05045_1040010077468F00_120200023233_4914_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 6,
+   "building_fraction": 0.0007
+  },
+  {
+   "file": "05046_1040010077468F00_120200023233_0_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05047_1040010077468F00_120200023233_8190_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05048_1040010077468F00_120200023233_6552_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 5,
+   "building_fraction": 0.0014
+  },
+  {
+   "file": "05049_1040010077468F00_120200023233_8190_4914.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 2,
+   "building_fraction": 0.0003
+  },
+  {
+   "file": "05050_1040010077468F00_120200023233_8190_1638.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 23,
+   "building_fraction": 0.0114
+  },
+  {
+   "file": "05051_1040010077468F00_120200023233_0_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 15,
+   "building_fraction": 0.0041
+  },
+  {
+   "file": "05052_1040010077468F00_120200023233_9828_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05053_1040010077468F00_120200023233_1638_3276.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 2,
+   "building_fraction": 0.0005
+  },
+  {
+   "file": "05054_1040010077468F00_120200023231_0_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05055_1040010077468F00_120200023231_11466_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 11,
+   "building_fraction": 0.0052
+  },
+  {
+   "file": "05056_1040010077468F00_120200023231_6552_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05057_1040010077468F00_120200023231_14742_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 22,
+   "building_fraction": 0.0179
+  },
+  {
+   "file": "05058_1040010077468F00_120200023231_11466_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 2,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "05059_1040010077468F00_120200023231_8190_14742.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05060_1040010077468F00_120200023231_1638_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05061_1040010077468F00_120200023231_9828_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05062_1040010077468F00_120200023231_6552_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05063_1040010077468F00_120200023231_4914_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "05064_10400100737B8400_120200201312_13104_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 4,
+   "building_fraction": 0.0011
+  },
+  {
+   "file": "05065_10400100777CAA00_120200210000_1638_11466.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 4,
+   "building_fraction": 0.002
+  },
+  {
+   "file": "05066_10400100777CAA00_120200210000_0_13104.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 5,
+   "building_fraction": 0.001
+  },
+  {
+   "file": "05067_10400100777CAA00_120200210000_0_8190.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 32,
+   "building_fraction": 0.0108
+  },
+  {
+   "file": "05068_10400100777CAA00_120200210000_1638_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 50,
+   "building_fraction": 0.0178
+  },
+  {
+   "file": "05069_10400100777CAA00_120200210000_0_9828.png",
+   "event": "afghanistan-earthquake22",
+   "footprints": 3,
+   "building_fraction": 0.0005
+  },
+  {
+   "file": "06000_103001010F5F2A00_122000133332_1638_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06001_103001010F5F2A00_122000133332_4914_3276.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 252,
+   "building_fraction": 0.064
+  },
+  {
+   "file": "06002_103001010F5F2A00_122000133332_0_11466.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 5,
+   "building_fraction": 0.0042
+  },
+  {
+   "file": "06003_103001010F5F2A00_122000133332_3276_9828.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "06004_103001010F5F2A00_122000133332_4914_11466.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06005_103001010F5F2A00_122000133332_1638_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 22,
+   "building_fraction": 0.0058
+  },
+  {
+   "file": "06006_103001010F5F2A00_122000133332_4914_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 3,
+   "building_fraction": 0.0009
+  },
+  {
+   "file": "06007_103001010F5F2A00_122000133332_0_13104.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06008_103001010F5F2A00_122000133332_6552_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06009_103001010F5F2A00_122000133332_0_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 5,
+   "building_fraction": 0.0011
+  },
+  {
+   "file": "06010_103001010F5F2A00_122000133320_4914_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 4,
+   "building_fraction": 0.0008
+  },
+  {
+   "file": "06011_103001010F5F2A00_122000133320_1638_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06012_103001010F5F2A00_122000133320_1638_13104.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 1,
+   "building_fraction": 0.0001
+  },
+  {
+   "file": "06013_103001010F5F2A00_122000133320_14742_13104.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 9,
+   "building_fraction": 0.0018
+  },
+  {
+   "file": "06014_103001010F5F2A00_122000133320_3276_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06015_103001010F5F2A00_122000133320_14742_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06016_103001010F5F2A00_122000133320_11466_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06017_103001010F5F2A00_122000133320_6552_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06018_103001010F5F2A00_122000133320_1638_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06019_103001010F5F2A00_122000133320_11466_11466.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 1,
+   "building_fraction": 0.0003
+  },
+  {
+   "file": "06020_10500100412C0A00_122000133332_4914_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06021_10500100412C0A00_122000133332_8190_3276.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 6,
+   "building_fraction": 0.0013
+  },
+  {
+   "file": "06022_10500100412C0A00_122000133332_6552_11466.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06023_10500100412C0A00_122000133332_4914_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 3,
+   "building_fraction": 0.0009
+  },
+  {
+   "file": "06024_10500100412C0A00_122000133332_6552_1638.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 113,
+   "building_fraction": 0.0269
+  },
+  {
+   "file": "06025_10500100412C0A00_122000133332_1638_9828.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 168,
+   "building_fraction": 0.0451
+  },
+  {
+   "file": "06026_10500100412C0A00_122000133332_0_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 5,
+   "building_fraction": 0.0011
+  },
+  {
+   "file": "06027_10500100412C0A00_122000133332_6552_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06028_10500100412C0A00_122000133332_14742_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 3,
+   "building_fraction": 0.0005
+  },
+  {
+   "file": "06029_10500100412C0A00_122000133332_3276_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06030_10400100A4699C00_122000133102_13104_13104.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06031_1030010110B24A00_122000133123_4914_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 369,
+   "building_fraction": 0.112
+  },
+  {
+   "file": "06032_1030010110B24A00_122000133123_13104_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 12,
+   "building_fraction": 0.002
+  },
+  {
+   "file": "06033_1030010110B24A00_122000133123_3276_11466.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 8,
+   "building_fraction": 0.0031
+  },
+  {
+   "file": "06034_1030010110B24A00_122000133123_11466_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 22,
+   "building_fraction": 0.0075
+  },
+  {
+   "file": "06035_1030010110B24A00_122000133123_8190_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 406,
+   "building_fraction": 0.1458
+  },
+  {
+   "file": "06036_1030010110B24A00_122000133123_14742_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 205,
+   "building_fraction": 0.0958
+  },
+  {
+   "file": "06037_1030010110B24A00_122000133123_1638_1638.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 15,
+   "building_fraction": 0.0018
+  },
+  {
+   "file": "06038_1030010110B24A00_122000133123_14742_3276.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 426,
+   "building_fraction": 0.1422
+  },
+  {
+   "file": "06039_1030010110B24A00_122000133123_6552_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 348,
+   "building_fraction": 0.1602
+  },
+  {
+   "file": "06040_1030010110B24A00_122000133123_1638_11466.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 5,
+   "building_fraction": 0.0006
+  },
+  {
+   "file": "06041_103001010F543300_122000133330_13104_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 17,
+   "building_fraction": 0.0066
+  },
+  {
+   "file": "06042_103001010F543300_122000133330_9828_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 199,
+   "building_fraction": 0.051
+  },
+  {
+   "file": "06043_103001010F543300_122000133330_13104_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06044_103001010F543300_122000133330_14742_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 4,
+   "building_fraction": 0.0013
+  },
+  {
+   "file": "06045_103001010F543300_122000133330_3276_1638.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 1,
+   "building_fraction": 0.0002
+  },
+  {
+   "file": "06046_103001010F543300_122000133330_11466_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 18,
+   "building_fraction": 0.0031
+  },
+  {
+   "file": "06047_103001010F543300_122000133330_14742_9828.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 112,
+   "building_fraction": 0.0276
+  },
+  {
+   "file": "06048_103001010F543300_122000133330_13104_1638.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06049_103001010F543300_122000133330_13104_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06050_103001010F543300_122000133330_8190_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06051_10400100A39C6A00_122022102221_4914_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 363,
+   "building_fraction": 0.2836
+  },
+  {
+   "file": "06052_10400100A39C6A00_122022102221_4914_1638.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 328,
+   "building_fraction": 0.2192
+  },
+  {
+   "file": "06053_10400100A39C6A00_122022102221_8190_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 36,
+   "building_fraction": 0.0573
+  },
+  {
+   "file": "06054_10400100A39C6A00_122022102221_9828_1638.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 157,
+   "building_fraction": 0.1867
+  },
+  {
+   "file": "06055_10400100A39C6A00_122022102221_11466_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 101,
+   "building_fraction": 0.1571
+  },
+  {
+   "file": "06056_10400100A39C6A00_122022102221_9828_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 11,
+   "building_fraction": 0.0119
+  },
+  {
+   "file": "06057_10400100A39C6A00_122022102221_14742_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 391,
+   "building_fraction": 0.3242
+  },
+  {
+   "file": "06058_10400100A39C6A00_122022102221_3276_3276.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 345,
+   "building_fraction": 0.3393
+  },
+  {
+   "file": "06059_10400100A39C6A00_122022102221_11466_0.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 234,
+   "building_fraction": 0.279
+  },
+  {
+   "file": "06060_10400100A39C6A00_122022102221_4914_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 167,
+   "building_fraction": 0.1643
+  },
+  {
+   "file": "06061_10500100415E6E00_122000133320_3276_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06062_10500100415E6E00_122000133320_1638_14742.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06063_10500100415E6E00_122000133320_4914_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 2,
+   "building_fraction": 0.0004
+  },
+  {
+   "file": "06064_10500100415E6E00_122000133320_4914_9828.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06065_10500100415E6E00_122000133320_13104_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06066_10500100415E6E00_122000133320_14742_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06067_10500100415E6E00_122000133320_8190_6552.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06068_10500100415E6E00_122000133320_0_8190.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "06069_10500100415E6E00_122000133320_1638_4914.png",
+   "event": "Earthquake-Myanmar-March-2025",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07000_104001008E063C00_211111032202_14742_14742.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07001_104001008E063C00_211111032202_1638_6552.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 7,
+   "building_fraction": 0.0135
+  },
+  {
+   "file": "07002_104001008E063C00_211111032202_0_6552.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07003_104001008E063C00_211111032202_14742_13104.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07004_104001008E063C00_211111023132_13104_0.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 44,
+   "building_fraction": 0.041
+  },
+  {
+   "file": "07005_104001008E063C00_211111023130_14742_1638.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 48,
+   "building_fraction": 0.0156
+  },
+  {
+   "file": "07006_104001008E063C00_211111023130_14742_9828.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 9,
+   "building_fraction": 0.0101
+  },
+  {
+   "file": "07007_104001008E063C00_211111032023_0_4914.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 42,
+   "building_fraction": 0.0537
+  },
+  {
+   "file": "07008_104001008E063C00_211111032220_6552_6552.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07009_104001008E063C00_211111023313_4914_8190.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 10,
+   "building_fraction": 0.0149
+  },
+  {
+   "file": "07010_104001008E063C00_211111023313_8190_8190.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 3,
+   "building_fraction": 0.0005
+  },
+  {
+   "file": "07011_104001008E063C00_211111023313_6552_4914.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 6,
+   "building_fraction": 0.0029
+  },
+  {
+   "file": "07012_104001008E063C00_211111032203_0_11466.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 2,
+   "building_fraction": 0.0055
+  },
+  {
+   "file": "07013_104001008E063C00_211111032203_0_13104.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07014_104001008E063C00_211111023113_9828_13104.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 330,
+   "building_fraction": 0.2133
+  },
+  {
+   "file": "07015_104001008E063C00_211111032200_6552_4914.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 1,
+   "building_fraction": 0.002
+  },
+  {
+   "file": "07016_104001008E063C00_211111032200_4914_4914.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "07017_104001008E063C00_211111023131_9828_6552.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 19,
+   "building_fraction": 0.0208
+  },
+  {
+   "file": "07018_104001008E063C00_211111023131_13104_6552.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 4,
+   "building_fraction": 0.002
+  },
+  {
+   "file": "07019_104001008E063C00_211111023312_14742_9828.png",
+   "event": "Kenya-Flooding-May24",
+   "footprints": 4,
+   "building_fraction": 0.0025
+  },
+  {
+   "file": "08000_105001002B1CF200_213113323212_14742_9828.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08001_10400100770EF000_213131013233_9828_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08002_10400100770EF000_213131013233_11466_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08003_10300100D1983D00_213131031223_0_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08004_10400100770EF000_213131031011_13104_6552.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08005_10400100770EF000_213131031011_11466_9828.png",
+   "event": "southafrica-flooding22",
+   "footprints": 4,
+   "building_fraction": 0.0008
+  },
+  {
+   "file": "08006_10400100770EF000_213131031011_14742_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08007_10400100770EF000_213131031011_13104_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08008_10400100770EF000_213131031212_3276_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08009_10400100770EF000_213131031212_4914_11466.png",
+   "event": "southafrica-flooding22",
+   "footprints": 11,
+   "building_fraction": 0.0091
+  },
+  {
+   "file": "08010_10400100770EF000_213131031212_6552_9828.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08011_10400100770EF000_213131031212_8190_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08012_104001007602E200_213131031223_3276_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08013_104001007602E200_213131031223_4914_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08014_104001007602E200_213131031223_0_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08015_105001002B1CF100_213113332022_0_13104.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08016_10400100770EF000_213131031100_0_0.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08017_10400100770EF000_213131031013_6552_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08018_10400100770EF000_213131031013_1638_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08019_10400100770EF000_213131031013_4914_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08020_10400100770EF000_213131031032_8190_0.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08021_10400100770EF000_213131031032_6552_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08022_10400100770EF000_213131031032_3276_13104.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08023_10400100770EF000_213131031032_4914_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08024_10400100770EF000_213131031031_0_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08025_10400100770EF000_213131031223_4914_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08026_10400100770EF000_213131031120_1638_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08027_10400100770EF000_213131031120_0_6552.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08028_10400100770EF000_213131031030_9828_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08029_10400100770EF000_213131031030_13104_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 1,
+   "building_fraction": 0.0022
+  },
+  {
+   "file": "08030_10400100770EF000_213131031030_11466_11466.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08031_10400100770EF000_213131031122_0_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08032_10400100770EF000_213131031203_14742_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 6,
+   "building_fraction": 0.0042
+  },
+  {
+   "file": "08033_104001007602E200_213131033000_8190_0.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08034_104001007602E200_213131033000_3276_6552.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08035_105001002B1CF200_213113323213_14742_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08036_105001002B1CF200_213113323213_6552_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08037_105001002B1CF200_213113323213_8190_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08038_105001002B1CF200_213113323213_14742_11466.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08039_105001002B1CF200_213113323213_0_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08040_10400100770EF000_213131031230_1638_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08041_10400100770EF000_213131031230_0_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08042_10400100770EF000_213131031210_3276_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08043_10400100770EF000_213131031210_1638_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 5,
+   "building_fraction": 0.0012
+  },
+  {
+   "file": "08044_10400100770EF000_213131031210_1638_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 1,
+   "building_fraction": 0.0004
+  },
+  {
+   "file": "08045_10400100770EF000_213131031210_1638_3276.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08046_10400100770EF000_213131031210_1638_8190.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08047_10400100770EF000_213131031210_3276_13104.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08048_10400100770EF000_213131031210_1638_9828.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08049_105001002B1CF200_213113323300_8190_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08050_10400100770EF000_213131031221_9828_11466.png",
+   "event": "southafrica-flooding22",
+   "footprints": 1,
+   "building_fraction": 0.0001
+  },
+  {
+   "file": "08051_10400100770EF000_213131031221_14742_4914.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08052_10400100770EF000_213131031221_11466_9828.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08053_105001002B1CF100_213113323303_6552_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 12,
+   "building_fraction": 0.021
+  },
+  {
+   "file": "08054_105001002B1CF100_213113323303_1638_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 13,
+   "building_fraction": 0.0303
+  },
+  {
+   "file": "08055_105001002B1CF100_213113323303_3276_1638.png",
+   "event": "southafrica-flooding22",
+   "footprints": 16,
+   "building_fraction": 0.0157
+  },
+  {
+   "file": "08056_10400100770EF000_213131013322_1638_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08057_10400100770EF000_213131013322_3276_11466.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  },
+  {
+   "file": "08058_104001007602E200_213131031222_9828_14742.png",
+   "event": "southafrica-flooding22",
+   "footprints": 0,
+   "building_fraction": 0.0
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "dat_x2": {
+  "bytes": 154100481,
+  "file": "dat/DAT_x2.pth",
+  "licence": "Apache-2.0",
+  "sha256": "7760aa96e4ee77e29d4f89c3a4486200042e019461fdb8aa286f49aa00b89b51",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1AYfLMnIqSlOJyOGabaRI48TEJh440fsN"
+ },
+ "dat_x4": {
+  "bytes": 154692051,
+  "file": "dat/DAT_x4.pth",
+  "licence": "Apache-2.0",
+  "sha256": "391a6ce69899dff5ea3214557e9d585608254579217169faf3d4c353caff049e",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1pEhXmg--IWHaZOwHUFdh7TEJqt2qeuYg"
+ },
+ "hat_x2": {
+  "bytes": 84546053,
+  "file": "hat/HAT_SRx2_ImageNet-pretrain.pth",
+  "licence": "Apache-2.0",
+  "sha256": "82ebd911263bcc886fbef46b30cf97b92a932a27a3cba30163d4577afb09b9d7",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=11WDyK4MMcRapHs_aKJKHaYAFsb29SoCw"
+ },
+ "hat_x4": {
+  "bytes": 85137601,
+  "file": "hat/HAT_SRx4_ImageNet-pretrain.pth",
+  "licence": "Apache-2.0",
+  "sha256": "4ee053c42461187846dc0e93aa5abd34591c0725a8e044a59000e92ee215e833",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1cxls85ZE7kalhNy47eBJI_L_Lwf9hxRI"
+ },
+ "hatl_x2": {
+  "bytes": 165182573,
+  "file": "hat/HAT-L_SRx2_ImageNet-pretrain.pth",
+  "licence": "Apache-2.0",
+  "sha256": "2818c7ca8d72ec4cc5f31c93203d55252a662dd35cda34ce1a69661f97dcd38f",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=16xtMezHvckdWEuSiOxcO-dgOlsI0rEUg"
+ },
+ "hatl_x4": {
+  "bytes": 165774123,
+  "file": "hat/HAT-L_SRx4_ImageNet-pretrain.pth",
+  "licence": "Apache-2.0",
+  "sha256": "5992bd38522f2b8faf11ea4bd8ee08de92465bb66892166576999afc36d60043",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1uefIctjoNE3Tg6GTzelesTTshVogQdUf"
+ },
+ "liif_rdn": {
+  "bytes": 268184311,
+  "file": "liif/rdn-liif.pth",
+  "licence": "BSD-3-Clause",
+  "sha256": "7bf835bc969b85ead12ef3bd8e4bca7349777ae1fdbea6021f1b62608f4a323a",
+  "url": "https://www.dropbox.com/s/mzha6ll9kb9bwy0/rdn-liif.pth?dl=1"
+ },
+ "realesrgan_x2": {
+  "bytes": 67061725,
+  "file": "realesrgan/RealESRGAN_x2plus.pth",
+  "licence": "BSD-3-Clause",
+  "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+  "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth"
+ },
+ "realesrgan_x4": {
+  "bytes": 67040989,
+  "file": "realesrgan/RealESRGAN_x4plus.pth",
+  "licence": "BSD-3-Clause",
+  "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+  "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+ },
+ "realesrnet_x4": {
+  "bytes": 67040989,
+  "file": "realesrgan/RealESRNet_x4plus.pth",
+  "licence": "BSD-3-Clause",
+  "sha256": "a820b9bde89a874d7599d545567308ce6c128fc8754a53208eda016d40aa81df",
+  "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.1/RealESRNet_x4plus.pth"
+ },
+ "realsr_df2k_x4": {
+  "bytes": 66921375,
+  "file": "realsr/RealSR_DF2K.pth",
+  "licence": "Apache-2.0",
+  "sha256": "a3df4ebdb3ff9fba08133b69fcfdd7965793957036c2b1a648d8440e737c39ac",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1pWGfSw-UxOkrtbh14GeLQgYnMLdLguOF"
+ },
+ "realsr_dped_x4": {
+  "bytes": 66923471,
+  "file": "realsr/RealSR_DPED.pth",
+  "licence": "Apache-2.0",
+  "sha256": "b39f06be1aea3349a2d4ea584262e7baa5f62a54d9be3247c12b7823c3aa72a0",
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1zZIuQSepFlupV103AatoP-JSJpwJFS19"
+ },
+ "swinir_m_x2": {
+  "bytes": 67277475,
+  "file": "swinir/SwinIR-M_x2.pth",
+  "licence": "Apache-2.0",
+  "sha256": "2032ebf8f401dd3ce2fae5f3852117cb72101ec6ed8358faa64c2a3fa09ed4ac",
+  "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/001_classicalSR_DF2K_s64w8_SwinIR-M_x2.pth"
+ },
+ "swinir_m_x4": {
+  "bytes": 67869037,
+  "file": "swinir/SwinIR-M_x4.pth",
+  "licence": "Apache-2.0",
+  "sha256": "4e78e33f22c1aa8a773db0cf4a7381bae97c2362c717f155439ebc690cbd9215",
+  "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/001_classicalSR_DF2K_s64w8_SwinIR-M_x4.pth"
+ },
+ "swinir_m_x8": {
+  "bytes": 68460535,
+  "file": "swinir/SwinIR-M_x8.pth",
+  "licence": "Apache-2.0",
+  "sha256": "6b522c1ea5c21006ce3398797eb20b131ca0024cc6e7b8f3d5d29fad1310a49c",
+  "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/001_classicalSR_DF2K_s64w8_SwinIR-M_x8.pth"
+ },
+ "swinir_real_x4_psnr": {
+  "bytes": 67129849,
+  "file": "swinir/SwinIR-M_real_x4_PSNR.pth",
+  "licence": "Apache-2.0",
+  "sha256": "1fd8fed99684bd271db55563e4906d36459cf535446820053f7a1081d4781dc5",
+  "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_PSNR.pth"
+ }
+}

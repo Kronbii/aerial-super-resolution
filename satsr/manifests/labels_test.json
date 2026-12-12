@@ -1,0 +1,272 @@
+{
+ "split": "test",
+ "source": "Microsoft Global ML Building Footprints, CDLA-Permissive-2.0",
+ "method": "python -m satsr.labels --split test",
+ "n": 44,
+ "tiles": [
+  {
+   "file": "00000_10500100364AF200_031313122323_4914_0.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 36,
+   "building_fraction": 0.0902
+  },
+  {
+   "file": "00001_10500100364AF200_031313122323_14742_4914.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 26,
+   "building_fraction": 0.0162
+  },
+  {
+   "file": "00002_10500100364AF200_031313122323_11466_4914.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 21,
+   "building_fraction": 0.025
+  },
+  {
+   "file": "00003_10500100364AF200_031313122332_0_0.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 28,
+   "building_fraction": 0.0286
+  },
+  {
+   "file": "00004_10500100364AF200_031313122332_0_1638.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 45,
+   "building_fraction": 0.032
+  },
+  {
+   "file": "00005_10500100364AF200_031313122332_0_4914.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 34,
+   "building_fraction": 0.0181
+  },
+  {
+   "file": "00006_10500100364AF200_031313122320_11466_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 38,
+   "building_fraction": 0.0427
+  },
+  {
+   "file": "00007_10500100364AF200_031313122322_14742_1638.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 26,
+   "building_fraction": 0.0243
+  },
+  {
+   "file": "00008_1050050059DEBF00_031313122320_9828_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 44,
+   "building_fraction": 0.0482
+  },
+  {
+   "file": "00009_10500100364AF200_031313122321_14742_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 53,
+   "building_fraction": 0.0566
+  },
+  {
+   "file": "00010_10500100364AF200_031313122321_1638_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 20,
+   "building_fraction": 0.0222
+  },
+  {
+   "file": "00011_10500100364AF200_031313122321_13104_13104.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 28,
+   "building_fraction": 0.0397
+  },
+  {
+   "file": "00012_10500100364AF200_031313122330_0_13104.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 22,
+   "building_fraction": 0.0106
+  },
+  {
+   "file": "00013_10500100364AF200_031313122330_0_14742.png",
+   "event": "Libya-Floods-Sept-2023",
+   "footprints": 24,
+   "building_fraction": 0.0076
+  },
+  {
+   "file": "01000_8c061358-66fa-497f-971e-ff8781108894-inv_120202010022_13104_11466.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 142,
+   "building_fraction": 0.1495
+  },
+  {
+   "file": "01001_8c061358-66fa-497f-971e-ff8781108894-inv_120202010022_14742_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 318,
+   "building_fraction": 0.2822
+  },
+  {
+   "file": "01002_8c061358-66fa-497f-971e-ff8781108894-inv_120202010022_14742_11466.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 84,
+   "building_fraction": 0.0492
+  },
+  {
+   "file": "01003_104001005FC0C600_120202010211_11466_11466.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 364,
+   "building_fraction": 0.3621
+  },
+  {
+   "file": "01004_104001005FC0C600_120202010211_4914_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 442,
+   "building_fraction": 0.2988
+  },
+  {
+   "file": "01005_104001005FC0C600_120202010211_9828_9828.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 201,
+   "building_fraction": 0.3273
+  },
+  {
+   "file": "01006_104005004ADBF200_120202010030_14742_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 21,
+   "building_fraction": 0.0283
+  },
+  {
+   "file": "01007_104005004ADBF200_120202010030_4914_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 39,
+   "building_fraction": 0.0148
+  },
+  {
+   "file": "01008_104005004ADBF200_120202010030_6552_14742.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 64,
+   "building_fraction": 0.1168
+  },
+  {
+   "file": "01009_104005004ADBF200_120202010213_0_8190.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 35,
+   "building_fraction": 0.0031
+  },
+  {
+   "file": "01010_104005004ADBF200_120202010213_9828_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 43,
+   "building_fraction": 0.0214
+  },
+  {
+   "file": "01011_104005004ADBF200_120202010213_4914_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 275,
+   "building_fraction": 0.2581
+  },
+  {
+   "file": "01012_1050010031762F00_120202010120_11466_9828.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 32,
+   "building_fraction": 0.0087
+  },
+  {
+   "file": "01013_1050010031762F00_120202010120_6552_6552.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 26,
+   "building_fraction": 0.0083
+  },
+  {
+   "file": "01014_8c061358-66fa-497f-971e-ff8781108894-inv_120202010203_14742_3276.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 128,
+   "building_fraction": 0.3034
+  },
+  {
+   "file": "01015_8c061358-66fa-497f-971e-ff8781108894-inv_120202010203_9828_3276.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 37,
+   "building_fraction": 0.0173
+  },
+  {
+   "file": "01016_8c061358-66fa-497f-971e-ff8781108894-inv_120202010203_14742_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 139,
+   "building_fraction": 0.2379
+  },
+  {
+   "file": "01017_10400100846B5A00_120202010211_11466_1638.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 34,
+   "building_fraction": 0.0168
+  },
+  {
+   "file": "01018_10400100846B5A00_120202010211_1638_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 38,
+   "building_fraction": 0.0944
+  },
+  {
+   "file": "01019_10400100846B5A00_120202010211_0_8190.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 66,
+   "building_fraction": 0.0544
+  },
+  {
+   "file": "01020_10400100846B5A00_120202010300_11466_3276.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 47,
+   "building_fraction": 0.0425
+  },
+  {
+   "file": "01021_10400100846B5A00_120202010300_1638_13104.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 52,
+   "building_fraction": 0.031
+  },
+  {
+   "file": "01022_10400100846B5A00_120202010300_13104_4914.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 63,
+   "building_fraction": 0.0486
+  },
+  {
+   "file": "01023_1050010031762F00_120202010213_13104_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 83,
+   "building_fraction": 0.0154
+  },
+  {
+   "file": "01024_1050010031762F00_120202010213_0_8190.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 35,
+   "building_fraction": 0.0031
+  },
+  {
+   "file": "01025_104001005FC0C600_120202010303_6552_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 39,
+   "building_fraction": 0.0331
+  },
+  {
+   "file": "01026_104001005FC0C600_120202010303_11466_0.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 174,
+   "building_fraction": 0.0804
+  },
+  {
+   "file": "01027_104001005FC0C600_120202010303_14742_1638.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 145,
+   "building_fraction": 0.0634
+  },
+  {
+   "file": "01028_8c061358-66fa-497f-971e-ff8781108894-inv_120202010030_1638_14742.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 157,
+   "building_fraction": 0.1855
+  },
+  {
+   "file": "01029_8c061358-66fa-497f-971e-ff8781108894-inv_120202010030_0_14742.png",
+   "event": "Morocco-Earthquake-Sept-2023",
+   "footprints": 122,
+   "building_fraction": 0.2238
+  }
+ ]
+}
