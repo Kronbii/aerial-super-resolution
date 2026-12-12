@@ -38,7 +38,8 @@ OUT = protocol.DATA_DIR / "tiles" / "realfine"
 MANIFEST = protocol.MANIFEST_DIR / "realfine.json"
 SEARCH_M = 25.0
 MAX_VEG = 0.4                 # windows that are more than 40% vegetation are not used
-MIN_SEGMENTS = 12             # straight segments >= 8 m a 60 m window needs to count as built-up
+MAX_TRIES = 10                # windows tried per aerial tile before moving on (each costs ~25 s of downloads)
+MIN_BUILDINGS = 2             # Microsoft footprints a 60 m window must hold
 DARK = 6
 
 
@@ -112,6 +113,30 @@ def maxar_items(event: str, d0: str, d1: str) -> list[dict]:
         return [i for i in ex.map(item, urls) if i]
 
 
+def building_centres(event: str) -> np.ndarray:
+    """(N, 2) lon/lat centres of Microsoft footprints inside the event's paired aerial tiles, read once
+    and cached (data/cache/realfine_buildings_<event>.npy). Only centres are kept, so memory stays small."""
+    from . import buildings, labels
+    cache = protocol.DATA_DIR / "cache" / f"realfine_buildings_{event}.npy"
+    if cache.exists():
+        return np.load(cache)
+    pairs = json.loads(pairs_path(event).read_text())["items"]
+    boxes = np.array(sorted({tuple(t["bbox"]) for i in pairs for t in i["noaa"]}))
+    qks = sorted({buildings.quadkey(x, y) for b in boxes for x in (b[0], b[2]) for y in (b[1], b[3])})
+    links = buildings.links()
+    out = []
+    for qk in qks:
+        for url in links.get(qk, []):
+            print(f"  footprints {qk} {url.split('/')[-2]}", flush=True)
+            for _, ring in labels._stream(url, boxes):
+                out.append(ring[:-1].mean(axis=0) if len(ring) > 1 else ring[0])
+    a = np.unique(np.round(np.array(out).reshape(-1, 2), 7), axis=0)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    np.save(cache, a)
+    print(f"  {len(a)} building footprints in {event}'s aerial tiles", flush=True)
+    return a
+
+
 def overlap_area(a, b) -> float:
     return max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
 
@@ -145,19 +170,37 @@ def find(event: str) -> None:
 # --------------------------------------------------------------------------
 # Building tiles
 # --------------------------------------------------------------------------
-def read_onto(src_url: str, crs, transform: Affine, size: int, bands=(1, 2, 3), alpha: int | None = None):
-    """Area-average a remote image onto a (size x size) grid. Returns (rgb uint8, valid bool mask)."""
-    with rasterio.open(src_url) as ds:
-        out = np.zeros((len(bands), size, size), np.float32)
-        for k, b in enumerate(bands):
-            reproject(rasterio.band(ds, b), out[k], dst_transform=transform, dst_crs=crs,
-                      resampling=Resampling.average, dst_nodata=0)
-        valid = np.ones((size, size), bool)
-        if alpha:
-            a = np.zeros((size, size), np.float32)
-            reproject(rasterio.band(ds, alpha), a, dst_transform=transform, dst_crs=crs,
-                      resampling=Resampling.min, dst_nodata=0)
-            valid &= a >= 255
+def fetch(url: str, crs, box: tuple[float, float, float, float], bands) -> dict:
+    """One remote read: the source pixels covering box (in crs, metres) plus a few pixels, kept in memory
+    with their georeferencing. Every grid of a tile is then resampled from this, locally."""
+    with rasterio.open(url) as ds:
+        b = transform_bounds(crs, ds.crs, *box, densify_pts=11)
+        w = rasterio.windows.from_bounds(*b, ds.transform)
+        c0, r0 = max(int(np.floor(w.col_off)) - 4, 0), max(int(np.floor(w.row_off)) - 4, 0)
+        c1 = min(int(np.ceil(w.col_off + w.width)) + 4, ds.width)
+        r1 = min(int(np.ceil(w.row_off + w.height)) + 4, ds.height)
+        win = rasterio.windows.Window(c0, r0, c1 - c0, r1 - r0)
+        return {"pixels": ds.read(list(bands), window=win).astype(np.float32), "transform": ds.window_transform(win),
+                "crs": ds.crs}
+
+
+def read_onto(src, crs, transform: Affine, size: int, bands=(1, 2, 3), alpha: int | None = None):
+    """Area-average an image onto a (size x size) grid. src is a fetch() result (bands in the order fetched,
+    alpha last when given) or a URL. Returns (rgb uint8, valid bool mask)."""
+    if isinstance(src, str):
+        src = fetch(src, crs, (transform.c, transform.f + transform.e * size, transform.c + transform.a * size,
+                               transform.f), tuple(bands) + ((alpha,) if alpha else ()))
+    px = src["pixels"]
+    out = np.zeros((3, size, size), np.float32)
+    for k in range(3):
+        reproject(px[k], out[k], src_transform=src["transform"], src_crs=src["crs"], dst_transform=transform,
+                  dst_crs=crs, resampling=Resampling.average, dst_nodata=0)
+    valid = np.ones((size, size), bool)
+    if alpha:
+        a = np.zeros((size, size), np.float32)
+        reproject(px[3], a, src_transform=src["transform"], src_crs=src["crs"], dst_transform=transform,
+                  dst_crs=crs, resampling=Resampling.min, dst_nodata=0)
+        valid &= a >= 255
     rgb = np.clip(np.rint(out), 0, 255).astype(np.uint8).transpose(1, 2, 0)
     if not alpha:
         # No alpha band (the satellite image): no-data is a solid black region; deep shadow is black
@@ -204,8 +247,8 @@ def apply_lut(img: np.ndarray, lut: np.ndarray) -> np.ndarray:
     return np.stack([lut[b][img[..., b]] for b in range(3)], axis=-1)
 
 
-def candidates(item: dict, noaa: dict, crs) -> list[tuple[float, float, float]]:
-    """(edge score, x0, y0) of 60 m cells inside one NOAA tile and the Maxar item, best first, from a 1 m look."""
+def candidates(item: dict, noaa: dict, crs, centres: np.ndarray | None = None) -> list[tuple[float, float, float]]:
+    """(building count, x0, y0) of 60 m cells inside one NOAA tile and the Maxar item, best first, from a 1 m look."""
     t = R["tile_m"]
     left, bottom, right, top = transform_bounds("EPSG:4326", crs, *noaa["bbox"], densify_pts=11)
     ib = transform_bounds("EPSG:4326", crs, *item["bbox"], densify_pts=11)
@@ -244,21 +287,22 @@ def candidates(item: dict, noaa: dict, crs) -> list[tuple[float, float, float]]:
 
     aer, ok_a = look(noaa["url"], 4)
     sat, ok_s = look(item["visual"], None)
-    # Built-up ground: straight segments of 8 m or more (roof edges, roads, kerbs). Tree canopy is
-    # edge-rich too, but its edges are short and change with view angle and day, so it aligns badly.
-    edges = cv2.Canny(cv2.cvtColor(aer, cv2.COLOR_RGB2GRAY), 60, 120)
-    segs = cv2.HoughLinesP(edges, 1, np.pi / 180, threshold=15, minLineLength=8, maxLineGap=2)
+    # Built-up ground: Microsoft building footprints per window (the use case is buildings, and they
+    # align well). Image cues failed here: autumn tree canopy passes both edge and green tests.
     count = np.zeros((ny, nx), int)
-    for x1, y1_, x2, y2 in (segs.reshape(-1, 4) if segs is not None else []):
-        i, j = int((x1 + x2) / 2 // n), int((y1_ + y2) / 2 // n)
-        if 0 <= i < nx and 0 <= j < ny:
-            count[j, i] += 1
+    if centres is not None and len(centres):
+        from rasterio.warp import transform as warp_xy
+        xs, ys = warp_xy("EPSG:4326", crs, centres[:, 0].tolist(), centres[:, 1].tolist())
+        ci = np.floor((np.asarray(xs) - x0) / t).astype(int)
+        cj = np.floor((y1 - np.asarray(ys)) / t).astype(int)
+        keep = (ci >= 0) & (ci < nx) & (cj >= 0) & (cj < ny)
+        np.add.at(count, (cj[keep], ci[keep]), 1)
     veg = vegetation(aer)
     out = []
     for j in range(ny):
         for i in range(nx):
             sl = (slice(j * n, (j + 1) * n), slice(i * n, (i + 1) * n))
-            if ok_a[sl].all() and ok_s[sl].all() and veg[sl].mean() <= MAX_VEG and count[j, i] >= MIN_SEGMENTS:
+            if ok_a[sl].all() and ok_s[sl].all() and veg[sl].mean() <= MAX_VEG and count[j, i] >= MIN_BUILDINGS:
                 out.append((float(count[j, i]), x0 + i * t, y1 - j * t))
     return sorted(out, reverse=True)
 
@@ -274,12 +318,15 @@ def one_tile(item: dict, noaa: dict, crs, x0: float, y0: float, native_aerial: f
     """Cut, align and colour-match one 60 m tile. Returns (meta, images) or None if it fails a check."""
     t, g_in = R["tile_m"], R["input_gsd_m"]
     n_in = round(t / g_in)
-    inp, ok = read_onto(item["visual"], crs, grid(x0, y0, g_in, n_in), n_in)
+    sat = fetch(item["visual"], crs, (x0 - 2, y0 - t - 2, x0 + t + 2, y0 + 2), (1, 2, 3))
+    inp, ok = read_onto(sat, crs, grid(x0, y0, g_in, n_in), n_in)
     if not ok.all():
         return None
     # 1. coarse: the input in the aerial image shrunk to 0.5 m, +-25 m around where the maps say it is
     m = round(SEARCH_M / g_in)
-    big, okb = read_onto(noaa["url"], crs, grid(x0 - SEARCH_M, y0 + SEARCH_M, g_in, n_in + 2 * m), n_in + 2 * m, alpha=4)
+    e = SEARCH_M + 4
+    aer = fetch(noaa["url"], crs, (x0 - e, y0 - t - e, x0 + t + e, y0 + e), (1, 2, 3, 4))
+    big, okb = read_onto(aer, crs, grid(x0 - SEARCH_M, y0 + SEARCH_M, g_in, n_in + 2 * m), n_in + 2 * m, alpha=4)
     if not okb.all():
         return None
     px, py, peak = ncc_offset(grey(inp), grey(big))
@@ -290,7 +337,7 @@ def one_tile(item: dict, noaa: dict, crs, x0: float, y0: float, native_aerial: f
     g_f, mf = 0.25, 8
     n_f = round(t / g_f)
     up = cv2.resize(inp, (n_f, n_f), interpolation=cv2.INTER_CUBIC)
-    big_f, okf = read_onto(noaa["url"], crs, grid(x0 + dx - mf * g_f, y0 + dy + mf * g_f, g_f, n_f + 2 * mf),
+    big_f, okf = read_onto(aer, crs, grid(x0 + dx - mf * g_f, y0 + dy + mf * g_f, g_f, n_f + 2 * mf),
                            n_f + 2 * mf, alpha=4)
     if not okf.all():
         return None
@@ -302,11 +349,11 @@ def one_tile(item: dict, noaa: dict, crs, x0: float, y0: float, native_aerial: f
         if g / native_aerial < R["min_ratio"]:
             continue
         n = round(t / g)
-        img, okr = read_onto(noaa["url"], crs, grid(x0 + dx, y0 + dy, g, n), n, alpha=4)
+        img, okr = read_onto(aer, crs, grid(x0 + dx, y0 + dy, g, n), n, alpha=4)
         if not okr.all():
             return None
         refs[g] = img
-    ref05, _ = read_onto(noaa["url"], crs, grid(x0 + dx, y0 + dy, g_in, n_in), n_in, alpha=4)
+    ref05, _ = read_onto(aer, crs, grid(x0 + dx, y0 + dy, g_in, n_in), n_in, alpha=4)
     lut = colour_lut(ref05, inp)
     refs = {g: apply_lut(img, lut) for g, img in refs.items()}
     meta = {"offset_m": [round(float(dx), 3), round(float(dy), 3)], "ncc": round(float(peak), 3),
@@ -322,37 +369,40 @@ def native_gsd(url: str, crs) -> float:
         return max((r - l) / ds.width, (tp - bt) / ds.height)
 
 
-def build(event: str) -> None:
+def build(event: str, per_image: int | None = None) -> None:
     ev = R["events"][event]
     pairs = json.loads(pairs_path(event).read_text())["items"]
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"tiles": []}
     have = {(t["item_id"], t["x0"], t["y0"]) for t in manifest["tiles"]}
     tiles = [t for t in manifest["tiles"] if t["event"] != event or (t["item_id"], t["x0"], t["y0"]) in have]
+    quota = per_image or R["tiles_per_image"]
+    centres = building_centres(event)
     per_cat: dict[str, int] = {}
     for t in tiles:
         if t["event"] == event:
             per_cat[t["catalog_id"]] = per_cat.get(t["catalog_id"], 0) + 1
     for item in pairs:
         cat = item["catalog_id"]
-        if per_cat.get(cat, 0) >= R["tiles_per_image"]:
+        if per_cat.get(cat, 0) >= quota:
             continue
         with rasterio.open(item["visual"]) as ds:
             crs = ds.crs
         taken = [(t["x0"], t["y0"]) for t in tiles if t.get("epsg") == crs.to_epsg()]
         for noaa in sorted(item["noaa"], key=lambda t: -overlap_area(item["bbox"], t["bbox"]))[:4]:
-            if per_cat.get(cat, 0) >= R["tiles_per_image"]:
+            if per_cat.get(cat, 0) >= quota:
                 break
             try:
-                cands = retry(candidates, item, noaa, crs)
+                cands = retry(candidates, item, noaa, crs, centres)
                 native = retry(native_gsd, noaa["url"], crs)
             except Exception as e:
                 print(f"  skip {noaa['key'][-30:]}: {str(e)[:80]}", flush=True)
                 continue
             print(f"  {cat} x {noaa['key'].split('/')[-1]}: {len(cands)} built-up windows", flush=True)
             gap = 2 * R["tile_m"]
+            tried = 0
             for score, x0, y0 in cands:
-                if per_cat.get(cat, 0) >= R["tiles_per_image"]:
+                if per_cat.get(cat, 0) >= quota or tried >= MAX_TRIES:
                     break
                 if any(abs(x0 - x) < gap and abs(y0 - y) < gap for x, y in taken):
                     continue
@@ -362,7 +412,9 @@ def build(event: str) -> None:
                     print(f"  fail {x0},{y0}: {str(e)[:80]}", flush=True)
                     continue
                 taken.append((x0, y0))                   # a rejected cell still blocks its neighbours
+                tried += 1
                 if got is None:
+                    print(f"    rejected {int(x0)},{int(y0)} (no-data, or correlation under {R['min_ncc']})", flush=True)
                     continue
                 meta, imgs = got
                 stem = f"{event}_{cat[-8:]}_{int(x0)}_{int(y0)}"
@@ -399,8 +451,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["find", "build"])
     ap.add_argument("--event", required=True, choices=list(R["events"]))
+    ap.add_argument("--per-image", type=int, default=None, help="tiles per satellite image (default protocol)")
     a = ap.parse_args()
-    find(a.event) if a.cmd == "find" else build(a.event)
+    find(a.event) if a.cmd == "find" else build(a.event, a.per_image)
 
 
 if __name__ == "__main__":

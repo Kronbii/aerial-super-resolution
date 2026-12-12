@@ -4,11 +4,13 @@
     python -m satsr.calibrate --split val       # results/calibration_<split>.json
 
 For every real pair (satsr/realfine.py) the finest aerial reference is taken down to 0.5 m through a
-Gaussian blur of sigma s input pixels and an area average, for s from 0 to 1.6. The s whose result is
-closest to the real input (PSNR) is that tile's effective blur. The noise is the standard deviation of
-what is left in the input's finest detail after the best fit. The protocol's simulated sensor has
-s = 0.39 (MTF 0.30 at Nyquist); a real value far from that means the simulated benchmark and any model
-trained on it are tuned to the wrong blur.
+Gaussian blur of sigma s input pixels and an area average, for s from 0 to 3. The s whose power spectrum
+best matches the real input's (log power, 0.05-0.45 cycles per pixel, plus a flat noise floor) is that
+tile's effective blur, and the floor gives its noise. Spectra ignore where things are, so the roof lean
+and the metre-scale offsets left in real pairs do not bias the fit. Matching pixels (PSNR) does: blur
+hides misplacement, so a pixel fit drifts to the largest blur tried (it gave 1.6, the limit, on every
+validation tile). The protocol's simulated sensor has s = 0.39 (MTF 0.30 at Nyquist); a real value far
+from that means the simulated benchmark and any model trained on it are tuned to the wrong blur.
 
 The fit uses the input and the aerial reference only, so the training degradation it yields is not
 tuned to any method's output. Use the validation pairs to set it; the test pairs only to report it.
@@ -25,7 +27,10 @@ from . import protocol
 from .metrics import psnr
 from .realfine import load
 
-SIGMAS = np.round(np.arange(0.0, 1.61, 0.05), 3)
+SIGMAS = np.round(np.arange(0.0, 3.01, 0.05), 3)
+BINS = np.linspace(0.02, 0.5, 25)       # radial frequency bins, cycles per input pixel
+BAND = (0.05, 0.45)                    # bins the fit uses
+FLOOR = 0.4                            # bins above this set the noise floor
 
 
 def shrink(img: np.ndarray, size: int, sigma_in: float) -> np.ndarray:
@@ -39,19 +44,37 @@ def shrink(img: np.ndarray, size: int, sigma_in: float) -> np.ndarray:
     return cv2.resize(x, (size, size), interpolation=cv2.INTER_AREA)
 
 
+def spectrum(img: np.ndarray) -> tuple[np.ndarray, float]:
+    """Radially averaged power spectrum of the grey image (Hann window), and the window's sum of squares."""
+    g = img.astype(np.float64)
+    if g.ndim == 3:
+        g = g @ np.array([0.299, 0.587, 0.114])
+    g -= g.mean()
+    n = g.shape[0]
+    w = np.outer(np.hanning(n), np.hanning(n))
+    P = np.abs(np.fft.fftshift(np.fft.fft2(g * w))) ** 2
+    y, x = np.indices(P.shape) - n // 2
+    idx = np.digitize((np.hypot(x, y) / n).ravel(), BINS)
+    return np.array([P.ravel()[idx == k].mean() for k in range(1, len(BINS))]), float((w ** 2).sum())
+
+
 def fit(lr: np.ndarray, ref: np.ndarray, border: int = 3) -> dict:
     size = lr.shape[0]
     sl = slice(border, -border)
-    scores = []
+    f = (BINS[1:] + BINS[:-1]) / 2
+    band, hi = (f > BAND[0]) & (f < BAND[1]), f > FLOOR
+    P_lr, w2 = spectrum(lr)
+    best = None
     for s in SIGMAS:
-        sim = np.clip(np.rint(shrink(ref, size, float(s))), 0, 255).astype(np.uint8)
-        scores.append(psnr(sim[sl, sl], lr[sl, sl]))
-    k = int(np.argmax(scores))
-    best = np.clip(np.rint(shrink(ref, size, float(SIGMAS[k]))), 0, 255).astype(np.uint8)
-    hp = lambda a: (a.astype(np.float32) - cv2.GaussianBlur(a.astype(np.float32), (0, 0), 1.0))
-    noise = float(np.std((hp(lr) - hp(best))[sl, sl]))
-    return {"sigma": float(SIGMAS[k]), "psnr": float(scores[k]), "noise_dn": round(noise, 2),
-            "at_protocol_sigma": float(scores[int(np.argmin(np.abs(SIGMAS - 0.39)))])}
+        P_sim, _ = spectrum(np.clip(shrink(ref, size, float(s)), 0, 255))
+        N = max(0.0, float(np.median((P_lr - P_sim)[hi])))
+        err = float(np.mean((np.log(P_sim[band] + N + 1e-6) - np.log(P_lr[band] + 1e-6)) ** 2))
+        if best is None or err < best[0]:
+            best = (err, float(s), N)
+    err, sigma, N = best
+    pix = lambda s: psnr(np.clip(np.rint(shrink(ref, size, s)), 0, 255).astype(np.uint8)[sl, sl], lr[sl, sl])
+    return {"sigma": sigma, "spectral_err": round(err, 4), "noise_dn": round(math.sqrt(N / w2), 2),
+            "psnr": float(pix(sigma)), "at_protocol_sigma": float(pix(0.39))}
 
 
 def main() -> None:
@@ -74,6 +97,8 @@ def main() -> None:
     images = {c: {"n": len(v), "platform": v[0]["platform"], "sigma_median": float(np.median([r["sigma"] for r in v])),
                   "noise_median": float(np.median([r["noise_dn"] for r in v]))} for c, v in by.items()}
     sig = [v["sigma_median"] for v in images.values()]
+    if sig:
+        print(f"sigma per image: {min(sig):.2f} to {max(sig):.2f} (protocol 0.39)")
     out = {"split": a.split, "method": __doc__.split("\n\n")[2].strip(), "protocol_sigma": 0.39, "tiles": rows,
            "images": images, "sigma_per_image": {"min": min(sig), "median": float(np.median(sig)), "max": max(sig)} if sig else None}
     p = protocol.RESULTS_DIR / f"calibration_{a.split}.json"

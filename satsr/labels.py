@@ -25,6 +25,7 @@ import cv2
 import numpy as np
 import rasterio
 import requests
+import urllib3
 from affine import Affine
 from rasterio.warp import transform as warp_transform
 
@@ -73,7 +74,7 @@ def _stream(url: str, boxes: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
                         if len(hit):
                             out.append((hit, np.asarray(c, dtype=np.float64)[:, :2]))
             return out
-        except (requests.RequestException, OSError, EOFError) as e:
+        except (requests.RequestException, urllib3.exceptions.HTTPError, OSError, EOFError) as e:
             if attempt == 4:
                 raise
             print(f"  retry {attempt + 1} {url[-60:]}: {e}", flush=True)

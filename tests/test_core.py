@@ -266,6 +266,9 @@ def test_cluster_ci_counts_clusters_not_tiles():
 
 def test_calibration_recovers_a_known_blur():
     from satsr import calibrate
-    ref = cv2.resize(rand_img(80, 80), (400, 400), interpolation=cv2.INTER_CUBIC)
-    lr = np.clip(np.rint(calibrate.shrink(ref, 160, 0.6)), 0, 255).astype(np.uint8)
-    assert abs(calibrate.fit(lr, ref)["sigma"] - 0.6) <= 0.05
+    ref = cv2.resize(rand_img(200, 200), (400, 400), interpolation=cv2.INTER_CUBIC)
+    for true_s in (0.4, 0.9):
+        lr = np.clip(np.rint(calibrate.shrink(ref, 160, true_s)), 0, 255).astype(np.uint8)
+        assert abs(calibrate.fit(lr, ref)["sigma"] - true_s) <= 0.1
+        # the spectral fit ignores where things are: a 2 px shift must not change it
+        assert abs(calibrate.fit(np.roll(lr, 2, axis=1), ref)["sigma"] - true_s) <= 0.1

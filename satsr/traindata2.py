@@ -81,9 +81,11 @@ def from_town(t: dict, want: int) -> list[tuple[dict, np.ndarray]]:
                         break
                     if any(abs(col - c) < 2 * PX and abs(row - r) < 2 * PX for c, r in taken):
                         continue
+                    if col + PX > ds.width or row + PX > ds.height:      # the overview rounds the edge
+                        continue
                     rgb = np.ascontiguousarray(ds.read([1, 2, 3], window=Window(col, row, PX, PX)).transpose(1, 2, 0))
                     taken.append((col, row))
-                    if blank_fraction(rgb) > 0.01:
+                    if rgb.shape[:2] != (PX, PX) or blank_fraction(rgb) > 0.01:
                         continue
                     x0, y0 = ds.transform * (col, row)
                     got.append(({"town": t["town"], "year": t["year"], "url": t["url"], "col": col, "row": row,

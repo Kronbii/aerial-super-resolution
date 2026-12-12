@@ -1,0 +1,104 @@
+{
+ "split": "val",
+ "method": "For every real pair (satsr/realfine.py) the finest aerial reference is taken down to 0.5 m through a\nGaussian blur of sigma s input pixels and an area average, for s from 0 to 3. The s whose power spectrum\nbest matches the real input's (log power, 0.05-0.45 cycles per pixel, plus a flat noise floor) is that\ntile's effective blur, and the floor gives its noise. Spectra ignore where things are, so the roof lean\nand the metre-scale offsets left in real pairs do not bias the fit. Matching pixels (PSNR) does: blur\nhides misplacement, so a pixel fit drifts to the largest blur tried (it gave 1.6, the limit, on every\nvalidation tile). The protocol's simulated sensor has s = 0.39 (MTF 0.30 at Nyquist); a real value far\nfrom that means the simulated benchmark and any model trained on it are tuned to the wrong blur.",
+ "protocol_sigma": 0.39,
+ "tiles": [
+  {
+   "sigma": 0.65,
+   "spectral_err": 0.0379,
+   "noise_dn": 1.59,
+   "psnr": 19.1967986912149,
+   "at_protocol_sigma": 18.882767226772952,
+   "file": "texas_flood_16430E00_477780_3330300",
+   "event": "texas_flood",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.7,
+   "ref": "ref20"
+  },
+  {
+   "sigma": 0.65,
+   "spectral_err": 0.0304,
+   "noise_dn": 1.27,
+   "psnr": 20.534325284244655,
+   "at_protocol_sigma": 20.105749885956982,
+   "file": "texas_flood_16430E00_474960_3330180",
+   "event": "texas_flood",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.7,
+   "ref": "ref20"
+  },
+  {
+   "sigma": 0.6,
+   "spectral_err": 0.0397,
+   "noise_dn": 1.52,
+   "psnr": 19.036883363077845,
+   "at_protocol_sigma": 18.70723136189254,
+   "file": "texas_flood_16430E00_469080_3326400",
+   "event": "texas_flood",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "ref": "ref20"
+  },
+  {
+   "sigma": 0.65,
+   "spectral_err": 0.0677,
+   "noise_dn": 1.04,
+   "psnr": 21.160068380506203,
+   "at_protocol_sigma": 20.76335617732497,
+   "file": "texas_flood_16430E00_469080_3328320",
+   "event": "texas_flood",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "ref": "ref20"
+  },
+  {
+   "sigma": 0.75,
+   "spectral_err": 0.2868,
+   "noise_dn": 1.53,
+   "psnr": 14.345656167498538,
+   "at_protocol_sigma": 14.142735822765646,
+   "file": "texas_flood_16430E00_467820_3326280",
+   "event": "texas_flood",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "ref": "ref20"
+  },
+  {
+   "sigma": 0.45,
+   "spectral_err": 0.0791,
+   "noise_dn": 0.0,
+   "psnr": 19.0284801593193,
+   "at_protocol_sigma": 18.945429761301558,
+   "file": "texas_flood_16430E00_467520_3326460",
+   "event": "texas_flood",
+   "catalog_id": "1030010116430E00",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "ref": "ref20"
+  }
+ ],
+ "images": {
+  "1030010116430E00": {
+   "n": 6,
+   "platform": "WV02",
+   "sigma_median": 0.65,
+   "noise_median": 1.395
+  }
+ },
+ "sigma_per_image": {
+  "min": 0.65,
+  "median": 0.65,
+  "max": 0.65
+ }
+}

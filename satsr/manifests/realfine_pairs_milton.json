@@ -1,0 +1,37 @@
+{
+ "event": "milton",
+ "n_items": 1,
+ "items": [
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/HurricaneMilton-Oct24/ard/17/031331300202/2024-10-10/1030010106B32D00.json",
+   "id": "17/031331300202/1030010106B32D00",
+   "catalog_id": "1030010106B32D00",
+   "bbox": [
+    -82.6176978619302,
+    27.217613359843835,
+    -82.56368152442927,
+    27.25056737500477
+   ],
+   "date": "2024-10-10",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 29.9,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/HurricaneMilton-Oct24/ard/17/031331300202/2024-10-10/1030010106B32D00-visual.tif",
+   "epsg": 32617,
+   "noaa": [
+    {
+     "date": "2024-10-11",
+     "key": "2024_Hurricane_Milton/20241011a_RGB/20241011aC0823430w271545n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Milton/20241011a_RGB/20241011aC0823430w271545n.tif",
+     "bbox": [
+      -82.575,
+      27.25,
+      -82.5625,
+      27.2625
+     ]
+    }
+   ]
+  }
+ ]
+}

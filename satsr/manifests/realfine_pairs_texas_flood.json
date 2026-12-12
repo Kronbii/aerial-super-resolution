@@ -1,0 +1,2566 @@
+{
+ "event": "texas_flood",
+ "n_items": 7,
+ "items": [
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311203/2025-07-08/1030010116430E00.json",
+   "id": "14/031313311203/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "bbox": [
+    -99.35197099081861,
+    30.099326065147313,
+    -99.30973789495634,
+    30.131355206780658
+   ],
+   "date": "2025-07-08",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.4,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311203/2025-07-08/1030010116430E00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300730n.tif",
+     "bbox": [
+      -99.3125,
+      30.1125,
+      -99.3,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300730n.tif",
+     "bbox": [
+      -99.325,
+      30.1125,
+      -99.3125,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300600n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.087500000000002,
+      -99.32499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300645n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.1,
+      -99.32499999999999,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300600n.tif",
+     "bbox": [
+      -99.35,
+      30.087500000000002,
+      -99.33749999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300730n.tif",
+     "bbox": [
+      -99.3125,
+      30.1125,
+      -99.3,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300815n.tif",
+     "bbox": [
+      -99.3125,
+      30.125,
+      -99.3,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300730n.tif",
+     "bbox": [
+      -99.325,
+      30.1125,
+      -99.3125,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300815n.tif",
+     "bbox": [
+      -99.325,
+      30.125,
+      -99.3125,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300600n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.087500000000002,
+      -99.32499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300730n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.1125,
+      -99.32499999999999,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300815n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.125,
+      -99.32499999999999,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300600n.tif",
+     "bbox": [
+      -99.35,
+      30.087500000000002,
+      -99.33749999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300730n.tif",
+     "bbox": [
+      -99.35,
+      30.1125,
+      -99.33749999999999,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300815n.tif",
+     "bbox": [
+      -99.35,
+      30.125,
+      -99.33749999999999,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300815n.tif",
+     "bbox": [
+      -99.3625,
+      30.125,
+      -99.35,
+      30.1375
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311212/2025-07-08/1030010116430E00.json",
+   "id": "14/031313311212/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "bbox": [
+    -99.31306457921399,
+    30.099424206799306,
+    -99.2578451190667,
+    30.125876417165063
+   ],
+   "date": "2025-07-08",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311212/2025-07-08/1030010116430E00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300600n.tif",
+     "bbox": [
+      -99.275,
+      30.087500000000002,
+      -99.2625,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300600n.tif",
+     "bbox": [
+      -99.2875,
+      30.087500000000002,
+      -99.27499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300645n.tif",
+     "bbox": [
+      -99.2875,
+      30.1,
+      -99.27499999999999,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300600n.tif",
+     "bbox": [
+      -99.3,
+      30.087500000000002,
+      -99.2875,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300645n.tif",
+     "bbox": [
+      -99.3,
+      30.1,
+      -99.2875,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300730n.tif",
+     "bbox": [
+      -99.3125,
+      30.1125,
+      -99.3,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300730n.tif",
+     "bbox": [
+      -99.325,
+      30.1125,
+      -99.3125,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "bbox": [
+      -99.2625,
+      30.1,
+      -99.25,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300730n.tif",
+     "bbox": [
+      -99.2625,
+      30.1125,
+      -99.25,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300815n.tif",
+     "bbox": [
+      -99.2625,
+      30.125,
+      -99.25,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300600n.tif",
+     "bbox": [
+      -99.275,
+      30.087500000000002,
+      -99.2625,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300645n.tif",
+     "bbox": [
+      -99.275,
+      30.1,
+      -99.2625,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300730n.tif",
+     "bbox": [
+      -99.275,
+      30.1125,
+      -99.2625,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300815n.tif",
+     "bbox": [
+      -99.275,
+      30.125,
+      -99.2625,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300600n.tif",
+     "bbox": [
+      -99.2875,
+      30.087500000000002,
+      -99.27499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300645n.tif",
+     "bbox": [
+      -99.2875,
+      30.1,
+      -99.27499999999999,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300730n.tif",
+     "bbox": [
+      -99.2875,
+      30.1125,
+      -99.27499999999999,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300815n.tif",
+     "bbox": [
+      -99.2875,
+      30.125,
+      -99.27499999999999,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300600n.tif",
+     "bbox": [
+      -99.3,
+      30.087500000000002,
+      -99.2875,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300645n.tif",
+     "bbox": [
+      -99.3,
+      30.1,
+      -99.2875,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300730n.tif",
+     "bbox": [
+      -99.3,
+      30.1125,
+      -99.2875,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300815n.tif",
+     "bbox": [
+      -99.3,
+      30.125,
+      -99.2875,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300730n.tif",
+     "bbox": [
+      -99.3125,
+      30.1125,
+      -99.3,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300815n.tif",
+     "bbox": [
+      -99.3125,
+      30.125,
+      -99.3,
+      30.1375
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300730n.tif",
+     "bbox": [
+      -99.325,
+      30.1125,
+      -99.3125,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300815n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300815n.tif",
+     "bbox": [
+      -99.325,
+      30.125,
+      -99.3125,
+      30.1375
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311213/2025-07-08/1030010116430E00.json",
+   "id": "14/031313311213/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "bbox": [
+    -99.26113954526456,
+    30.099537570892327,
+    -99.20595207767137,
+    30.11897818518706
+   ],
+   "date": "2025-07-08",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.7,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311213/2025-07-08/1030010116430E00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300600n.tif",
+     "bbox": [
+      -99.2375,
+      30.087500000000002,
+      -99.225,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300600n.tif",
+     "bbox": [
+      -99.25,
+      30.087500000000002,
+      -99.2375,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300600n.tif",
+     "bbox": [
+      -99.2125,
+      30.087500000000002,
+      -99.2,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300600n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.087500000000002,
+      -99.2125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300645n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.1,
+      -99.2125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300600n.tif",
+     "bbox": [
+      -99.2375,
+      30.087500000000002,
+      -99.225,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300645n.tif",
+     "bbox": [
+      -99.2375,
+      30.1,
+      -99.225,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300730n.tif",
+     "bbox": [
+      -99.2375,
+      30.1125,
+      -99.225,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300600n.tif",
+     "bbox": [
+      -99.25,
+      30.087500000000002,
+      -99.2375,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300645n.tif",
+     "bbox": [
+      -99.25,
+      30.1,
+      -99.2375,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300730n.tif",
+     "bbox": [
+      -99.25,
+      30.1125,
+      -99.2375,
+      30.125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "bbox": [
+      -99.2625,
+      30.1,
+      -99.25,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300730n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300730n.tif",
+     "bbox": [
+      -99.2625,
+      30.1125,
+      -99.25,
+      30.125
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311221/2025-07-08/1030010116430E00.json",
+   "id": "14/031313311221/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "bbox": [
+    -99.3520637014074,
+    30.05420327302865,
+    -99.30959736717185,
+    30.102251998734395
+   ],
+   "date": "2025-07-08",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.5,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311221/2025-07-08/1030010116430E00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300345n.tif",
+     "bbox": [
+      -99.3125,
+      30.05,
+      -99.3,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300430n.tif",
+     "bbox": [
+      -99.3125,
+      30.0625,
+      -99.3,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300515n.tif",
+     "bbox": [
+      -99.3125,
+      30.075,
+      -99.3,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300345n.tif",
+     "bbox": [
+      -99.325,
+      30.05,
+      -99.3125,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300430n.tif",
+     "bbox": [
+      -99.325,
+      30.0625,
+      -99.3125,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300515n.tif",
+     "bbox": [
+      -99.325,
+      30.075,
+      -99.3125,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300345n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.05,
+      -99.32499999999999,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300430n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.0625,
+      -99.32499999999999,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300515n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.075,
+      -99.32499999999999,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300600n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.087500000000002,
+      -99.32499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992015w300645n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.1,
+      -99.32499999999999,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300345n.tif",
+     "bbox": [
+      -99.35,
+      30.05,
+      -99.33749999999999,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300430n.tif",
+     "bbox": [
+      -99.35,
+      30.0625,
+      -99.33749999999999,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300515n.tif",
+     "bbox": [
+      -99.35,
+      30.075,
+      -99.33749999999999,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992100w300600n.tif",
+     "bbox": [
+      -99.35,
+      30.087500000000002,
+      -99.33749999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992145w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992145w300345n.tif",
+     "bbox": [
+      -99.3625,
+      30.05,
+      -99.35,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992145w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992145w300430n.tif",
+     "bbox": [
+      -99.3625,
+      30.0625,
+      -99.35,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0992145w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0992145w300515n.tif",
+     "bbox": [
+      -99.3625,
+      30.075,
+      -99.35,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300345n.tif",
+     "bbox": [
+      -99.3125,
+      30.05,
+      -99.3,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300430n.tif",
+     "bbox": [
+      -99.3125,
+      30.0625,
+      -99.3,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300515n.tif",
+     "bbox": [
+      -99.3125,
+      30.075,
+      -99.3,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300345n.tif",
+     "bbox": [
+      -99.325,
+      30.05,
+      -99.3125,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300430n.tif",
+     "bbox": [
+      -99.325,
+      30.0625,
+      -99.3125,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300515n.tif",
+     "bbox": [
+      -99.325,
+      30.075,
+      -99.3125,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300345n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.05,
+      -99.32499999999999,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300430n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.0625,
+      -99.32499999999999,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300515n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.075,
+      -99.32499999999999,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992015w300600n.tif",
+     "bbox": [
+      -99.33749999999999,
+      30.087500000000002,
+      -99.32499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300345n.tif",
+     "bbox": [
+      -99.35,
+      30.05,
+      -99.33749999999999,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300430n.tif",
+     "bbox": [
+      -99.35,
+      30.0625,
+      -99.33749999999999,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300515n.tif",
+     "bbox": [
+      -99.35,
+      30.075,
+      -99.33749999999999,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992100w300600n.tif",
+     "bbox": [
+      -99.35,
+      30.087500000000002,
+      -99.33749999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300345n.tif",
+     "bbox": [
+      -99.3625,
+      30.05,
+      -99.35,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300430n.tif",
+     "bbox": [
+      -99.3625,
+      30.0625,
+      -99.35,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0992145w300515n.tif",
+     "bbox": [
+      -99.3625,
+      30.075,
+      -99.35,
+      30.0875
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311230/2025-07-08/1030010116430E00.json",
+   "id": "14/031313311230/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "bbox": [
+    -99.31299006905857,
+    30.05430235550091,
+    -99.25772813428539,
+    30.10236409457566
+   ],
+   "date": "2025-07-08",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.6,
+   "clouds": 2,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311230/2025-07-08/1030010116430E00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300345n.tif",
+     "bbox": [
+      -99.2625,
+      30.05,
+      -99.25,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300430n.tif",
+     "bbox": [
+      -99.2625,
+      30.0625,
+      -99.25,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300515n.tif",
+     "bbox": [
+      -99.2625,
+      30.075,
+      -99.25,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300345n.tif",
+     "bbox": [
+      -99.275,
+      30.05,
+      -99.2625,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300430n.tif",
+     "bbox": [
+      -99.275,
+      30.0625,
+      -99.2625,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300515n.tif",
+     "bbox": [
+      -99.275,
+      30.075,
+      -99.2625,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991630w300600n.tif",
+     "bbox": [
+      -99.275,
+      30.087500000000002,
+      -99.2625,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300345n.tif",
+     "bbox": [
+      -99.2875,
+      30.05,
+      -99.27499999999999,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300430n.tif",
+     "bbox": [
+      -99.2875,
+      30.0625,
+      -99.27499999999999,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300515n.tif",
+     "bbox": [
+      -99.2875,
+      30.075,
+      -99.27499999999999,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300600n.tif",
+     "bbox": [
+      -99.2875,
+      30.087500000000002,
+      -99.27499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991715w300645n.tif",
+     "bbox": [
+      -99.2875,
+      30.1,
+      -99.27499999999999,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300345n.tif",
+     "bbox": [
+      -99.3,
+      30.05,
+      -99.2875,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300430n.tif",
+     "bbox": [
+      -99.3,
+      30.0625,
+      -99.2875,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300515n.tif",
+     "bbox": [
+      -99.3,
+      30.075,
+      -99.2875,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300600n.tif",
+     "bbox": [
+      -99.3,
+      30.087500000000002,
+      -99.2875,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991800w300645n.tif",
+     "bbox": [
+      -99.3,
+      30.1,
+      -99.2875,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300345n.tif",
+     "bbox": [
+      -99.3125,
+      30.05,
+      -99.3,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300430n.tif",
+     "bbox": [
+      -99.3125,
+      30.0625,
+      -99.3,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300515n.tif",
+     "bbox": [
+      -99.3125,
+      30.075,
+      -99.3,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300345n.tif",
+     "bbox": [
+      -99.325,
+      30.05,
+      -99.3125,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300430n.tif",
+     "bbox": [
+      -99.325,
+      30.0625,
+      -99.3125,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300515n.tif",
+     "bbox": [
+      -99.325,
+      30.075,
+      -99.3125,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300345n.tif",
+     "bbox": [
+      -99.2625,
+      30.05,
+      -99.25,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300430n.tif",
+     "bbox": [
+      -99.2625,
+      30.0625,
+      -99.25,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300515n.tif",
+     "bbox": [
+      -99.2625,
+      30.075,
+      -99.25,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "bbox": [
+      -99.2625,
+      30.1,
+      -99.25,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300345n.tif",
+     "bbox": [
+      -99.275,
+      30.05,
+      -99.2625,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300430n.tif",
+     "bbox": [
+      -99.275,
+      30.0625,
+      -99.2625,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300515n.tif",
+     "bbox": [
+      -99.275,
+      30.075,
+      -99.2625,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300600n.tif",
+     "bbox": [
+      -99.275,
+      30.087500000000002,
+      -99.2625,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991630w300645n.tif",
+     "bbox": [
+      -99.275,
+      30.1,
+      -99.2625,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300345n.tif",
+     "bbox": [
+      -99.2875,
+      30.05,
+      -99.27499999999999,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300430n.tif",
+     "bbox": [
+      -99.2875,
+      30.0625,
+      -99.27499999999999,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300515n.tif",
+     "bbox": [
+      -99.2875,
+      30.075,
+      -99.27499999999999,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300600n.tif",
+     "bbox": [
+      -99.2875,
+      30.087500000000002,
+      -99.27499999999999,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991715w300645n.tif",
+     "bbox": [
+      -99.2875,
+      30.1,
+      -99.27499999999999,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300345n.tif",
+     "bbox": [
+      -99.3,
+      30.05,
+      -99.2875,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300430n.tif",
+     "bbox": [
+      -99.3,
+      30.0625,
+      -99.2875,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300515n.tif",
+     "bbox": [
+      -99.3,
+      30.075,
+      -99.2875,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300600n.tif",
+     "bbox": [
+      -99.3,
+      30.087500000000002,
+      -99.2875,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991800w300645n.tif",
+     "bbox": [
+      -99.3,
+      30.1,
+      -99.2875,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300345n.tif",
+     "bbox": [
+      -99.3125,
+      30.05,
+      -99.3,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300430n.tif",
+     "bbox": [
+      -99.3125,
+      30.0625,
+      -99.3,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300515n.tif",
+     "bbox": [
+      -99.3125,
+      30.075,
+      -99.3,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300600n.tif",
+     "bbox": [
+      -99.3125,
+      30.087500000000002,
+      -99.3,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991845w300645n.tif",
+     "bbox": [
+      -99.3125,
+      30.1,
+      -99.3,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300345n.tif",
+     "bbox": [
+      -99.325,
+      30.05,
+      -99.3125,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300430n.tif",
+     "bbox": [
+      -99.325,
+      30.0625,
+      -99.3125,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300515n.tif",
+     "bbox": [
+      -99.325,
+      30.075,
+      -99.3125,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300600n.tif",
+     "bbox": [
+      -99.325,
+      30.087500000000002,
+      -99.3125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991930w300645n.tif",
+     "bbox": [
+      -99.325,
+      30.1,
+      -99.3125,
+      30.1125
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311231/2025-07-08/1030010116430E00.json",
+   "id": "14/031313311231/1030010116430E00",
+   "catalog_id": "1030010116430E00",
+   "bbox": [
+    -99.26109583832859,
+    30.054415514958738,
+    -99.20585863639727,
+    30.102455693450363
+   ],
+   "date": "2025-07-08",
+   "platform": "WV02",
+   "gsd": 0.58,
+   "off_nadir": 27.8,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313311231/2025-07-08/1030010116430E00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991245w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991245w300345n.tif",
+     "bbox": [
+      -99.2125,
+      30.05,
+      -99.2,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991245w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991245w300430n.tif",
+     "bbox": [
+      -99.2125,
+      30.0625,
+      -99.2,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991245w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991245w300515n.tif",
+     "bbox": [
+      -99.2125,
+      30.075,
+      -99.2,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991330w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991330w300345n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.05,
+      -99.2125,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991330w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991330w300430n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.0625,
+      -99.2125,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991330w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991330w300515n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.075,
+      -99.2125,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300345n.tif",
+     "bbox": [
+      -99.2375,
+      30.05,
+      -99.225,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300430n.tif",
+     "bbox": [
+      -99.2375,
+      30.0625,
+      -99.225,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300515n.tif",
+     "bbox": [
+      -99.2375,
+      30.075,
+      -99.225,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991415w300600n.tif",
+     "bbox": [
+      -99.2375,
+      30.087500000000002,
+      -99.225,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300345n.tif",
+     "bbox": [
+      -99.25,
+      30.05,
+      -99.2375,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300430n.tif",
+     "bbox": [
+      -99.25,
+      30.0625,
+      -99.2375,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300515n.tif",
+     "bbox": [
+      -99.25,
+      30.075,
+      -99.2375,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991500w300600n.tif",
+     "bbox": [
+      -99.25,
+      30.087500000000002,
+      -99.2375,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300345n.tif",
+     "bbox": [
+      -99.2625,
+      30.05,
+      -99.25,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300430n.tif",
+     "bbox": [
+      -99.2625,
+      30.0625,
+      -99.25,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300515n.tif",
+     "bbox": [
+      -99.2625,
+      30.075,
+      -99.25,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-11",
+     "key": "2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250711b_RGB/20250711bC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300345n.tif",
+     "bbox": [
+      -99.2125,
+      30.05,
+      -99.2,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300430n.tif",
+     "bbox": [
+      -99.2125,
+      30.0625,
+      -99.2,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300515n.tif",
+     "bbox": [
+      -99.2125,
+      30.075,
+      -99.2,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991245w300600n.tif",
+     "bbox": [
+      -99.2125,
+      30.087500000000002,
+      -99.2,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300345n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.05,
+      -99.2125,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300430n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.0625,
+      -99.2125,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300515n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.075,
+      -99.2125,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300600n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.087500000000002,
+      -99.2125,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991330w300645n.tif",
+     "bbox": [
+      -99.22500000000001,
+      30.1,
+      -99.2125,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300345n.tif",
+     "bbox": [
+      -99.2375,
+      30.05,
+      -99.225,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300430n.tif",
+     "bbox": [
+      -99.2375,
+      30.0625,
+      -99.225,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300515n.tif",
+     "bbox": [
+      -99.2375,
+      30.075,
+      -99.225,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300600n.tif",
+     "bbox": [
+      -99.2375,
+      30.087500000000002,
+      -99.225,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991415w300645n.tif",
+     "bbox": [
+      -99.2375,
+      30.1,
+      -99.225,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300345n.tif",
+     "bbox": [
+      -99.25,
+      30.05,
+      -99.2375,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300430n.tif",
+     "bbox": [
+      -99.25,
+      30.0625,
+      -99.2375,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300515n.tif",
+     "bbox": [
+      -99.25,
+      30.075,
+      -99.2375,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300600n.tif",
+     "bbox": [
+      -99.25,
+      30.087500000000002,
+      -99.2375,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991500w300645n.tif",
+     "bbox": [
+      -99.25,
+      30.1,
+      -99.2375,
+      30.1125
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300345n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300345n.tif",
+     "bbox": [
+      -99.2625,
+      30.05,
+      -99.25,
+      30.0625
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300430n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300430n.tif",
+     "bbox": [
+      -99.2625,
+      30.0625,
+      -99.25,
+      30.075
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300515n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300515n.tif",
+     "bbox": [
+      -99.2625,
+      30.075,
+      -99.25,
+      30.0875
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300600n.tif",
+     "bbox": [
+      -99.2625,
+      30.087500000000002,
+      -99.25,
+      30.1
+     ]
+    },
+    {
+     "date": "2025-07-20",
+     "key": "2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250720a_RGB/20250720aC0991545w300645n.tif",
+     "bbox": [
+      -99.2625,
+      30.1,
+      -99.25,
+      30.1125
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313313100/2025-07-09/1050010043672D00.json",
+   "id": "14/031313313100/1050010043672D00",
+   "catalog_id": "1050010043672D00",
+   "bbox": [
+    -99.20901170133556,
+    29.964262839445848,
+    -99.1538496068218,
+    30.012281801431566
+   ],
+   "date": "2025-07-09",
+   "platform": "GE01",
+   "gsd": 0.48,
+   "off_nadir": 24.0,
+   "clouds": 8,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Texas-Flooding-July-2025/ard/14/031313313100/2025-07-09/1050010043672D00-visual.tif",
+   "epsg": 32614,
+   "noaa": [
+    {
+     "date": "2025-07-12",
+     "key": "2025_Texas_Flood/20250712a_RGB/20250712aC0990945w300045n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250712a_RGB/20250712aC0990945w300045n.tif",
+     "bbox": [
+      -99.16250000000001,
+      30.0,
+      -99.15,
+      30.0125
+     ]
+    },
+    {
+     "date": "2025-07-22",
+     "key": "2025_Texas_Flood/20250722a_RGB/20250722aC0990945w300045n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2025_Texas_Flood/20250722a_RGB/20250722aC0990945w300045n.tif",
+     "bbox": [
+      -99.16250000000001,
+      30.0,
+      -99.15,
+      30.0125
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -56,7 +56,10 @@ def degradation_ranges() -> dict:
         c = json.loads(CAL.read_text())
         s = c["sigma_per_image"]
         noise = [v["noise_median"] for v in c["images"].values()]
-        return {"sigma": [max(0.0, 0.8 * s["min"]), 1.2 * s["max"]], "noise": [0.0, 1.5 * max(noise)],
+        # The validation pairs are few (one Texas image so far), so the range also keeps the protocol's
+        # 0.39 inside it rather than trusting one image's blur alone.
+        return {"sigma": [round(min(0.8 * s["min"], 0.8 * 0.39), 3), round(1.2 * s["max"], 3)],
+                "noise": [0.0, round(1.5 * max(noise), 2)],
                 "source": str(CAL.relative_to(protocol.REPO_ROOT))}
     return {"sigma": [0.25, 0.6], "noise": [0.0, 2.0], "source": "default around the protocol's 0.39 (no calibration yet)"}
 
