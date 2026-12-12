@@ -210,13 +210,16 @@ def run(a) -> None:
         if a.device.startswith("cuda"):
             torch.cuda.empty_cache()
     if not a.limit:
-        finalise(a.split, a.data)
+        finalise(a.split, a.data, cs)
 
 
-def finalise(split: str = "test", data: str = "sim") -> None:
-    """The split's json and md from the stored per-method results and the current manifests."""
+def finalise(split: str = "test", data: str = "sim", cs: list[dict] | None = None) -> None:
+    """The split's json and md from the stored per-method results, for the tiles just scored (cs) or,
+    with --report, the tiles in the current manifests. Passing cs matters while a manifest is still
+    growing (a real-pair build running): the results then describe exactly the tiles they scored."""
     PARTIAL, OUT, _ = paths(split, data)
-    cs = cases(split, data)
+    if cs is None:
+        cs = cases(split, data)
     targets = [g for g in TARGETS if any(g in c["refs"] for c in cs)]
     done = finished(cs, PARTIAL, targets)
     order = {n: i for i, n in enumerate(list(REGISTRY))}

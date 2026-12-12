@@ -148,24 +148,32 @@ def main() -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    data_js = OUT / "data.js"
-    old = {}
-    if data_js.exists():
-        txt = data_js.read_text()
-        old = json.loads(txt[txt.index("=") + 1:].rstrip().rstrip(";"))["sets"]
-    sets = {k: v for k, v in old.items() if k in SETS}
+    shutil.copy(TEMPLATE, OUT / "index.html")
     for key in a.sets:
         s = one_set(key, a.methods, a.force, a.device)
         if s is not None:
-            sets[key] = s
-    sets = {k: sets[k] for k in SETS if k in sets}
-    tmp = data_js.with_suffix(".tmp")       # the open page re-reads data.js; never let it see half a file
-    tmp.write_text("window.DASH = " + json.dumps({"sets": sets}, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + ";\n")
-    tmp.replace(data_js)
-    shutil.copy(TEMPLATE, OUT / "index.html")
-    n = sum(len(s["tiles"]) for s in sets.values())
-    print(f"wrote {OUT / 'index.html'}: {len(sets)} sets, {n} tiles")
+            publish(key, s)
 
+
+def publish(key: str, s: dict) -> None:
+    """Add one set to data.js as soon as it is ready. Several runs may write at once, so the file is
+    re-read under a lock and replaced whole (the open page re-reads it and must never see half a file)."""
+    import fcntl
+    import os
+    data_js = OUT / "data.js"
+    with open(OUT / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        sets = {}
+        if data_js.exists():
+            txt = data_js.read_text()
+            sets = json.loads(txt[txt.index("=") + 1:].rstrip().rstrip(";"))["sets"]
+        sets[key] = s
+        sets = {k: sets[k] for k in SETS if k in sets}
+        tmp = OUT / f".data.{os.getpid()}.tmp"
+        tmp.write_text("window.DASH = " + json.dumps({"sets": sets}, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + ";\n")
+        tmp.replace(data_js)
+    n = sum(len(v["tiles"]) for v in sets.values())
+    print(f"wrote {OUT / 'index.html'}: {key} added, {len(sets)} sets, {n} tiles", flush=True)
 
 if __name__ == "__main__":
     main()
