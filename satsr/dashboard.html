@@ -2,399 +2,718 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Satellite SR results</title>
+<title>SR light table</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+/* A light table for judging imagery. The surround is neutral mid-grey, as in a grading suite, so the
+   chrome never tints how the pictures are seen. Colour is spent on one thing only: the slots A-F, so a
+   method keeps the same colour in every pane, list, score and chart. */
 :root {
-  --bg: #111315; --panel: #1a1d20; --line: #2a2e33; --text: #e6e6e6; --dim: #9aa0a6; --accent: #5fb3f9;
-  --good: #6fcf8f; --bad: #f08a7a; --star: #f5c451;
+  --surround: #3b3b3b;   /* neutral grey behind the images */
+  --chrome: #2b2b2b;     /* bars and side panels */
+  --rule: #4a4a4a;
+  --ink: #ededed;
+  --mute: #a6a6a6;
+  --faint: #7a7a7a;
+  --A: #4fa3ff; --B: #f2b134; --C: #e8698a; --D: #59c9a5; --E: #b08cff; --F: #f07f4f;
+  --good: #7fd19b; --bad: #f2917f;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
-header { display: flex; gap: 14px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line);
-  flex-wrap: wrap; }
-header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 600; }
-select, button, input[type=text] { background: var(--panel); color: var(--text); border: 1px solid var(--line);
-  border-radius: 6px; padding: 4px 8px; font: inherit; }
-button { cursor: pointer; }
-button.on { border-color: var(--accent); color: var(--accent); }
-.group { display: flex; gap: 4px; align-items: center; }
-.group > span { color: var(--dim); margin-right: 2px; }
-#wrap { display: flex; height: calc(100% - 49px); }
-aside { width: 250px; min-width: 250px; border-right: 1px solid var(--line); overflow-y: auto; }
-aside .cl { padding: 8px 12px 4px; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
-aside .t { padding: 5px 12px; cursor: pointer; border-left: 3px solid transparent; }
-aside .t:hover { background: var(--panel); }
-aside .t.sel { background: var(--panel); border-left-color: var(--accent); }
-aside .t small { display: block; color: var(--dim); font-size: 11px; }
-aside .t .rated { color: var(--star); font-size: 11px; float: right; }
-main { flex: 1; overflow-y: auto; padding: 10px 14px 40px; }
-#chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
-#chips button { font-size: 12px; padding: 2px 8px; }
-#tileinfo { color: var(--dim); margin-bottom: 8px; }
-#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell, 330px), 1fr)); gap: 10px; }
-.cell { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.cell.ref { border-color: #3d5f7a; }
-.cell canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; background: #000; }
-.cell canvas:active { cursor: grabbing; }
-.cap { padding: 6px 8px; }
-.cap .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cap .sc { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
-.cap .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 3px; }
-.stars span { cursor: pointer; color: #555; font-size: 16px; }
-.stars span.on { color: var(--star); }
-.flags button { font-size: 11px; padding: 1px 6px; }
-.flags button.on { border-color: var(--bad); color: var(--bad); }
+html, body { margin: 0; height: 100%; background: var(--surround); color: var(--ink);
+  font: 14px/1.45 "IBM Plex Sans", "Noto Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+button, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 1px solid transparent; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+button:hover { background: #ffffff12; }
+button[aria-pressed="true"] { background: #ffffff1f; border-color: #ffffff30; }
+button:disabled { opacity: .35; cursor: default; }
+:focus-visible { outline: 2px solid var(--A); outline-offset: 1px; }
+select { background: var(--chrome); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; }
+.app { display: grid; height: 100%;
+  grid-template: "bar bar bar" auto "tray stage insp" 1fr "tray film insp" auto / 250px 1fr 300px; }
+/* top bar */
+.bar { grid-area: bar; display: flex; align-items: center; gap: 18px; padding: 8px 14px; background: var(--chrome);
+  border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.brand { font-weight: 600; letter-spacing: -.01em; }
+.brand small { font-weight: 400; color: var(--faint); margin-left: 8px; }
+.seg { display: inline-flex; gap: 2px; align-items: center; }
+.seg > .lab { color: var(--mute); margin-right: 6px; }
+.tilenav { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.tilenav .name { max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spacer { flex: 1; }
+/* tray */
+.tray { grid-area: tray; background: var(--chrome); border-right: 1px solid var(--rule); overflow-y: auto; padding: 4px 0 20px; }
+.tray h3 { font-size: 12.5px; font-weight: 500; color: var(--mute); margin: 14px 14px 6px; }
+.tray .hint { color: var(--faint); font-size: 12px; margin: -2px 14px 6px; }
+.m { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; width: 100%;
+  text-align: left; padding: 5px 14px; border-radius: 0; }
+.m .chip { width: 20px; height: 20px; border-radius: 4px; border: 1px dashed var(--faint); font-size: 12px;
+  font-weight: 600; display: grid; place-items: center; color: #1b1b1b; }
+.m .chip.on { border: none; }
+.m .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m .nm small { display: block; color: var(--faint); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; }
+.m .g { font-size: 12px; color: var(--mute); }
+.presets { display: flex; flex-direction: column; gap: 2px; margin: 0 6px; }
+.presets button { font-size: 13px; text-align: left; }
+/* stage */
+.stage { grid-area: stage; position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.slots { display: flex; gap: 6px; padding: 8px 12px; align-items: center; flex-wrap: wrap; min-height: 46px; }
+.slot { display: inline-flex; align-items: center; gap: 6px; background: var(--chrome); border-radius: 6px;
+  padding: 3px 2px 3px 3px; border: 1px solid var(--rule); }
+.slot .k { width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; font-weight: 600;
+  font-size: 12px; color: #1b1b1b; }
+.slot button { padding: 0 6px; color: var(--mute); }
+.slots .empty { color: var(--mute); }
+.view { flex: 1; position: relative; min-height: 0; margin: 0 12px; }
+.panes { position: absolute; inset: 0; display: grid; gap: 6px; }
+.pane { position: relative; background: #000; overflow: hidden; min-width: 0; min-height: 0; }
+.pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.pane canvas.drag { cursor: grabbing; }
+.pane .tag { position: absolute; left: 8px; top: 8px; display: flex; gap: 6px; align-items: center;
+  background: #000000a8; padding: 3px 8px 3px 3px; border-radius: 5px; font-size: 13px; pointer-events: none; max-width: calc(100% - 16px); }
+.pane .tag.right { left: auto; right: 8px; }
+.pane .tag .k { width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; font-weight: 600;
+  color: #1b1b1b; font-size: 12px; flex: none; }
+.pane .tag span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pane .tag.plain { padding-left: 8px; }
+.pane .edge { position: absolute; left: 0; right: 0; top: 0; height: 3px; }
+.tools { display: flex; gap: 14px; align-items: center; padding: 6px 12px 8px; flex-wrap: wrap; color: var(--mute); min-height: 44px; }
+.tools .zoom { min-width: 54px; text-align: right; }
+.message { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute); text-align: center; padding: 40px; }
+/* filmstrip */
+.film { grid-area: film; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 10px; border-top: 1px solid var(--rule);
+  background: var(--chrome); }
+.film .grp { display: flex; gap: 4px; padding-right: 8px; border-right: 1px solid var(--rule); flex: none; }
+.film .grp:last-child { border-right: none; }
+.film button { padding: 0; position: relative; border: 2px solid transparent; border-radius: 4px; line-height: 0; flex: none; }
+.film button[aria-current="true"] { border-color: var(--ink); }
+.film img { width: 60px; height: 60px; border-radius: 2px; }
+.film .dot { position: absolute; right: 3px; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--B);
+  box-shadow: 0 0 0 1.5px #000; }
+.film .cl { align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; color: var(--mute);
+  max-height: 64px; overflow: hidden; }
+/* inspector */
+.insp { grid-area: insp; background: var(--chrome); border-left: 1px solid var(--rule); overflow-y: auto; padding: 12px 14px 30px; }
+.insp h2 { font-size: 14.5px; font-weight: 600; margin: 0 0 2px; overflow-wrap: anywhere; }
+.insp .meta { color: var(--mute); font-size: 12.5px; margin-bottom: 12px; }
+.card { border-top: 1px solid var(--rule); padding: 10px 0; }
+.card .hd { display: flex; gap: 8px; align-items: center; }
+.card .hd .k { width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; font-weight: 600;
+  color: #1b1b1b; font-size: 12px; flex: none; }
+.card .hd b { font-weight: 500; font-size: 13.5px; }
+.nums { margin: 8px 0 6px; font-size: 12.5px; }
+.nr { display: flex; align-items: center; gap: 8px; min-height: 20px; }
+.nr .l { color: var(--mute); width: 76px; flex: none; }
+.nr .mid { flex: 1; min-width: 0; }
+.nr .v { width: 42px; text-align: right; flex: none; }
+.nums .bar { display: block; height: 6px; background: #ffffff14; border-radius: 3px; position: relative; overflow: hidden; }
+.nums .bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; }
 .pos { color: var(--good); } .neg { color: var(--bad); }
-#cmp { display: none; }
-#cmpbar { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
-#cmpcanvas { display: block; width: min(100%, calc(100vh - 150px)); aspect-ratio: 1; background: #000; cursor: crosshair; }
-#summary { display: none; }
-table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-th { color: var(--dim); font-weight: 500; cursor: pointer; position: sticky; top: 0; background: var(--bg); }
+.stars { display: inline-flex; }
+.stars button { padding: 0 2px; font-size: 19px; color: #666; line-height: 1; }
+.stars button.on { color: var(--B); }
+.flags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.flags button { font-size: 12px; border-color: var(--rule); padding: 1px 8px; }
+.flags button[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); background: none; }
+textarea { width: 100%; margin-top: 6px; background: #ffffff0d; border: 1px solid var(--rule); border-radius: 6px;
+  padding: 5px 7px; resize: vertical; min-height: 32px; font-size: 13px; }
+.insp .foot { color: var(--faint); font-size: 12px; margin-top: 14px; }
+.insp .foot button { border-color: var(--rule); color: var(--ink); margin-top: 10px; }
+/* scores view */
+.scores { position: absolute; inset: 0; overflow: auto; padding: 4px 2px 30px; }
+.scores .twocol { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+table { border-collapse: collapse; font-size: 13px; }
+th, td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th { color: var(--mute); font-weight: 500; cursor: pointer; position: sticky; top: 0; background: var(--surround); }
+th[aria-sort] { color: var(--ink); }
 td:first-child, th:first-child { text-align: left; }
-.note { color: var(--dim); max-width: 900px; margin: 10px 0; }
-kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+tr.sl td:first-child { font-weight: 600; }
+.note { color: var(--mute); max-width: 72ch; font-size: 13px; }
+svg text { fill: var(--mute); font: 12px "IBM Plex Sans", sans-serif; }
+/* help */
+.help { position: fixed; inset: 0; background: #000000b0; display: none; place-items: center; z-index: 10; }
+.help.open { display: grid; }
+.help > div { background: var(--chrome); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 22px; max-width: 560px; }
+.help dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 10px 0 0; }
+.help dt { text-align: right; }
+kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 12px "IBM Plex Sans", sans-serif; }
+@media (max-width: 1100px) {
+  .app { grid-template: "bar bar" auto "tray stage" 1fr "film film" auto "insp insp" auto / 220px 1fr; height: auto; min-height: 100%; }
+  .stage { min-height: 70vh; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Satellite super-resolution</h1>
-  <div class="group"><span>Set</span><select id="set"></select></div>
-  <div class="group" id="targets"><span>Output</span></div>
-  <div class="group" id="views"><span>View</span>
-    <button data-v="grid">Grid</button><button data-v="cmp">Compare A/B</button><button data-v="summary">Scores</button>
-  </div>
-  <div class="group"><button id="names" title="Hide names and scores to judge by eye first">Names shown</button></div>
-  <div class="group"><span>Panel</span><button id="smaller">−</button><button id="bigger">+</button></div>
-  <div class="group"><button id="export">Export my ratings</button></div>
-</header>
-<div id="wrap">
-  <aside id="tiles"></aside>
-  <main>
-    <div id="tileinfo"></div>
-    <section id="gridview">
-      <div id="chips"></div>
-      <div id="grid"></div>
-      <p class="note">Scroll to zoom, drag to pan (all panels move together), double-click to reset.
-        <kbd>j</kbd>/<kbd>k</kbd> or <kbd>↓</kbd>/<kbd>↑</kbd> next/previous tile, <kbd>1</kbd>–<kbd>4</kbd> output size.
-        Pixels are shown as they are (no smoothing), so blur, ringing and invented texture are visible.
-        Stars and flags are yours; they stay in this browser and are exported with the button above.</p>
-    </section>
-    <section id="cmp">
-      <div id="cmpbar">
-        <label>A <select id="ca"></select></label>
-        <label>B <select id="cb"></select></label>
-        <span class="group"><button data-m="swipe" class="on">Swipe</button><button data-m="flicker">Flicker</button></span>
-        <span style="color:var(--dim)">Swipe: move the mouse. Flicker: hold <kbd>space</kbd> to show B, or
-          <label><input type="checkbox" id="auto"> alternate</label>. Scroll/drag/double-click as in the grid.</span>
-      </div>
-      <canvas id="cmpcanvas" width="900" height="900"></canvas>
-    </section>
-    <section id="summary">
-      <div id="sumtable"></div>
-      <div class="note" id="sumnote"></div>
-    </section>
+<div class="app">
+  <header class="bar">
+    <div class="brand">SR light table<small id="upd"></small></div>
+    <select id="set" aria-label="Benchmark set"></select>
+    <div class="tilenav">
+      <button id="prev" title="Previous tile (←)" aria-label="Previous tile">‹</button>
+      <span class="name" id="tilename"></span>
+      <button id="next" title="Next tile (→)" aria-label="Next tile">›</button>
+    </div>
+    <div class="seg" id="sizes"></div>
+    <div class="seg" id="modes"><span class="lab">Compare</span>
+      <button data-mode="side" title="Side by side (s)">Side by side</button>
+      <button data-mode="swipe" title="Swipe between two (w)">Swipe</button>
+      <button data-mode="blink" title="Blink through the slots (b)">Blink</button>
+      <button data-mode="sizes" title="One method at every output size (z)">Across sizes</button>
+      <button data-mode="all" title="Every method at once (a)">All methods</button>
+      <button data-mode="scores" title="Score table and chart (t)">Scores</button>
+    </div>
+    <div class="spacer"></div>
+    <button id="blind" title="Hide names and scores to judge by eye first (h)">Hide names</button>
+    <button id="helpbtn" title="Keyboard shortcuts (?)">Shortcuts</button>
+  </header>
+
+  <nav class="tray" aria-label="Methods">
+    <h3>Quick sets</h3>
+    <div class="presets" id="presets"></div>
+    <div id="mlist"></div>
+  </nav>
+
+  <main class="stage">
+    <div class="slots" id="slots"></div>
+    <div class="view" id="view"></div>
+    <div class="tools" id="tools"></div>
   </main>
+
+  <div class="film" id="film" aria-label="Tiles"></div>
+
+  <aside class="insp" id="insp" aria-label="Scores and notes"></aside>
 </div>
+
+<div class="help" id="help" role="dialog" aria-label="Keyboard shortcuts"><div>
+  <b>Keyboard</b>
+  <dl>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next tile</dd>
+    <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Output size 40, 30, 20 or 10 cm</dd>
+    <dt><kbd>s</kbd> <kbd>w</kbd> <kbd>b</kbd> <kbd>z</kbd> <kbd>a</kbd> <kbd>t</kbd></dt><dd>Side by side, swipe, blink, across sizes, all methods, scores</dd>
+    <dt><kbd>space</kbd></dt><dd>Blink: next slot. Swipe: swap the two sides</dd>
+    <dt><kbd>q</kbd> <kbd>w</kbd> … <kbd>y</kbd></dt><dd>Blink: show slot A to F (w is swipe outside blink)</dd>
+    <dt><kbd>f</kbd> <kbd>0</kbd> <kbd>+</kbd> <kbd>−</kbd></dt><dd>Fit, one pixel to one pixel, zoom in, zoom out</dd>
+    <dt><kbd>c</kbd></dt><dd>Show or hide the shared cursor</dd>
+    <dt><kbd>h</kbd></dt><dd>Hide or show names and scores</dd>
+    <dt>Mouse</dt><dd>Scroll to zoom, drag to pan, double-click to fit. Every pane follows.</dd>
+  </dl>
+  <p class="note" style="margin-top:12px">Ratings and notes stay in this browser. Export them from the panel on the right.</p>
+</div></div>
+
 <script src="data.js"></script>
 <script>
 "use strict";
-const D = window.DASH;
-const FLAGS = [["inv", "invented"], ["dist", "distorted"], ["blur", "blurry"]];
-const DEFAULT_ON = ["bicubic", "hat", "imdn_mix", "liif", "realesrgan", "imdn_p2", "hat_p2"];
+let D = window.DASH;
 const LS = window.localStorage;
+const SLOT = ["A", "B", "C", "D", "E", "F"];
+const COL = n => `var(--${SLOT[n]})`;
+const FLAGS = [["inv", "invented detail"], ["dist", "distorted"], ["blur", "too blurry"], ["art", "artefacts"]];
+const PRESETS = [
+  ["Ours against the best pretrained", ["imdn_p2", "hat_p2", "imdn_mix", "hat", "reference"]],
+  ["Faithful against GAN", ["imdn_p2", "imdn_mix", "realesrgan", "realsr_df2k", "reference"]],
+  ["Plain baselines", ["bicubic", "lanczos", "liif", "reference"]],
+  ["Our models over time", ["imdn_sat", "imdn_real", "imdn_mix", "imdn_p2", "reference"]],
+];
+
 const st = {
-  set: LS.getItem("dash:set") || Object.keys(D.sets)[0], tile: 0, target: null, view: "grid",
-  names: LS.getItem("dash:names") !== "0", cell: +(LS.getItem("dash:cell") || 330),
-  z: 1, cx: 0.5, cy: 0.5, cmpMode: "swipe", split: 0.5, showB: false,
+  set: LS.getItem("lt:set"), tile: 0, size: null, mode: LS.getItem("lt:mode") || "side",
+  blind: LS.getItem("lt:blind") === "1", cursor: true, z: 1, cx: 0.5, cy: 0.5, hover: null,
+  swipe: [0, 1], split: 0.5, blink: 0, auto: false, autoMs: 700, sizesSlot: 0, sortKey: "psnr", sortDir: -1,
 };
-// a link can open a given view: index.html#set=real_test&view=summary&target=20cm&tile=3
 for (const [k, v] of new URLSearchParams(location.hash.slice(1))) {
-  if (k === "set") st.set = v; else if (k === "view") st.view = v; else if (k === "target") st.target = v;
-  else if (k === "tile") st.tile = +v; else if (k === "names") st.names = v !== "0";
+  if (k === "set") st.set = v; else if (k === "mode") st.mode = v; else if (k === "size") st.size = v; else if (k === "tile") st.tile = +v;
 }
 if (!D.sets[st.set]) st.set = Object.keys(D.sets)[0];
-if (!D.sets[st.set].tiles[st.tile]) st.tile = 0;
-const imgs = new Map();
-function img(url) {
-  let im = imgs.get(url);
-  if (!im) { im = new Image(); im.onload = draw; im.src = url; imgs.set(url, im); }
-  return im;
-}
+
 const S = () => D.sets[st.set];
 const T = () => S().tiles[st.tile];
-const fmt = (v, d = 2) => (v === undefined || v === null || Number.isNaN(v)) ? "–" : v.toFixed(d);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = (v, d = 2) => (v === undefined || v === null || Number.isNaN(v)) ? "–" : v.toFixed(d);
+const cm = g => g.replace("cm", " cm");
+const $ = id => document.getElementById(id);
 
-function onMethods() {
-  const k = "dash:on:" + st.set, v = LS.getItem(k);
-  if (v) return JSON.parse(v);
-  const names = S().methods.map(m => m.name);
-  return names.filter(n => DEFAULT_ON.includes(n));
+/* ---------- names, slots, ratings ---------- */
+const methodNames = () => S().methods.map(m => m.name);
+const allChoices = () => ["reference", "input", ...methodNames()];
+function info(n) {
+  if (n === "reference") return {label: S().data === "real" ? "Aerial reference, aligned to the input" : "Drone truth through the sensor model", short: "Reference", family: "ground truth"};
+  if (n === "input") return {label: "Satellite input, 0.5 m pixels", short: "Input", family: "0.5 m pixels"};
+  const m = S().methods.find(x => x.name === n);
+  return {label: m ? m.label : n, short: n, family: m ? m.family : ""};
 }
-function setOn(list) { LS.setItem("dash:on:" + st.set, JSON.stringify(list)); }
-function url(name) {
-  const t = T();
-  return name === "input" ? `img/${st.set}/${t.stem}/input.png` : `img/${st.set}/${t.stem}/${st.target}/${name}.png`;
+function slots() {
+  const v = LS.getItem("lt:slots:" + st.set);
+  const s = v ? JSON.parse(v) : PRESETS[0][1];
+  return s.filter(n => allChoices().includes(n)).slice(0, 6);
 }
-function label(name) {
-  if (name === "input") return "Input (0.5 m satellite pixels)";
-  if (name === "reference") return S().data === "real" ? "Reference (aerial, aligned)" : "Reference (drone truth via sensor)";
-  return S().methods.find(m => m.name === name).label;
-}
-// deterministic shuffle per tile for the hidden-names mode
-function shuffled(list) {
-  let h = 0; for (const c of T().stem + st.target) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const a = list.slice();
+const setSlots = s => LS.setItem("lt:slots:" + st.set, JSON.stringify(s.slice(0, 6)));
+const shown = (n, i) => (!st.blind || n === "input") ? info(n).short : "Panel " + SLOT[i];
+// with names hidden the panes are shuffled per tile, so position gives nothing away
+function order(list) {
+  const a = list.map((n, i) => [n, i]);
+  if (!st.blind) return a;
+  let h = 7; for (const c of T().stem + st.size) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-function key(name) { return `dash:r:${st.set}:${T().stem}:${st.target}:${name}`; }
-function rating(name) { const v = LS.getItem(key(name)); return v ? JSON.parse(v) : {stars: 0, flags: []}; }
-function setRating(name, r) { LS.setItem(key(name), JSON.stringify(r)); }
+const rkey = n => `lt:r:${st.set}:${T().stem}:${st.size}:${n}`;
+function rating(n) { const v = LS.getItem(rkey(n)); return v ? JSON.parse(v) : {stars: 0, flags: [], note: ""}; }
+function setRating(n, r) { if (!r.stars && !r.flags.length && !r.note) LS.removeItem(rkey(n)); else LS.setItem(rkey(n), JSON.stringify(r)); }
+const tileRated = t => Object.keys(LS).some(k => k.startsWith(`lt:r:${st.set}:${t.stem}:`));
 
-/* ---------- layout ---------- */
-function buildHeader() {
-  const sel = document.getElementById("set");
-  sel.innerHTML = Object.entries(D.sets).map(([k, s]) => `<option value="${k}">${esc(s.label)} (${s.tiles.length})</option>`).join("");
-  sel.value = st.set;
-  sel.onchange = () => { st.set = sel.value; LS.setItem("dash:set", st.set); st.tile = 0; st.target = null; full(); };
-  document.querySelectorAll("#views button").forEach(b => b.onclick = () => { st.view = b.dataset.v; full(); });
-  const nb = document.getElementById("names");
-  nb.onclick = () => { st.names = !st.names; LS.setItem("dash:names", st.names ? "1" : "0"); full(); };
-  document.getElementById("smaller").onclick = () => { st.cell = Math.max(200, st.cell - 60); LS.setItem("dash:cell", st.cell); full(); };
-  document.getElementById("bigger").onclick = () => { st.cell = Math.min(900, st.cell + 60); LS.setItem("dash:cell", st.cell); full(); };
-  document.getElementById("export").onclick = exportRatings;
-  document.querySelectorAll("#cmpbar [data-m]").forEach(b => b.onclick = () => {
-    st.cmpMode = b.dataset.m; document.querySelectorAll("#cmpbar [data-m]").forEach(x => x.classList.toggle("on", x === b)); draw();
-  });
+/* ---------- images ---------- */
+const cache = new Map();
+function img(u) {
+  let im = cache.get(u);
+  if (!im) { im = new Image(); im.onload = () => drawAll(); im.src = u; cache.set(u, im); }
+  return im;
 }
-function buildTargets() {
-  const t = T(), box = document.getElementById("targets");
-  if (!st.target || !t.targets.includes(st.target)) st.target = t.targets.includes("20cm") ? "20cm" : t.targets[t.targets.length - 1];
-  box.innerHTML = "<span>Output</span>" + S().targets.map((g, i) =>
-    `<button data-g="${g}" class="${g === st.target ? "on" : ""}" ${t.targets.includes(g) ? "" : "disabled"} title="key ${i + 1}">${g}</button>`).join("");
-  box.querySelectorAll("button").forEach(b => b.onclick = () => { st.target = b.dataset.g; full(false); });
+const url = (n, size = st.size) => n === "input" ? `img/${st.set}/${T().stem}/input.png` : `img/${st.set}/${T().stem}/${size}/${n}.png`;
+const hasSize = g => T().targets.includes(g);
+
+/* ---------- header ---------- */
+function header() {
+  $("set").innerHTML = Object.entries(D.sets).map(([k, s]) => `<option value="${k}">${esc(s.label)}, ${s.tiles.length} tiles</option>`).join("");
+  $("set").value = st.set;
+  const t = T();
+  if (!st.size || !hasSize(st.size)) st.size = hasSize("20cm") ? "20cm" : t.targets[t.targets.length - 1];
+  $("tilename").textContent = `${t.stem}, ${st.tile + 1} of ${S().tiles.length}`;
+  $("sizes").innerHTML = `<span class="lab">Output</span>` + S().targets.map((g, i) =>
+    `<button data-size="${g}" aria-pressed="${g === st.size}" ${hasSize(g) ? "" : "disabled"} title="${cm(g)} pixels (${i + 1})">${cm(g)}</button>`).join("");
+  document.querySelectorAll("#modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
+  $("blind").setAttribute("aria-pressed", st.blind);
+  $("blind").textContent = st.blind ? "Names hidden" : "Hide names";
 }
-function buildTiles() {
-  const s = S(), box = document.getElementById("tiles");
-  let html = "", last = null;
-  s.tiles.forEach((t, i) => {
-    if (t.cluster !== last) { html += `<div class="cl">${esc(t.place)} · ${esc(String(t.cluster).slice(-8))}</div>`; last = t.cluster; }
-    const m = t.meta || {};
-    const sub = [m.platform, m.off_nadir != null ? `${Math.round(m.off_nadir)}° off-nadir` : null,
-                 m.ncc != null ? `ncc ${fmt(m.ncc)}` : null].filter(Boolean).join(" · ");
-    const n = Object.keys(LS).filter(k => k.startsWith(`dash:r:${st.set}:${t.stem}:`)).length;
-    html += `<div class="t ${i === st.tile ? "sel" : ""}" data-i="${i}">${n ? `<span class="rated">★${n}</span>` : ""}${esc(t.stem)}<small>${esc(sub)}</small></div>`;
-  });
-  box.innerHTML = html;
-  box.querySelectorAll(".t").forEach(d => d.onclick = () => { st.tile = +d.dataset.i; full(false); });
-  const sel = box.querySelector(".sel"); if (sel) sel.scrollIntoView({block: "nearest"});
-}
-function tileInfo() {
-  const t = T(), m = t.meta || {};
-  const bits = [`<b>${esc(t.stem)}</b>`, `${S().tile_m} m tile`, `output ${st.target}`];
-  if (m.date) bits.push(`satellite ${esc(m.date)}`);
-  if (m.gap_days != null) bits.push(`aerial ${m.gap_days} d apart`);
-  if (m.offset_m) bits.push(`registration offset ${m.offset_m.map(v => fmt(v, 1)).join(", ")} m`);
-  document.getElementById("tileinfo").innerHTML = bits.join(" · ");
-}
-function scoreLine(name) {
-  if (!st.names || name === "input" || name === "reference") return "";
-  const sc = (S().scores[st.target] || {})[name], b = (S().scores[st.target] || {}).bicubic;
-  const r = sc && sc[T().file], rb = b && b[T().file];
-  if (!r) return "";
-  const d = rb ? r.psnr - rb.psnr : null;
-  return `PSNR ${fmt(r.psnr)}${d !== null && name !== "bicubic" ? ` (<span class="${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${fmt(d)}</span>)` : ""}` +
-    ` · sharp ${fmt(r.sharpness)} · invented ${fmt(r.invented, 1)} · lost ${fmt(r.lost, 1)}`;
-}
-function buildGrid() {
-  const s = S(), on = onMethods();
-  document.getElementById("chips").innerHTML = s.methods.map(m =>
-    `<button data-n="${m.name}" class="${on.includes(m.name) ? "on" : ""}" title="${esc(m.label)}">${st.names ? esc(m.name) : "?"}</button>`).join("") +
-    ` <button id="all">all</button><button id="none">none</button>`;
-  document.querySelectorAll("#chips [data-n]").forEach(b => b.onclick = () => {
-    const l = onMethods(), n = b.dataset.n; setOn(l.includes(n) ? l.filter(x => x !== n) : [...l, n]); buildGrid(); draw();
-  });
-  document.getElementById("all").onclick = () => { setOn(s.methods.map(m => m.name)); buildGrid(); draw(); };
-  document.getElementById("none").onclick = () => { setOn([]); buildGrid(); draw(); };
-  let list = s.methods.map(m => m.name).filter(n => on.includes(n));
-  let panels = ["input", "reference", ...list];
-  if (!st.names) panels = ["input", ...shuffled(["reference", ...list])];
-  const grid = document.getElementById("grid");
-  grid.style.setProperty("--cell", st.cell + "px");
-  grid.innerHTML = panels.map((n, i) => {
-    const r = rating(n), letter = String.fromCharCode(64 + i);
-    const name = st.names || n === "input" ? esc(label(n)) : `Panel ${letter}`;
-    const rate = n === "input" ? "" : `<div class="row"><span class="stars" data-n="${n}">${[1, 2, 3, 4, 5].map(k =>
-        `<span data-k="${k}" class="${k <= r.stars ? "on" : ""}">★</span>`).join("")}</span>
-        <span class="flags" data-n="${n}">${FLAGS.map(([f, t]) => `<button data-f="${f}" class="${r.flags.includes(f) ? "on" : ""}">${t}</button>`).join("")}</span></div>`;
-    return `<div class="cell ${n === "reference" && st.names ? "ref" : ""}"><canvas data-n="${n}" width="${st.cell * 2}" height="${st.cell * 2}"></canvas>
-      <div class="cap"><div class="name" title="${st.names ? esc(label(n)) : ""}">${name}</div><div class="sc">${scoreLine(n)}</div>${rate}</div></div>`;
+
+/* ---------- tray ---------- */
+function tray() {
+  const sl = slots(), avail = allChoices();
+  $("presets").innerHTML = PRESETS.map(([name, list], i) => {
+    const ok = list.filter(n => avail.includes(n));
+    return ok.length >= 2 ? `<button data-preset="${i}" title="${esc(ok.join(", "))}">${esc(name)}</button>` : "";
   }).join("");
-  grid.querySelectorAll("canvas").forEach(attachPanZoom);
-  grid.querySelectorAll(".stars").forEach(sEl => sEl.querySelectorAll("span").forEach(x => x.onclick = () => {
-    const n = sEl.dataset.n, r = rating(n), k = +x.dataset.k; r.stars = r.stars === k ? 0 : k; setRating(n, r); buildGrid(); draw(); buildTiles();
-  }));
-  grid.querySelectorAll(".flags").forEach(fEl => fEl.querySelectorAll("button").forEach(x => x.onclick = () => {
-    const n = fEl.dataset.n, r = rating(n), f = x.dataset.f;
-    r.flags = r.flags.includes(f) ? r.flags.filter(y => y !== f) : [...r.flags, f]; setRating(n, r); buildGrid(); draw(); buildTiles();
-  }));
-}
-function buildCompare() {
-  const s = S(), opts = ["reference", ...s.methods.map(m => m.name), "input"];
-  const lab = n => st.names ? label(n) : (n === "input" ? "Input" : "hidden: " + String.fromCharCode(65 + opts.indexOf(n)));
-  for (const id of ["ca", "cb"]) {
-    const el = document.getElementById(id), keep = el.value;
-    el.innerHTML = opts.map(n => `<option value="${n}">${esc(lab(n))}</option>`).join("");
-    el.value = opts.includes(keep) ? keep : (id === "ca" ? (opts.includes("imdn_mix") ? "imdn_mix" : opts[1]) : "reference");
-    el.onchange = draw;
-  }
-  const cv = document.getElementById("cmpcanvas");
-  if (!cv.dataset.bound) {
-    attachPanZoom(cv);
-    cv.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); st.split = (e.clientX - r.left) / r.width; if (st.cmpMode === "swipe") draw(); });
-    cv.dataset.bound = 1;
-  }
-}
-function buildSummary() {
-  const s = S(), sum = s.summary[st.target] || {};
-  const cols = [["label", "Method"], ["psnr", "PSNR"], ["gain", "vs bicubic (95% CI)"], ["better", `${s.unit}s better`],
-    ["psnr_area", s.data === "real" ? "PSNR unaligned" : "PSNR plain ref"], ["ssim", "SSIM"], ["lpips", "LPIPS ↓"],
-    ["sharpness", "Sharp."], ["invented", "Invented ↓"], ["lost", "Lost ↓"], ["consistency", "Consist."],
-    ["mine", "Your stars"], ["myflags", "Your flags"]];
-  // the user's own ratings for this set and output size, averaged per method
-  const mine = {};
-  for (const k of Object.keys(LS)) {
-    const p = k.split(":");
-    if (p[0] !== "dash" || p[1] !== "r" || p[2] !== st.set || p[4] !== st.target) continue;
-    const r = JSON.parse(LS.getItem(k)), m = (mine[p[5]] = mine[p[5]] || {n: 0, s: 0, f: 0});
-    if (r.stars) { m.n++; m.s += r.stars; } m.f += r.flags.length;
-  }
-  const rows = s.methods.map(m => ({name: m.name, label: st.names ? m.label : "(hidden)", ...(sum[m.name] || {}),
-    mine: mine[m.name] && mine[m.name].n ? mine[m.name].s / mine[m.name].n : null, mine_n: mine[m.name] ? mine[m.name].n : 0,
-    myflags: mine[m.name] ? mine[m.name].f : 0}));
-  const sk = st.sortKey || "psnr", dir = st.sortDir || -1;
-  rows.sort((a, b) => ((a[sk] ?? -1e9) > (b[sk] ?? -1e9) ? 1 : -1) * dir);
-  const cell = (r, k) => {
-    if (k === "label") return esc(r.label);
-    if (k === "gain") return r.gain === undefined ? "–" : `<span class="${r.gain >= 0 ? "pos" : "neg"}">${r.gain >= 0 ? "+" : ""}${fmt(r.gain)}</span> [${fmt(r.gain_lo)}, ${fmt(r.gain_hi)}]`;
-    if (k === "better") return r.better === undefined ? "–" : `${r.better}/${r.clusters}`;
-    if (k === "mine") return r.mine === null ? "–" : `${fmt(r.mine, 1)} (${r.mine_n})`;
-    if (k === "myflags") return r.myflags || "–";
-    return fmt(r[k], ["ssim", "lpips"].includes(k) ? 3 : (["invented", "lost", "consistency"].includes(k) ? 1 : 2));
+  const gain = n => { const s = (S().summary[st.size] || {})[n]; return s && s.gain !== undefined ? s.gain : null; };
+  const row = n => {
+    const i = sl.indexOf(n), inf = info(n), g = gain(n), hide = st.blind && n !== "input" && n !== "reference";
+    return `<button class="m" data-pick="${n}" title="${esc(hide ? "" : inf.label)}" aria-pressed="${i >= 0}">
+      <span class="chip ${i >= 0 ? "on" : ""}" style="${i >= 0 ? `background:${COL(i)}` : ""}">${i >= 0 ? SLOT[i] : ""}</span>
+      <span class="nm">${esc(hide ? "Method " + (methodNames().indexOf(n) + 1) : inf.short)}<small>${esc(hide ? "" : inf.family)}</small></span>
+      <span class="g">${!st.blind && g !== null ? `<span class="${g >= 0 ? "pos" : "neg"}" title="PSNR gain over bicubic at ${cm(st.size)}">${g >= 0 ? "+" : ""}${fmt(g)}</span>` : ""}</span></button>`;
   };
-  document.getElementById("sumtable").innerHTML = `<table><tr>${cols.map(([k, t]) => `<th data-k="${k}">${t}${k === sk ? (dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr>` +
-    rows.map(r => `<tr>${cols.map(([k]) => `<td>${cell(r, k)}</td>`).join("")}</tr>`).join("") + "</table>";
-  document.querySelectorAll("#sumtable th").forEach(th => th.onclick = () => {
-    st.sortDir = st.sortKey === th.dataset.k ? -(st.sortDir || -1) : -1; st.sortKey = th.dataset.k; buildSummary();
+  $("mlist").innerHTML = `<h3>Ground truth and input</h3>${row("reference")}${row("input")}
+    <h3>Methods</h3><p class="hint">Click to add to the next free slot, again to remove. Up to six. The number is the PSNR gain over bicubic.</p>${methodNames().map(row).join("")}`;
+}
+
+/* ---------- slot bar ---------- */
+function slotBar() {
+  const sl = slots();
+  if (st.mode === "scores") { $("slots").innerHTML = `<span class="empty">Your slot methods are marked in their colours.</span>`; return; }
+  if (st.mode === "all") { $("slots").innerHTML = `<span class="empty">Every method at ${cm(st.size)}. To look closer at a few, pick them on the left and use side by side.</span>`; return; }
+  $("slots").innerHTML = sl.length ? sl.map((n, i) => `<span class="slot"><span class="k" style="background:${COL(i)}">${SLOT[i]}</span>
+      <span>${esc(shown(n, i))}</span>
+      <button data-left="${i}" title="Move left" aria-label="Move ${SLOT[i]} left" ${i ? "" : "disabled"}>‹</button>
+      <button data-drop="${i}" title="Remove" aria-label="Remove ${SLOT[i]}">×</button></span>`).join("")
+    : `<span class="empty">No methods picked. Choose some on the left, or a quick set.</span>`;
+}
+
+/* ---------- views ---------- */
+let panes = [];   // {canvas, swipe?, draw(ctx, w, h)}
+let autoTimer = null;
+function tagHTML(key, label, color, cls = "") {
+  return `<div class="tag ${cls} ${key === null ? "plain" : ""}">${key !== null ? `<span class="k" style="background:${color}">${key}</span>` : ""}<span>${esc(label)}</span></div>`;
+}
+function paneHTML(key, label, color) {
+  return `<div class="pane"><canvas></canvas>${color ? `<div class="edge" style="background:${color}"></div>` : ""}${tagHTML(key, label, color)}</div>`;
+}
+function layoutGrid(n) {
+  const el = $("view").querySelector(".panes"); if (!el) return;
+  const W = $("view").clientWidth, H = $("view").clientHeight;
+  let best = [1, n], bestSide = 0;
+  for (let r = 1; r <= n; r++) {
+    const c = Math.ceil(n / r), side = Math.min((W - 6 * (c - 1)) / c, (H - 6 * (r - 1)) / r);
+    if (side > bestSide) { bestSide = side; best = [r, c]; }
+  }
+  el.style.gridTemplateColumns = `repeat(${best[1]}, ${Math.floor(bestSide)}px)`;
+  el.style.gridTemplateRows = `repeat(${best[0]}, ${Math.floor(bestSide)}px)`;
+  el.style.justifyContent = "center"; el.style.alignContent = "center";
+}
+function view() {
+  const v = $("view"), sl = slots();
+  panes = [];
+  clearInterval(autoTimer); autoTimer = null;
+  if (st.mode === "scores") { v.innerHTML = `<div class="scores">${scoresHTML()}</div>`; tools(); return; }
+  if (st.mode === "swipe" || st.mode === "blink") {
+    if (sl.length < 2) { v.innerHTML = `<div class="message">Pick at least two methods to ${st.mode === "swipe" ? "swipe between" : "blink through"}.</div>`; tools(); return; }
+    st.swipe = st.swipe.map(x => Math.min(x, sl.length - 1));
+    if (st.swipe[0] === st.swipe[1]) st.swipe = [0, 1];
+    st.blink = Math.min(st.blink, sl.length - 1);
+    let tags;
+    if (st.mode === "swipe") {
+      const [a, b] = st.swipe;
+      tags = tagHTML(SLOT[a], shown(sl[a], a), COL(a)) + tagHTML(SLOT[b], shown(sl[b], b), COL(b), "right");
+    } else tags = `<div class="edge"></div>` + tagHTML(SLOT[st.blink], shown(sl[st.blink], st.blink), COL(st.blink));
+    v.innerHTML = `<div class="panes"><div class="pane"><canvas></canvas>${tags}</div></div>`;
+    layoutGrid(1);
+    const pane = v.querySelector(".pane"), c = pane.querySelector("canvas");
+    if (st.mode === "swipe") {
+      const [a, b] = st.swipe;
+      panes.push({canvas: c, swipe: true, draw: (ctx, w, h) => {
+        const x = Math.round(st.split * w), d = devicePixelRatio;
+        paint(ctx, img(url(sl[a])), w, h, 0, x); paint(ctx, img(url(sl[b])), w, h, x, w - x);
+        ctx.fillStyle = "#fff"; ctx.fillRect(x - d, 0, 2 * d, h);
+        ctx.beginPath(); ctx.arc(x, h / 2, 10 * d, 0, 7); ctx.fill();
+        ctx.fillStyle = "#333"; ctx.font = `${12 * d}px sans-serif`; ctx.textAlign = "center"; ctx.fillText("↔", x, h / 2 + 4 * d);
+      }});
+    } else {
+      panes.push({canvas: c, draw: (ctx, w, h) => {
+        const n = sl[st.blink];
+        paint(ctx, img(url(n)), w, h);
+        pane.querySelector(".tag").outerHTML = tagHTML(SLOT[st.blink], shown(n, st.blink), COL(st.blink));
+        pane.querySelector(".edge").style.background = COL(st.blink);
+      }});
+      sl.forEach(n => img(url(n)));   // preload, so blinking never waits for a picture
+      if (st.auto) autoTimer = setInterval(() => { st.blink = (st.blink + 1) % slots().length; tools(); drawAll(); }, st.autoMs);
+    }
+    bindPanes(); tools(); fitCanvases(); drawAll(); return;
+  }
+  let list = [];
+  if (st.mode === "side") list = order(sl).map(([n, i]) => ({n, size: st.size, key: SLOT[i], color: COL(i), label: shown(n, i)}));
+  if (st.mode === "all") {
+    list = order(["reference", ...methodNames()]).map(([n], j) => ({n, size: st.size, key: null,
+      color: n === "reference" && !st.blind ? "#ffffffa0" : null, label: st.blind ? `Panel ${j + 1}` : info(n).short}));
+    list.unshift({n: "input", key: null, color: null, label: "Input, 0.5 m"});
+  }
+  if (st.mode === "sizes") {
+    st.sizesSlot = Math.min(st.sizesSlot, Math.max(0, sl.length - 1));
+    const n = sl[st.sizesSlot], i = st.sizesSlot;
+    if (n && n !== "input") {
+      list = [{n: "input", key: null, color: null, label: "Input, 0.5 m"}];
+      for (const g of S().targets) if (hasSize(g)) list.push({n, size: g, key: SLOT[i], color: COL(i), label: `${shown(n, i)}, ${cm(g)}`});
+      if (n !== "reference") list.push({n: "reference", size: st.size, key: null, color: "#ffffffa0", label: `Reference, ${cm(st.size)}`});
+    }
+  }
+  if (!list.length) { v.innerHTML = `<div class="message">Pick methods on the left to compare them here.</div>`; tools(); return; }
+  v.innerHTML = `<div class="panes">${list.map(p => paneHTML(p.key, p.label, p.color)).join("")}</div>`;
+  layoutGrid(list.length);
+  v.querySelectorAll(".pane").forEach((el, j) => {
+    const p = list[j];
+    panes.push({canvas: el.querySelector("canvas"), draw: (ctx, w, h) => paint(ctx, img(p.n === "input" ? url("input") : url(p.n, p.size)), w, h)});
   });
-  document.getElementById("sumnote").innerHTML =
-    `${esc(s.label)}, output ${st.target}, ${s.tiles.length} tiles. Higher is better except where marked ↓. ` +
-    `<b>Sharp.</b>: edge strength over the reference's (1.00 is right). <b>Invented / Lost</b>: fine detail in the output with nothing near it in the reference, and the reverse, per 100 detail pixels of the reference. ` +
-    `<b>vs bicubic</b>: PSNR difference averaged per ${s.unit}; the interval resamples ${s.unit}s. ` +
-    (s.data === "real" ? "On real pairs PSNR differences are small and slightly favour blur (light and shadows differ between the two photographs), so look at the images. " : "Simulated inputs: models trained on the same simulated blur are favoured here. ") +
-    `<b>Your stars</b>: your mean rating over the tiles you rated at this output size. Benchmark run ${esc(s.generated)}.`;
+  bindPanes(); tools(); fitCanvases(); drawAll();
+}
+function tools() {
+  const sl = slots();
+  let h = "";
+  if (st.mode !== "scores") {
+    h += `<span class="seg"><button data-z="fit" title="Fit (f)">Fit</button><button data-z="one" title="One output pixel to one screen pixel (0)">1:1</button>
+      <button data-z="out" title="Zoom out (−)" aria-label="Zoom out">−</button><span class="zoom">${Math.round(st.z * 100)}%</span><button data-z="in" title="Zoom in (+)" aria-label="Zoom in">+</button></span>
+      <button id="cur" aria-pressed="${st.cursor}" title="Mark the same ground point in every pane (c)">Shared cursor</button>`;
+  }
+  const opts = sel => sl.map((n, i) => `<option value="${i}" ${i === sel ? "selected" : ""}>${SLOT[i]}, ${esc(shown(n, i))}</option>`).join("");
+  if (st.mode === "swipe" && sl.length >= 2) {
+    h += `<label>Left <select id="swa">${opts(st.swipe[0])}</select></label><label>Right <select id="swb">${opts(st.swipe[1])}</select></label>
+      <button id="swap" title="Swap sides (space)">Swap sides</button><span>Drag the round handle to move the divider.</span>`;
+  }
+  if (st.mode === "blink" && sl.length >= 2) {
+    h += `<span class="seg">${sl.map((n, i) => `<button data-blink="${i}" aria-pressed="${i === st.blink}" title="Show ${SLOT[i]} (${"qwerty"[i]})"><span style="color:${COL(i)}">■</span> ${SLOT[i]}</button>`).join("")}</span>
+      <button id="auto" aria-pressed="${st.auto}">Cycle on its own</button>
+      <select id="speed" aria-label="Cycle speed">${[[400, "Fast"], [700, "Medium"], [1200, "Slow"]].map(([ms, l]) => `<option value="${ms}" ${ms === st.autoMs ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <span>Space shows the next one.</span>`;
+  }
+  if (st.mode === "sizes") {
+    h += `<label>Method <select id="szs">${opts(st.sizesSlot)}</select></label><span>The same ground at every output size, beside the input and the reference.</span>`;
+  }
+  $("tools").innerHTML = h;
 }
 
 /* ---------- drawing ---------- */
-function srcRect(im) {
-  const w = im.naturalWidth, h = im.naturalHeight, z = st.z;
-  return [(st.cx - 0.5 / z) * w, (st.cy - 0.5 / z) * h, w / z, h / z];
-}
 function paint(ctx, im, W, H, dx = 0, dw = W) {
   if (!im.complete || !im.naturalWidth) return;
-  const [sx, sy, sw, sh] = srcRect(im);
+  const w = im.naturalWidth, h = im.naturalHeight, z = st.z;
+  const sx = (st.cx - 0.5 / z) * w, sy = (st.cy - 0.5 / z) * h, sw = w / z, sh = h / z;
   ctx.imageSmoothingEnabled = false;
-  const fx = dx / W, fw = dw / W;
-  ctx.drawImage(im, sx + fx * sw, sy, sw * fw, sh, dx, 0, dw, H);
+  if (dw > 0) ctx.drawImage(im, sx + (dx / W) * sw, sy, sw * (dw / W), sh, dx, 0, dw, H);
 }
-function draw() {
-  if (st.view === "grid") {
-    document.querySelectorAll("#grid canvas").forEach(cv => {
-      const ctx = cv.getContext("2d"); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height);
-      paint(ctx, img(url(cv.dataset.n)), cv.width, cv.height);
-    });
-  } else if (st.view === "cmp") {
-    const cv = document.getElementById("cmpcanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-    const a = img(url(document.getElementById("ca").value)), b = img(url(document.getElementById("cb").value));
-    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-    if (st.cmpMode === "swipe") {
-      const x = Math.round(Math.min(1, Math.max(0, st.split)) * W);
-      paint(ctx, a, W, H, 0, x); paint(ctx, b, W, H, x, W - x);
-      ctx.fillStyle = "#fff"; ctx.fillRect(x - 1, 0, 2, H);
-      tag(ctx, "A", 8, 8); tag(ctx, "B", W - 30, 8);
-    } else {
-      paint(ctx, st.showB ? b : a, W, H); tag(ctx, st.showB ? "B" : "A", 8, 8);
-    }
+function fitCanvases() {
+  for (const p of panes) {
+    const r = p.canvas.getBoundingClientRect(), d = devicePixelRatio || 1;
+    p.canvas.width = Math.max(1, Math.round(r.width * d)); p.canvas.height = Math.max(1, Math.round(r.height * d));
   }
 }
-function tag(ctx, t, x, y) { ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(x, y, 22, 22); ctx.fillStyle = "#fff"; ctx.font = "bold 15px system-ui"; ctx.fillText(t, x + 6, y + 16); }
+function drawAll() {
+  for (const p of panes) {
+    const c = p.canvas, ctx = c.getContext("2d");
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, c.width, c.height);
+    p.draw(ctx, c.width, c.height);
+    if (st.cursor && st.hover) {   // the same ground point in every pane
+      const x = ((st.hover[0] - st.cx) * st.z + 0.5) * c.width, y = ((st.hover[1] - st.cy) * st.z + 0.5) * c.height;
+      const d = devicePixelRatio, r = 10 * d, g = 5 * d;
+      for (const [col, wd] of [["#000", 3], ["#fff", 1.2]]) {
+        ctx.strokeStyle = col; ctx.lineWidth = wd * d; ctx.beginPath();
+        ctx.moveTo(x - r - g, y); ctx.lineTo(x - g, y); ctx.moveTo(x + g, y); ctx.lineTo(x + r + g, y);
+        ctx.moveTo(x, y - r - g); ctx.lineTo(x, y - g); ctx.moveTo(x, y + g); ctx.lineTo(x, y + r + g); ctx.stroke();
+      }
+    }
+  }
+  const zl = document.querySelector(".tools .zoom"); if (zl) zl.textContent = Math.round(st.z * 100) + "%";
+}
 function clampView() {
-  st.z = Math.min(32, Math.max(1, st.z));
+  st.z = Math.min(48, Math.max(1, st.z));
   const h = 0.5 / st.z; st.cx = Math.min(1 - h, Math.max(h, st.cx)); st.cy = Math.min(1 - h, Math.max(h, st.cy));
 }
-function attachPanZoom(cv) {
-  cv.addEventListener("wheel", e => {
-    e.preventDefault();
-    const r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    const gx = st.cx + (fx - 0.5) / st.z, gy = st.cy + (fy - 0.5) / st.z;
-    st.z *= e.deltaY < 0 ? 1.25 : 0.8; clampView();
-    st.cx = gx - (fx - 0.5) / st.z; st.cy = gy - (fy - 0.5) / st.z; clampView(); draw();
-  }, {passive: false});
-  cv.addEventListener("mousedown", e => {
-    const r = cv.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, c0 = [st.cx, st.cy];
-    const mv = ev => { st.cx = c0[0] - (ev.clientX - x0) / r.width / st.z; st.cy = c0[1] - (ev.clientY - y0) / r.height / st.z; clampView(); draw(); };
-    const up = () => { window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); };
-    window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
-  });
-  cv.addEventListener("dblclick", () => { st.z = 1; st.cx = st.cy = 0.5; draw(); });
+function zoomTo(z, fx = 0.5, fy = 0.5) {
+  const gx = st.cx + (fx - 0.5) / st.z, gy = st.cy + (fy - 0.5) / st.z;
+  st.z = z; clampView(); st.cx = gx - (fx - 0.5) / st.z; st.cy = gy - (fy - 0.5) / st.z; clampView(); drawAll();
 }
-let autoTimer = null;
-document.getElementById("auto").onchange = e => {
-  clearInterval(autoTimer);
-  if (e.target.checked) { st.cmpMode = "flicker"; document.querySelectorAll("#cmpbar [data-m]").forEach(x => x.classList.toggle("on", x.dataset.m === "flicker"));
-    autoTimer = setInterval(() => { st.showB = !st.showB; draw(); }, 700); }
-};
-window.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-  const n = S().tiles.length;
-  if (e.key === "j" || e.key === "ArrowDown") { st.tile = (st.tile + 1) % n; full(false); e.preventDefault(); }
-  else if (e.key === "k" || e.key === "ArrowUp") { st.tile = (st.tile - 1 + n) % n; full(false); e.preventDefault(); }
-  else if (/^[1-4]$/.test(e.key)) { const g = S().targets[+e.key - 1]; if (g && T().targets.includes(g)) { st.target = g; full(false); } }
-  else if (e.key === " " && st.view === "cmp") { st.showB = true; draw(); e.preventDefault(); }
+function oneToOne() {
+  const p = panes[0]; if (!p) return;
+  const n = img(url(slots().find(x => x !== "input") || "reference")).naturalWidth || 300;
+  zoomTo(Math.max(1, n / p.canvas.width));
+}
+function bindPanes() {
+  for (const p of panes) {
+    const c = p.canvas;
+    c.addEventListener("wheel", e => {
+      e.preventDefault();
+      const r = c.getBoundingClientRect();
+      zoomTo(st.z * (e.deltaY < 0 ? 1.25 : 0.8), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    }, {passive: false});
+    c.addEventListener("pointerdown", e => {
+      const r = c.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
+      const onHandle = p.swipe && Math.abs(fx - st.split) * r.width < 18;
+      const x0 = e.clientX, y0 = e.clientY, c0 = [st.cx, st.cy];
+      c.setPointerCapture(e.pointerId); c.classList.add("drag");
+      const mv = ev => {
+        if (onHandle) st.split = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+        else { st.cx = c0[0] - (ev.clientX - x0) / r.width / st.z; st.cy = c0[1] - (ev.clientY - y0) / r.height / st.z; clampView(); }
+        drawAll();
+      };
+      const up = () => { c.removeEventListener("pointermove", mv); c.removeEventListener("pointerup", up); c.classList.remove("drag"); };
+      c.addEventListener("pointermove", mv); c.addEventListener("pointerup", up);
+    });
+    c.addEventListener("mousemove", e => {
+      const r = c.getBoundingClientRect();
+      st.hover = [st.cx + ((e.clientX - r.left) / r.width - 0.5) / st.z, st.cy + ((e.clientY - r.top) / r.height - 0.5) / st.z];
+      if (st.cursor) drawAll();
+    });
+    c.addEventListener("mouseleave", () => { st.hover = null; drawAll(); });
+    c.addEventListener("dblclick", () => { st.z = 1; st.cx = st.cy = 0.5; drawAll(); });
+  }
+}
+new ResizeObserver(() => {
+  const n = $("view").querySelectorAll(".pane").length;
+  if (n) { layoutGrid(n); fitCanvases(); drawAll(); }
+}).observe($("view"));
+
+/* ---------- inspector ---------- */
+function inspector() {
+  const t = T(), m = t.meta || {}, sl = slots();
+  const bits = [];
+  if (m.platform) bits.push(`${m.platform}, ${Math.round(m.off_nadir)}° off-nadir`);
+  if (m.date) bits.push(`satellite image of ${m.date}`);
+  if (m.gap_days != null) bits.push(`aerial ${m.gap_days} days apart`);
+  if (m.ncc != null) bits.push(`registration correlation ${fmt(m.ncc)}`);
+  if (!bits.length) bits.push(t.place);
+  const sc = S().scores[st.size] || {}, base = sc.bicubic ? sc.bicubic[t.file] : null;
+  const bar = (v, max, col) => `<span class="bar"><i style="width:${Math.max(2, Math.min(100, 100 * v / max))}%;background:${col}"></i></span>`;
+  const card = i => {
+    const n = sl[i], r = rating(n), s = sc[n] ? sc[n][t.file] : null;
+    let nums = "";
+    if (s && !st.blind) {
+      const d = base ? s.psnr - base.psnr : null;
+      const row = (l, mid, v) => `<div class="nr"><span class="l">${l}</span><span class="mid">${mid}</span><span class="v">${v}</span></div>`;
+      nums = `<div class="nums">
+        ${row("PSNR", n === "bicubic" || d === null ? "" : `<span class="${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${fmt(d)} over bicubic</span>`, fmt(s.psnr))}
+        ${row("Sharpness", bar(s.sharpness, 1.2, COL(i)), fmt(s.sharpness))}
+        ${row("Lost detail", bar(s.lost, 100, "#bdbdbd"), fmt(s.lost, 1))}
+        ${row("Invented", bar(s.invented, 10, "var(--bad)"), fmt(s.invented, 1))}</div>`;
+    }
+    return `<div class="card" data-n="${n}"><div class="hd"><span class="k" style="background:${COL(i)}">${SLOT[i]}</span><b>${esc(st.blind ? shown(n, i) : info(n).label)}</b></div>
+      ${nums}
+      ${n === "input" ? "" : `<div class="stars" role="group" aria-label="Your rating for ${SLOT[i]}">${[1, 2, 3, 4, 5].map(k => `<button data-star="${k}" class="${k <= r.stars ? "on" : ""}" aria-label="${k} star${k > 1 ? "s" : ""}">★</button>`).join("")}</div>
+      <div class="flags">${FLAGS.map(([f, l]) => `<button data-flag="${f}" aria-pressed="${r.flags.includes(f)}">${l}</button>`).join("")}</div>
+      <textarea data-note placeholder="What you see in ${SLOT[i]}" rows="1">${esc(r.note || "")}</textarea>`}</div>`;
+  };
+  const idx = st.mode === "sizes" ? [st.sizesSlot].filter(i => sl[i]) : sl.map((_, i) => i);
+  $("insp").innerHTML = `<h2>${esc(t.stem)}</h2><div class="meta">${esc(bits.join(", "))}. Output ${cm(st.size)}.</div>
+    ${["all", "scores"].includes(st.mode) ? `<p class="note">Rate and note your slot methods from side by side, swipe or blink.</p>` : idx.map(card).join("")}
+    <div class="foot">Scores are for this tile at this output size. A sharpness of 1.00 matches the reference. Lost and invented detail are per 100 detail pixels of the reference; lower is better.
+    <br><button id="export">Export ratings and notes</button></div>`;
+}
+
+/* ---------- scores view ---------- */
+function myRatings() {
+  const out = {};
+  for (const k of Object.keys(LS)) {
+    const p = k.split(":");
+    if (p[0] !== "lt" || p[1] !== "r" || p[2] !== st.set || p[4] !== st.size) continue;
+    const r = JSON.parse(LS.getItem(k)), m = (out[p[5]] = out[p[5]] || {n: 0, s: 0});
+    if (r.stars) { m.n++; m.s += r.stars; }
+  }
+  return out;
+}
+function scoresHTML() {
+  const s = S(), sum = s.summary[st.size] || {}, sl = slots(), mine = myRatings();
+  const cols = [["name", "Method"], ["psnr", "PSNR"], ["gain", "Gain over bicubic, 95% interval"], ["better", `${s.unit[0].toUpperCase() + s.unit.slice(1)}s better`],
+    ["sharpness", "Sharpness"], ["lost", "Lost ↓"], ["invented", "Invented ↓"], ["lpips", "LPIPS ↓"], ["ssim", "SSIM"],
+    ["psnr_area", s.data === "real" ? "PSNR unaligned" : "PSNR plain ref"], ["consistency", "Input consistency"], ["mine", "Your stars"]];
+  const rows = methodNames().map(n => ({name: n, ...(sum[n] || {}), mine: mine[n] && mine[n].n ? mine[n].s / mine[n].n : null, mine_n: mine[n] ? mine[n].n : 0}));
+  const k = st.sortKey, dir = st.sortDir;
+  rows.sort((a, b) => k === "name" ? a.name.localeCompare(b.name) * -dir : ((a[k] ?? -1e9) - (b[k] ?? -1e9)) * dir);
+  const cell = (r, c) => {
+    if (c === "name") { const i = sl.indexOf(r.name); return `${i >= 0 ? `<span style="color:${COL(i)}">■</span> ` : ""}<span title="${esc(st.blind ? "" : info(r.name).label)}">${esc(st.blind ? "hidden" : r.name)}</span>`; }
+    if (st.blind && c !== "mine") return "·";
+    if (c === "gain") return r.gain === undefined ? "–" : `<span class="${r.gain >= 0 ? "pos" : "neg"}">${r.gain >= 0 ? "+" : ""}${fmt(r.gain)}</span> <span style="color:var(--faint)">[${fmt(r.gain_lo)}, ${fmt(r.gain_hi)}]</span>`;
+    if (c === "better") return r.better === undefined ? "–" : `${r.better} of ${r.clusters}`;
+    if (c === "mine") return r.mine === null ? "–" : `${fmt(r.mine, 1)} from ${r.mine_n}`;
+    return fmt(r[c], ["ssim", "lpips"].includes(c) ? 3 : ["invented", "lost", "consistency"].includes(c) ? 1 : 2);
+  };
+  const table = `<table><thead><tr>${cols.map(([c, l]) => `<th data-sort="${c}" ${c === k ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}>${l}${c === k ? (dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr class="${sl.includes(r.name) ? "sl" : ""}">${cols.map(([c]) => `<td>${cell(r, c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<div class="twocol"><div>${table}
+    <p class="note">${esc(s.label)}, output ${cm(st.size)}, ${s.tiles.length} tiles. The gain is the PSNR difference to bicubic averaged per ${s.unit}; its interval resamples ${s.unit}s.
+    ${s.data === "real" ? "On real pairs PSNR differences are small and slightly favour blur, because light and shadows differ between the two photographs, so judge by the images." : "Simulated inputs favour the models trained on the same simulated blur."}
+    Your stars average your ratings at this output size. Click a column heading to sort.</p></div>
+    <div>${scatter(rows, sl)}</div></div>`;
+}
+function scatter(rows, sl) {
+  // detail lost against detail invented: the faithful, sharp corner is bottom left
+  const pts = rows.filter(r => r.lost !== undefined && r.invented !== undefined);
+  if (!pts.length || st.blind) return "";
+  const W = 470, H = 370, L = 48, B = 42, R = 70, Tp = 14;
+  const xmax = Math.max(...pts.map(p => p.lost)) * 1.08, ymax = Math.max(...pts.map(p => p.invented), 0.5) * 1.12;
+  const X = v => L + (W - L - R) * v / xmax, Y = v => H - B - (H - B - Tp) * v / ymax;
+  let g = `<svg width="${W}" height="${H}" role="img" aria-label="Lost detail against invented detail, one dot per method">`;
+  for (let i = 0; i <= 4; i++) {
+    const xv = xmax * i / 4, yv = ymax * i / 4;
+    g += `<line x1="${X(xv)}" x2="${X(xv)}" y1="${Tp}" y2="${H - B}" stroke="#ffffff14"/><text x="${X(xv)}" y="${H - B + 16}" text-anchor="middle">${xv.toFixed(0)}</text>`;
+    g += `<line x1="${L}" x2="${W - R}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="#ffffff14"/><text x="${L - 6}" y="${Y(yv) + 4}" text-anchor="end">${yv.toFixed(1)}</text>`;
+  }
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Detail lost, per 100 detail pixels of the reference</text>
+    <text transform="translate(13 ${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle">Detail invented</text>`;
+  for (const p of pts) {
+    const i = sl.indexOf(p.name), col = i >= 0 ? `var(--${SLOT[i]})` : "#8f8f8f";
+    g += `<circle cx="${X(p.lost)}" cy="${Y(p.invented)}" r="${i >= 0 ? 6 : 4}" fill="${col}"><title>${esc(p.name)}: lost ${fmt(p.lost, 1)}, invented ${fmt(p.invented, 1)}</title></circle>
+      <text x="${X(p.lost) + 8}" y="${Y(p.invented) + 4}" style="${i >= 0 ? "fill:var(--ink)" : ""}">${esc(p.name)}</text>`;
+  }
+  return g + `</svg><p class="note" style="max-width:470px">One dot per method at ${cm(st.size)}. Further left keeps more of the real detail; lower invents less. GANs sit high, blurry methods sit far right.</p>`;
+}
+
+/* ---------- filmstrip ---------- */
+function film() {
+  let h = "", last = null;
+  S().tiles.forEach((t, i) => {
+    if (t.cluster !== last) { h += `${last === null ? "" : "</div>"}<div class="grp"><span class="cl" title="${esc(t.place)}, image ${esc(t.cluster)}">${esc(t.place)}</span>`; last = t.cluster; }
+    h += `<button data-tile="${i}" aria-current="${i === st.tile}" title="${esc(t.stem)}"><img loading="lazy" alt="Tile ${i + 1}" src="img/${st.set}/${t.stem}/input.png">${tileRated(t) ? `<span class="dot"></span>` : ""}</button>`;
+  });
+  $("film").innerHTML = h + (last === null ? "" : "</div>");
+  const cur = $("film").querySelector('[aria-current="true"]'); if (cur) cur.scrollIntoView({block: "nearest", inline: "nearest"});
+}
+
+/* ---------- events ---------- */
+function render(resetView = false) {
+  if (resetView) { st.z = 1; st.cx = st.cy = 0.5; }
+  header(); tray(); slotBar(); view(); inspector(); film();
+  LS.setItem("lt:set", st.set); LS.setItem("lt:mode", st.mode); LS.setItem("lt:blind", st.blind ? "1" : "0");
+}
+function goTile(i) { const n = S().tiles.length; st.tile = (i + n) % n; render(); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset, sl = slots();
+  if (d.mode) { st.mode = d.mode; render(); }
+  else if (d.size) { st.size = d.size; render(); }
+  else if (d.pick) { const n = d.pick; setSlots(sl.includes(n) ? sl.filter(x => x !== n) : sl.length < 6 ? [...sl, n] : [...sl.slice(0, 5), n]); render(); }
+  else if (d.preset) { setSlots(PRESETS[+d.preset][1].filter(n => allChoices().includes(n))); render(); }
+  else if (d.drop) { setSlots(sl.filter((_, i) => i !== +d.drop)); render(); }
+  else if (d.left) { const i = +d.left, s = sl.slice(); [s[i - 1], s[i]] = [s[i], s[i - 1]]; setSlots(s); render(); }
+  else if (d.tile) goTile(+d.tile);
+  else if (d.z) { if (d.z === "fit") zoomTo(1); else if (d.z === "one") oneToOne(); else zoomTo(st.z * (d.z === "in" ? 1.5 : 1 / 1.5)); }
+  else if (d.blink) { st.blink = +d.blink; tools(); drawAll(); }
+  else if (d.star) { const n = b.closest(".card").dataset.n, r = rating(n), k = +d.star; r.stars = r.stars === k ? 0 : k; setRating(n, r); inspector(); film(); }
+  else if (d.flag) { const n = b.closest(".card").dataset.n, r = rating(n), f = d.flag; r.flags = r.flags.includes(f) ? r.flags.filter(x => x !== f) : [...r.flags, f]; setRating(n, r); inspector(); film(); }
+  else if (d.sort) { st.sortDir = st.sortKey === d.sort ? -st.sortDir : -1; st.sortKey = d.sort; view(); }
+  else if (b.id === "prev") goTile(st.tile - 1);
+  else if (b.id === "next") goTile(st.tile + 1);
+  else if (b.id === "blind") { st.blind = !st.blind; render(); }
+  else if (b.id === "helpbtn") $("help").classList.add("open");
+  else if (b.id === "cur") { st.cursor = !st.cursor; tools(); drawAll(); }
+  else if (b.id === "swap") { st.swipe.reverse(); view(); }
+  else if (b.id === "auto") { st.auto = !st.auto; view(); }
+  else if (b.id === "export") exportRatings();
 });
-window.addEventListener("keyup", e => { if (e.key === " " && st.view === "cmp") { st.showB = false; draw(); } });
+document.addEventListener("click", e => {   // sortable headings are not buttons
+  const th = e.target.closest("th[data-sort]"); if (!th) return;
+  st.sortDir = st.sortKey === th.dataset.sort ? -st.sortDir : -1; st.sortKey = th.dataset.sort; view();
+});
+document.addEventListener("change", e => {
+  const id = e.target.id;
+  if (id === "set") { st.set = e.target.value; st.tile = 0; st.size = null; render(true); }
+  else if (id === "swa") { st.swipe[0] = +e.target.value; view(); }
+  else if (id === "swb") { st.swipe[1] = +e.target.value; view(); }
+  else if (id === "speed") { st.autoMs = +e.target.value; view(); }
+  else if (id === "szs") { st.sizesSlot = +e.target.value; view(); inspector(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.matches("textarea[data-note]")) { const n = e.target.closest(".card").dataset.n, r = rating(n); r.note = e.target.value; setRating(n, r); }
+});
+$("help").addEventListener("click", e => { if (e.target === $("help")) $("help").classList.remove("open"); });
+window.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key, sl = slots();
+  if (k === "Escape") $("help").classList.remove("open");
+  else if (k === "?") $("help").classList.toggle("open");
+  else if (st.mode === "blink" && "qwerty".includes(k) && "qwerty".indexOf(k) < sl.length) { st.blink = "qwerty".indexOf(k); tools(); drawAll(); }
+  else if (k === "ArrowRight" || k === "j") { goTile(st.tile + 1); e.preventDefault(); }
+  else if (k === "ArrowLeft" || k === "k") { goTile(st.tile - 1); e.preventDefault(); }
+  else if (/^[1-4]$/.test(k)) { const g = S().targets[+k - 1]; if (g && hasSize(g)) { st.size = g; render(); } }
+  else if ("swbzat".includes(k) && k.length === 1) { st.mode = {s: "side", w: "swipe", b: "blink", z: "sizes", a: "all", t: "scores"}[k]; render(); }
+  else if (k === "h") { st.blind = !st.blind; render(); }
+  else if (k === "c") { st.cursor = !st.cursor; tools(); drawAll(); }
+  else if (k === "f") zoomTo(1);
+  else if (k === "0") oneToOne();
+  else if (k === "+" || k === "=") zoomTo(st.z * 1.5);
+  else if (k === "-") zoomTo(st.z / 1.5);
+  else if (k === " ") {
+    e.preventDefault();
+    if (st.mode === "blink") { st.blink = (st.blink + 1) % sl.length; tools(); drawAll(); }
+    else if (st.mode === "swipe") { st.swipe.reverse(); view(); }
+  }
+});
 
 function exportRatings() {
   const out = {exported: new Date().toISOString(), ratings: []};
   for (const k of Object.keys(LS)) {
     const p = k.split(":");
-    if (p[0] === "dash" && p[1] === "r") out.ratings.push({set: p[2], tile: p[3], output: p[4], method: p[5], ...JSON.parse(LS.getItem(k))});
+    if (p[0] === "lt" && p[1] === "r") out.ratings.push({set: p[2], tile: p[3], output: p[4], method: p[5], ...JSON.parse(LS.getItem(k))});
   }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"}));
-  a.download = "dashboard_ratings.json"; a.click();
+  a.download = "light_table_ratings.json"; a.click();
 }
-function full(resetView = true) {
-  if (resetView) { st.z = 1; st.cx = st.cy = 0.5; }
-  document.getElementById("names").textContent = st.names ? "Names shown" : "Names hidden";
-  document.getElementById("names").classList.toggle("on", !st.names);
-  document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.v === st.view));
-  buildTargets(); buildTiles(); tileInfo();
-  document.getElementById("gridview").style.display = st.view === "grid" ? "" : "none";
-  document.getElementById("cmp").style.display = st.view === "cmp" ? "block" : "none";
-  document.getElementById("summary").style.display = st.view === "summary" ? "block" : "none";
-  document.getElementById("tileinfo").style.display = st.view === "summary" ? "none" : "";
-  if (st.view === "grid") buildGrid();
-  if (st.view === "cmp") buildCompare();
-  if (st.view === "summary") buildSummary();
-  draw();
-}
-buildHeader(); full();
+
+if (!S().tiles[st.tile]) st.tile = 0;
+render(true);
+
+// Live updates: re-read data.js every 30 s (a script tag works from disk, fetch does not) and redraw in
+// place when anything changed, keeping the set, tile, slots, zoom and mode.
+let lastData = JSON.stringify(D);
+const stamp = changed => { $("upd").textContent = (changed ? "updated " : "checked ") + new Date().toTimeString().slice(0, 5); };
+stamp(false);
+setInterval(() => {
+  const sc = document.createElement("script");
+  sc.src = "data.js?t=" + Date.now();
+  sc.onload = () => {
+    sc.remove();
+    const now = JSON.stringify(window.DASH);
+    if (now === lastData) { stamp(false); return; }
+    lastData = now; D = window.DASH;
+    if (!D.sets[st.set]) st.set = Object.keys(D.sets)[0];
+    if (!S().tiles[st.tile]) st.tile = 0;
+    render(); stamp(true);
+  };
+  sc.onerror = () => sc.remove();
+  document.body.appendChild(sc);
+}, 30000);
 </script>
 </body>
 </html>

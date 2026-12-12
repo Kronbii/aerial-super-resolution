@@ -159,7 +159,9 @@ def main() -> None:
         if s is not None:
             sets[key] = s
     sets = {k: sets[k] for k in SETS if k in sets}
-    data_js.write_text("window.DASH = " + json.dumps({"sets": sets}, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + ";\n")
+    tmp = data_js.with_suffix(".tmp")       # the open page re-reads data.js; never let it see half a file
+    tmp.write_text("window.DASH = " + json.dumps({"sets": sets}, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + ";\n")
+    tmp.replace(data_js)
     shutil.copy(TEMPLATE, OUT / "index.html")
     n = sum(len(s["tiles"]) for s in sets.values())
     print(f"wrote {OUT / 'index.html'}: {len(sets)} sets, {n} tiles")
