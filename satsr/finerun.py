@@ -34,7 +34,7 @@ from . import protocol
 from .degrade import degrade
 from .finedata import MANIFEST, load
 from .methods import REGISTRY, ArbSR, NetSR, build
-from .fidelity import cluster_ci, input_consistency, invented_lost, sharpness_ratio
+from .fidelity import align_to, cluster_ci, displacement, input_consistency, invented_lost, sharpness_ratio
 from .metrics import Lpips, border_crop, psnr, ssim
 
 F = protocol.FINE
@@ -43,6 +43,7 @@ TARGETS = F["targets_gsd_m"]
 DEFAULT_METHODS = ["bicubic", "lanczos", "imdn_div2k", "imdn_sat", "imdn_real", "imdn_mix", "swinir", "swinir_real",
                    "hat", "hat_l", "dat", "liif", "realesrnet", "realesrgan", "realsr_df2k"]
 SAMPLE_TILES = 6
+ALIGN_PATCH_M, ALIGN_REACH_M = 8.0, 4.0     # real pairs: local alignment patches and search (fidelity.displacement)
 KEYS = ("psnr", "psnr_area", "ssim", "lpips", "sharpness", "invented", "lost", "consistency")
 
 
@@ -116,9 +117,16 @@ def cases(split: str, data: str, limit=None) -> list[dict]:
     else:
         from .realfine import load as load_real
         for meta, imgs in load_real(split, limit):
-            refs = {g: imgs[f"ref{round(g * 100)}"] for g in TARGETS if f"ref{round(g * 100)}" in imgs}
+            raw = {g: imgs[f"ref{round(g * 100)}"] for g in TARGETS if f"ref{round(g * 100)}" in imgs}
+            # Scored against the reference warped onto the input's local geometry (fidelity.displacement);
+            # "plain" keeps the unwarped reference, so the report shows both.
+            refs = {}
+            for g, ref in raw.items():
+                size = ref.shape[0]
+                guide = cv2.resize(imgs["input"], (size, size), interpolation=cv2.INTER_CUBIC)
+                refs[g] = align_to(ref, displacement(guide, ref, round(ALIGN_PATCH_M / g), round(ALIGN_REACH_M / g)))
             out.append({"meta": dict(meta, place=meta["event"]), "cluster": meta["catalog_id"], "lr": imgs["input"],
-                        "refs": refs, "plain": refs})
+                        "refs": refs, "plain": raw})
     return out
 
 
@@ -260,7 +268,11 @@ def report(OUT) -> None:
             f"Reference: {Rf['aerial']}, area-averaged onto the input's grid at each target. A target is scored only where "
             "the aerial image is at least 1.3x finer than it.", "",
             "**How it is measured.** Registration: " + Rf["registration"] + ". Colour: " + Rf["colour"] + ". "
-            "**PSNR, plain ref** is the same as PSNR here: the aerial reference has no simulated blur. " + measures, "",
+            "Local alignment: the two images still disagree by metres in places (roofs lean differently from different "
+            f"view angles), so every measure is taken against the reference warped onto the input's local geometry: "
+            f"shifts found in {ALIGN_PATCH_M:g} m patches (search +-{ALIGN_REACH_M:g} m) between the bicubic enlargement "
+            "of the input and the reference, then smoothed. The warp depends on the input and the reference only, never "
+            "on a method's output. **PSNR, unaligned** is against the reference as cut. " + measures, "",
             "**Caveats.** " + Rf["caveats"][0].upper() + Rf["caveats"][1:] + ".", "",
             "None of these replaces looking at the images: see the review pack (NEXT_STEPS.md, part 4).", ""]
     else:
@@ -281,7 +293,7 @@ def report(OUT) -> None:
         base = next((r for r in rows if r["method"] == "bicubic"), None)
         f = F["input_gsd_m"] / g
         lines += [f"## 0.5 m → {g} m (x{f:.3g}), {rows[0]['n']} tiles", "",
-                  "| Method | Runs at | PSNR | PSNR, plain ref | SSIM | LPIPS ↓ | Sharp. | Invented ↓ | Lost ↓ | Consist. "
+                  f"| Method | Runs at | PSNR | {'PSNR, unaligned' if real else 'PSNR, plain ref'} | SSIM | LPIPS ↓ | Sharp. | Invented ↓ | Lost ↓ | Consist. "
                   f"| Gain vs bicubic (95% CI, by {unit}) | {unit.capitalize()}s better |",
                   "|:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for r in sorted(rows, key=lambda r: -r["mean"]["psnr"]):

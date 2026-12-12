@@ -272,3 +272,16 @@ def test_calibration_recovers_a_known_blur():
         assert abs(calibrate.fit(lr, ref)["sigma"] - true_s) <= 0.1
         # the spectral fit ignores where things are: a 2 px shift must not change it
         assert abs(calibrate.fit(np.roll(lr, 2, axis=1), ref)["sigma"] - true_s) <= 0.1
+
+
+def test_local_alignment_undoes_a_known_shift():
+    from satsr.fidelity import align_to, displacement
+    img = cv2.resize(rand_img(100, 100), (300, 300), interpolation=cv2.INTER_CUBIC)
+    moved = np.roll(img, (3, -2), axis=(0, 1))          # the reference, displaced
+    field = displacement(img, moved, patch=40, reach=8)
+    inner = slice(20, -20)
+    assert np.allclose(np.median(field[0][inner, inner]), 3, atol=0.5)
+    assert np.allclose(np.median(field[1][inner, inner]), -2, atol=0.5)
+    back = align_to(moved, field)
+    assert psnr(back[inner, inner], img[inner, inner]) > psnr(moved[inner, inner], img[inner, inner]) + 10
+
