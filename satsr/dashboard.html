@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satellite SR results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #111315; --panel: #1a1d20; --line: #2a2e33; --text: #e6e6e6; --dim: #9aa0a6; --accent: #5fb3f9;
+  --good: #6fcf8f; --bad: #f08a7a; --star: #f5c451;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; gap: 14px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line);
+  flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 600; }
+select, button, input[type=text] { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; font: inherit; }
+button { cursor: pointer; }
+button.on { border-color: var(--accent); color: var(--accent); }
+.group { display: flex; gap: 4px; align-items: center; }
+.group > span { color: var(--dim); margin-right: 2px; }
+#wrap { display: flex; height: calc(100% - 49px); }
+aside { width: 250px; min-width: 250px; border-right: 1px solid var(--line); overflow-y: auto; }
+aside .cl { padding: 8px 12px 4px; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+aside .t { padding: 5px 12px; cursor: pointer; border-left: 3px solid transparent; }
+aside .t:hover { background: var(--panel); }
+aside .t.sel { background: var(--panel); border-left-color: var(--accent); }
+aside .t small { display: block; color: var(--dim); font-size: 11px; }
+aside .t .rated { color: var(--star); font-size: 11px; float: right; }
+main { flex: 1; overflow-y: auto; padding: 10px 14px 40px; }
+#chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+#chips button { font-size: 12px; padding: 2px 8px; }
+#tileinfo { color: var(--dim); margin-bottom: 8px; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell, 330px), 1fr)); gap: 10px; }
+.cell { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.cell.ref { border-color: #3d5f7a; }
+.cell canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; background: #000; }
+.cell canvas:active { cursor: grabbing; }
+.cap { padding: 6px 8px; }
+.cap .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap .sc { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cap .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 3px; }
+.stars span { cursor: pointer; color: #555; font-size: 16px; }
+.stars span.on { color: var(--star); }
+.flags button { font-size: 11px; padding: 1px 6px; }
+.flags button.on { border-color: var(--bad); color: var(--bad); }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+#cmp { display: none; }
+#cmpbar { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+#cmpcanvas { display: block; width: min(100%, calc(100vh - 150px)); aspect-ratio: 1; background: #000; cursor: crosshair; }
+#summary { display: none; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { color: var(--dim); font-weight: 500; cursor: pointer; position: sticky; top: 0; background: var(--bg); }
+td:first-child, th:first-child { text-align: left; }
+.note { color: var(--dim); max-width: 900px; margin: 10px 0; }
+kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Satellite super-resolution</h1>
+  <div class="group"><span>Set</span><select id="set"></select></div>
+  <div class="group" id="targets"><span>Output</span></div>
+  <div class="group" id="views"><span>View</span>
+    <button data-v="grid">Grid</button><button data-v="cmp">Compare A/B</button><button data-v="summary">Scores</button>
+  </div>
+  <div class="group"><button id="names" title="Hide names and scores to judge by eye first">Names shown</button></div>
+  <div class="group"><span>Panel</span><button id="smaller">−</button><button id="bigger">+</button></div>
+  <div class="group"><button id="export">Export my ratings</button></div>
+</header>
+<div id="wrap">
+  <aside id="tiles"></aside>
+  <main>
+    <div id="tileinfo"></div>
+    <section id="gridview">
+      <div id="chips"></div>
+      <div id="grid"></div>
+      <p class="note">Scroll to zoom, drag to pan (all panels move together), double-click to reset.
+        <kbd>j</kbd>/<kbd>k</kbd> or <kbd>↓</kbd>/<kbd>↑</kbd> next/previous tile, <kbd>1</kbd>–<kbd>4</kbd> output size.
+        Pixels are shown as they are (no smoothing), so blur, ringing and invented texture are visible.
+        Stars and flags are yours; they stay in this browser and are exported with the button above.</p>
+    </section>
+    <section id="cmp">
+      <div id="cmpbar">
+        <label>A <select id="ca"></select></label>
+        <label>B <select id="cb"></select></label>
+        <span class="group"><button data-m="swipe" class="on">Swipe</button><button data-m="flicker">Flicker</button></span>
+        <span style="color:var(--dim)">Swipe: move the mouse. Flicker: hold <kbd>space</kbd> to show B, or
+          <label><input type="checkbox" id="auto"> alternate</label>. Scroll/drag/double-click as in the grid.</span>
+      </div>
+      <canvas id="cmpcanvas" width="900" height="900"></canvas>
+    </section>
+    <section id="summary">
+      <div id="sumtable"></div>
+      <div class="note" id="sumnote"></div>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.DASH;
+const FLAGS = [["inv", "invented"], ["dist", "distorted"], ["blur", "blurry"]];
+const DEFAULT_ON = ["bicubic", "hat", "imdn_mix", "liif", "realesrgan", "imdn_p2", "hat_p2"];
+const LS = window.localStorage;
+const st = {
+  set: LS.getItem("dash:set") || Object.keys(D.sets)[0], tile: 0, target: null, view: "grid",
+  names: LS.getItem("dash:names") !== "0", cell: +(LS.getItem("dash:cell") || 330),
+  z: 1, cx: 0.5, cy: 0.5, cmpMode: "swipe", split: 0.5, showB: false,
+};
+// a link can open a given view: index.html#set=real_test&view=summary&target=20cm&tile=3
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) {
+  if (k === "set") st.set = v; else if (k === "view") st.view = v; else if (k === "target") st.target = v;
+  else if (k === "tile") st.tile = +v; else if (k === "names") st.names = v !== "0";
+}
+if (!D.sets[st.set]) st.set = Object.keys(D.sets)[0];
+if (!D.sets[st.set].tiles[st.tile]) st.tile = 0;
+const imgs = new Map();
+function img(url) {
+  let im = imgs.get(url);
+  if (!im) { im = new Image(); im.onload = draw; im.src = url; imgs.set(url, im); }
+  return im;
+}
+const S = () => D.sets[st.set];
+const T = () => S().tiles[st.tile];
+const fmt = (v, d = 2) => (v === undefined || v === null || Number.isNaN(v)) ? "–" : v.toFixed(d);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function onMethods() {
+  const k = "dash:on:" + st.set, v = LS.getItem(k);
+  if (v) return JSON.parse(v);
+  const names = S().methods.map(m => m.name);
+  return names.filter(n => DEFAULT_ON.includes(n));
+}
+function setOn(list) { LS.setItem("dash:on:" + st.set, JSON.stringify(list)); }
+function url(name) {
+  const t = T();
+  return name === "input" ? `img/${st.set}/${t.stem}/input.png` : `img/${st.set}/${t.stem}/${st.target}/${name}.png`;
+}
+function label(name) {
+  if (name === "input") return "Input (0.5 m satellite pixels)";
+  if (name === "reference") return S().data === "real" ? "Reference (aerial, aligned)" : "Reference (drone truth via sensor)";
+  return S().methods.find(m => m.name === name).label;
+}
+// deterministic shuffle per tile for the hidden-names mode
+function shuffled(list) {
+  let h = 0; for (const c of T().stem + st.target) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function key(name) { return `dash:r:${st.set}:${T().stem}:${st.target}:${name}`; }
+function rating(name) { const v = LS.getItem(key(name)); return v ? JSON.parse(v) : {stars: 0, flags: []}; }
+function setRating(name, r) { LS.setItem(key(name), JSON.stringify(r)); }
+
+/* ---------- layout ---------- */
+function buildHeader() {
+  const sel = document.getElementById("set");
+  sel.innerHTML = Object.entries(D.sets).map(([k, s]) => `<option value="${k}">${esc(s.label)} (${s.tiles.length})</option>`).join("");
+  sel.value = st.set;
+  sel.onchange = () => { st.set = sel.value; LS.setItem("dash:set", st.set); st.tile = 0; st.target = null; full(); };
+  document.querySelectorAll("#views button").forEach(b => b.onclick = () => { st.view = b.dataset.v; full(); });
+  const nb = document.getElementById("names");
+  nb.onclick = () => { st.names = !st.names; LS.setItem("dash:names", st.names ? "1" : "0"); full(); };
+  document.getElementById("smaller").onclick = () => { st.cell = Math.max(200, st.cell - 60); LS.setItem("dash:cell", st.cell); full(); };
+  document.getElementById("bigger").onclick = () => { st.cell = Math.min(900, st.cell + 60); LS.setItem("dash:cell", st.cell); full(); };
+  document.getElementById("export").onclick = exportRatings;
+  document.querySelectorAll("#cmpbar [data-m]").forEach(b => b.onclick = () => {
+    st.cmpMode = b.dataset.m; document.querySelectorAll("#cmpbar [data-m]").forEach(x => x.classList.toggle("on", x === b)); draw();
+  });
+}
+function buildTargets() {
+  const t = T(), box = document.getElementById("targets");
+  if (!st.target || !t.targets.includes(st.target)) st.target = t.targets.includes("20cm") ? "20cm" : t.targets[t.targets.length - 1];
+  box.innerHTML = "<span>Output</span>" + S().targets.map((g, i) =>
+    `<button data-g="${g}" class="${g === st.target ? "on" : ""}" ${t.targets.includes(g) ? "" : "disabled"} title="key ${i + 1}">${g}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { st.target = b.dataset.g; full(false); });
+}
+function buildTiles() {
+  const s = S(), box = document.getElementById("tiles");
+  let html = "", last = null;
+  s.tiles.forEach((t, i) => {
+    if (t.cluster !== last) { html += `<div class="cl">${esc(t.place)} · ${esc(String(t.cluster).slice(-8))}</div>`; last = t.cluster; }
+    const m = t.meta || {};
+    const sub = [m.platform, m.off_nadir != null ? `${Math.round(m.off_nadir)}° off-nadir` : null,
+                 m.ncc != null ? `ncc ${fmt(m.ncc)}` : null].filter(Boolean).join(" · ");
+    const n = Object.keys(LS).filter(k => k.startsWith(`dash:r:${st.set}:${t.stem}:`)).length;
+    html += `<div class="t ${i === st.tile ? "sel" : ""}" data-i="${i}">${n ? `<span class="rated">★${n}</span>` : ""}${esc(t.stem)}<small>${esc(sub)}</small></div>`;
+  });
+  box.innerHTML = html;
+  box.querySelectorAll(".t").forEach(d => d.onclick = () => { st.tile = +d.dataset.i; full(false); });
+  const sel = box.querySelector(".sel"); if (sel) sel.scrollIntoView({block: "nearest"});
+}
+function tileInfo() {
+  const t = T(), m = t.meta || {};
+  const bits = [`<b>${esc(t.stem)}</b>`, `${S().tile_m} m tile`, `output ${st.target}`];
+  if (m.date) bits.push(`satellite ${esc(m.date)}`);
+  if (m.gap_days != null) bits.push(`aerial ${m.gap_days} d apart`);
+  if (m.offset_m) bits.push(`registration offset ${m.offset_m.map(v => fmt(v, 1)).join(", ")} m`);
+  document.getElementById("tileinfo").innerHTML = bits.join(" · ");
+}
+function scoreLine(name) {
+  if (!st.names || name === "input" || name === "reference") return "";
+  const sc = (S().scores[st.target] || {})[name], b = (S().scores[st.target] || {}).bicubic;
+  const r = sc && sc[T().file], rb = b && b[T().file];
+  if (!r) return "";
+  const d = rb ? r.psnr - rb.psnr : null;
+  return `PSNR ${fmt(r.psnr)}${d !== null && name !== "bicubic" ? ` (<span class="${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${fmt(d)}</span>)` : ""}` +
+    ` · sharp ${fmt(r.sharpness)} · invented ${fmt(r.invented, 1)} · lost ${fmt(r.lost, 1)}`;
+}
+function buildGrid() {
+  const s = S(), on = onMethods();
+  document.getElementById("chips").innerHTML = s.methods.map(m =>
+    `<button data-n="${m.name}" class="${on.includes(m.name) ? "on" : ""}" title="${esc(m.label)}">${st.names ? esc(m.name) : "?"}</button>`).join("") +
+    ` <button id="all">all</button><button id="none">none</button>`;
+  document.querySelectorAll("#chips [data-n]").forEach(b => b.onclick = () => {
+    const l = onMethods(), n = b.dataset.n; setOn(l.includes(n) ? l.filter(x => x !== n) : [...l, n]); buildGrid(); draw();
+  });
+  document.getElementById("all").onclick = () => { setOn(s.methods.map(m => m.name)); buildGrid(); draw(); };
+  document.getElementById("none").onclick = () => { setOn([]); buildGrid(); draw(); };
+  let list = s.methods.map(m => m.name).filter(n => on.includes(n));
+  let panels = ["input", "reference", ...list];
+  if (!st.names) panels = ["input", ...shuffled(["reference", ...list])];
+  const grid = document.getElementById("grid");
+  grid.style.setProperty("--cell", st.cell + "px");
+  grid.innerHTML = panels.map((n, i) => {
+    const r = rating(n), letter = String.fromCharCode(64 + i);
+    const name = st.names || n === "input" ? esc(label(n)) : `Panel ${letter}`;
+    const rate = n === "input" ? "" : `<div class="row"><span class="stars" data-n="${n}">${[1, 2, 3, 4, 5].map(k =>
+        `<span data-k="${k}" class="${k <= r.stars ? "on" : ""}">★</span>`).join("")}</span>
+        <span class="flags" data-n="${n}">${FLAGS.map(([f, t]) => `<button data-f="${f}" class="${r.flags.includes(f) ? "on" : ""}">${t}</button>`).join("")}</span></div>`;
+    return `<div class="cell ${n === "reference" && st.names ? "ref" : ""}"><canvas data-n="${n}" width="${st.cell * 2}" height="${st.cell * 2}"></canvas>
+      <div class="cap"><div class="name" title="${st.names ? esc(label(n)) : ""}">${name}</div><div class="sc">${scoreLine(n)}</div>${rate}</div></div>`;
+  }).join("");
+  grid.querySelectorAll("canvas").forEach(attachPanZoom);
+  grid.querySelectorAll(".stars").forEach(sEl => sEl.querySelectorAll("span").forEach(x => x.onclick = () => {
+    const n = sEl.dataset.n, r = rating(n), k = +x.dataset.k; r.stars = r.stars === k ? 0 : k; setRating(n, r); buildGrid(); draw(); buildTiles();
+  }));
+  grid.querySelectorAll(".flags").forEach(fEl => fEl.querySelectorAll("button").forEach(x => x.onclick = () => {
+    const n = fEl.dataset.n, r = rating(n), f = x.dataset.f;
+    r.flags = r.flags.includes(f) ? r.flags.filter(y => y !== f) : [...r.flags, f]; setRating(n, r); buildGrid(); draw(); buildTiles();
+  }));
+}
+function buildCompare() {
+  const s = S(), opts = ["reference", ...s.methods.map(m => m.name), "input"];
+  const lab = n => st.names ? label(n) : (n === "input" ? "Input" : "hidden: " + String.fromCharCode(65 + opts.indexOf(n)));
+  for (const id of ["ca", "cb"]) {
+    const el = document.getElementById(id), keep = el.value;
+    el.innerHTML = opts.map(n => `<option value="${n}">${esc(lab(n))}</option>`).join("");
+    el.value = opts.includes(keep) ? keep : (id === "ca" ? (opts.includes("imdn_mix") ? "imdn_mix" : opts[1]) : "reference");
+    el.onchange = draw;
+  }
+  const cv = document.getElementById("cmpcanvas");
+  if (!cv.dataset.bound) {
+    attachPanZoom(cv);
+    cv.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); st.split = (e.clientX - r.left) / r.width; if (st.cmpMode === "swipe") draw(); });
+    cv.dataset.bound = 1;
+  }
+}
+function buildSummary() {
+  const s = S(), sum = s.summary[st.target] || {};
+  const cols = [["label", "Method"], ["psnr", "PSNR"], ["gain", "vs bicubic (95% CI)"], ["better", `${s.unit}s better`],
+    ["psnr_area", s.data === "real" ? "PSNR unaligned" : "PSNR plain ref"], ["ssim", "SSIM"], ["lpips", "LPIPS ↓"],
+    ["sharpness", "Sharp."], ["invented", "Invented ↓"], ["lost", "Lost ↓"], ["consistency", "Consist."],
+    ["mine", "Your stars"], ["myflags", "Your flags"]];
+  // the user's own ratings for this set and output size, averaged per method
+  const mine = {};
+  for (const k of Object.keys(LS)) {
+    const p = k.split(":");
+    if (p[0] !== "dash" || p[1] !== "r" || p[2] !== st.set || p[4] !== st.target) continue;
+    const r = JSON.parse(LS.getItem(k)), m = (mine[p[5]] = mine[p[5]] || {n: 0, s: 0, f: 0});
+    if (r.stars) { m.n++; m.s += r.stars; } m.f += r.flags.length;
+  }
+  const rows = s.methods.map(m => ({name: m.name, label: st.names ? m.label : "(hidden)", ...(sum[m.name] || {}),
+    mine: mine[m.name] && mine[m.name].n ? mine[m.name].s / mine[m.name].n : null, mine_n: mine[m.name] ? mine[m.name].n : 0,
+    myflags: mine[m.name] ? mine[m.name].f : 0}));
+  const sk = st.sortKey || "psnr", dir = st.sortDir || -1;
+  rows.sort((a, b) => ((a[sk] ?? -1e9) > (b[sk] ?? -1e9) ? 1 : -1) * dir);
+  const cell = (r, k) => {
+    if (k === "label") return esc(r.label);
+    if (k === "gain") return r.gain === undefined ? "–" : `<span class="${r.gain >= 0 ? "pos" : "neg"}">${r.gain >= 0 ? "+" : ""}${fmt(r.gain)}</span> [${fmt(r.gain_lo)}, ${fmt(r.gain_hi)}]`;
+    if (k === "better") return r.better === undefined ? "–" : `${r.better}/${r.clusters}`;
+    if (k === "mine") return r.mine === null ? "–" : `${fmt(r.mine, 1)} (${r.mine_n})`;
+    if (k === "myflags") return r.myflags || "–";
+    return fmt(r[k], ["ssim", "lpips"].includes(k) ? 3 : (["invented", "lost", "consistency"].includes(k) ? 1 : 2));
+  };
+  document.getElementById("sumtable").innerHTML = `<table><tr>${cols.map(([k, t]) => `<th data-k="${k}">${t}${k === sk ? (dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${cols.map(([k]) => `<td>${cell(r, k)}</td>`).join("")}</tr>`).join("") + "</table>";
+  document.querySelectorAll("#sumtable th").forEach(th => th.onclick = () => {
+    st.sortDir = st.sortKey === th.dataset.k ? -(st.sortDir || -1) : -1; st.sortKey = th.dataset.k; buildSummary();
+  });
+  document.getElementById("sumnote").innerHTML =
+    `${esc(s.label)}, output ${st.target}, ${s.tiles.length} tiles. Higher is better except where marked ↓. ` +
+    `<b>Sharp.</b>: edge strength over the reference's (1.00 is right). <b>Invented / Lost</b>: fine detail in the output with nothing near it in the reference, and the reverse, per 100 detail pixels of the reference. ` +
+    `<b>vs bicubic</b>: PSNR difference averaged per ${s.unit}; the interval resamples ${s.unit}s. ` +
+    (s.data === "real" ? "On real pairs PSNR differences are small and slightly favour blur (light and shadows differ between the two photographs), so look at the images. " : "Simulated inputs: models trained on the same simulated blur are favoured here. ") +
+    `<b>Your stars</b>: your mean rating over the tiles you rated at this output size. Benchmark run ${esc(s.generated)}.`;
+}
+
+/* ---------- drawing ---------- */
+function srcRect(im) {
+  const w = im.naturalWidth, h = im.naturalHeight, z = st.z;
+  return [(st.cx - 0.5 / z) * w, (st.cy - 0.5 / z) * h, w / z, h / z];
+}
+function paint(ctx, im, W, H, dx = 0, dw = W) {
+  if (!im.complete || !im.naturalWidth) return;
+  const [sx, sy, sw, sh] = srcRect(im);
+  ctx.imageSmoothingEnabled = false;
+  const fx = dx / W, fw = dw / W;
+  ctx.drawImage(im, sx + fx * sw, sy, sw * fw, sh, dx, 0, dw, H);
+}
+function draw() {
+  if (st.view === "grid") {
+    document.querySelectorAll("#grid canvas").forEach(cv => {
+      const ctx = cv.getContext("2d"); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height);
+      paint(ctx, img(url(cv.dataset.n)), cv.width, cv.height);
+    });
+  } else if (st.view === "cmp") {
+    const cv = document.getElementById("cmpcanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    const a = img(url(document.getElementById("ca").value)), b = img(url(document.getElementById("cb").value));
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+    if (st.cmpMode === "swipe") {
+      const x = Math.round(Math.min(1, Math.max(0, st.split)) * W);
+      paint(ctx, a, W, H, 0, x); paint(ctx, b, W, H, x, W - x);
+      ctx.fillStyle = "#fff"; ctx.fillRect(x - 1, 0, 2, H);
+      tag(ctx, "A", 8, 8); tag(ctx, "B", W - 30, 8);
+    } else {
+      paint(ctx, st.showB ? b : a, W, H); tag(ctx, st.showB ? "B" : "A", 8, 8);
+    }
+  }
+}
+function tag(ctx, t, x, y) { ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(x, y, 22, 22); ctx.fillStyle = "#fff"; ctx.font = "bold 15px system-ui"; ctx.fillText(t, x + 6, y + 16); }
+function clampView() {
+  st.z = Math.min(32, Math.max(1, st.z));
+  const h = 0.5 / st.z; st.cx = Math.min(1 - h, Math.max(h, st.cx)); st.cy = Math.min(1 - h, Math.max(h, st.cy));
+}
+function attachPanZoom(cv) {
+  cv.addEventListener("wheel", e => {
+    e.preventDefault();
+    const r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const gx = st.cx + (fx - 0.5) / st.z, gy = st.cy + (fy - 0.5) / st.z;
+    st.z *= e.deltaY < 0 ? 1.25 : 0.8; clampView();
+    st.cx = gx - (fx - 0.5) / st.z; st.cy = gy - (fy - 0.5) / st.z; clampView(); draw();
+  }, {passive: false});
+  cv.addEventListener("mousedown", e => {
+    const r = cv.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, c0 = [st.cx, st.cy];
+    const mv = ev => { st.cx = c0[0] - (ev.clientX - x0) / r.width / st.z; st.cy = c0[1] - (ev.clientY - y0) / r.height / st.z; clampView(); draw(); };
+    const up = () => { window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); };
+    window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
+  });
+  cv.addEventListener("dblclick", () => { st.z = 1; st.cx = st.cy = 0.5; draw(); });
+}
+let autoTimer = null;
+document.getElementById("auto").onchange = e => {
+  clearInterval(autoTimer);
+  if (e.target.checked) { st.cmpMode = "flicker"; document.querySelectorAll("#cmpbar [data-m]").forEach(x => x.classList.toggle("on", x.dataset.m === "flicker"));
+    autoTimer = setInterval(() => { st.showB = !st.showB; draw(); }, 700); }
+};
+window.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const n = S().tiles.length;
+  if (e.key === "j" || e.key === "ArrowDown") { st.tile = (st.tile + 1) % n; full(false); e.preventDefault(); }
+  else if (e.key === "k" || e.key === "ArrowUp") { st.tile = (st.tile - 1 + n) % n; full(false); e.preventDefault(); }
+  else if (/^[1-4]$/.test(e.key)) { const g = S().targets[+e.key - 1]; if (g && T().targets.includes(g)) { st.target = g; full(false); } }
+  else if (e.key === " " && st.view === "cmp") { st.showB = true; draw(); e.preventDefault(); }
+});
+window.addEventListener("keyup", e => { if (e.key === " " && st.view === "cmp") { st.showB = false; draw(); } });
+
+function exportRatings() {
+  const out = {exported: new Date().toISOString(), ratings: []};
+  for (const k of Object.keys(LS)) {
+    const p = k.split(":");
+    if (p[0] === "dash" && p[1] === "r") out.ratings.push({set: p[2], tile: p[3], output: p[4], method: p[5], ...JSON.parse(LS.getItem(k))});
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"}));
+  a.download = "dashboard_ratings.json"; a.click();
+}
+function full(resetView = true) {
+  if (resetView) { st.z = 1; st.cx = st.cy = 0.5; }
+  document.getElementById("names").textContent = st.names ? "Names shown" : "Names hidden";
+  document.getElementById("names").classList.toggle("on", !st.names);
+  document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.v === st.view));
+  buildTargets(); buildTiles(); tileInfo();
+  document.getElementById("gridview").style.display = st.view === "grid" ? "" : "none";
+  document.getElementById("cmp").style.display = st.view === "cmp" ? "block" : "none";
+  document.getElementById("summary").style.display = st.view === "summary" ? "block" : "none";
+  document.getElementById("tileinfo").style.display = st.view === "summary" ? "none" : "";
+  if (st.view === "grid") buildGrid();
+  if (st.view === "cmp") buildCompare();
+  if (st.view === "summary") buildSummary();
+  draw();
+}
+buildHeader(); full();
+</script>
+</body>
+</html>

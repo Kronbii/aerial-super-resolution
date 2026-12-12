@@ -13,9 +13,14 @@ Data: the 10 cm Catalan training tiles (satsr/traindata2.py). For each patch:
   - the same random flip, rotation and mild colour change on both.
 Never trained on the drone places or real pairs used for validation or test.
 
-Checkpoint choice: every --val-every iterations the model is scored on the validation split, real
-satellite pairs if they exist (satsr/realfine.py), else the simulated validation places; the mean
-PSNR over the targets 0.4, 0.3 and 0.2 m picks the checkpoint. The test splits are never read here.
+Checkpoints: every --val-every iterations the model is scored on the validation split, real
+satellite pairs if they exist (satsr/realfine.py), else the simulated validation places, over the
+targets 0.4, 0.3 and 0.2 m: PSNR, sharpness, and detail invented and lost (satsr/fidelity.py). Each
+is logged and the weights kept (runs/<name>/snap_<it>.pth). The model shipped is the last one (the
+learning rate has decayed to zero by then), not the best-PSNR one: on real pairs PSNR favours blur,
+because what still differs between two photographs taken apart (light, shadows) punishes any detail
+(results/fine_real_val.md), and six validation tiles from one image are too few to pick by. The
+best-PSNR weights are kept too (<name>_bestpsnr.pth). The test splits are never read here.
 
 x4 networks start from their authors' x4 weights: IMDN from DIV2K (not our phase-1 model, whose
 training events overlap the phase-2 test scenes in kind, E9), HAT from its ImageNet-pretrained x4.
@@ -39,6 +44,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from . import protocol
 from .data import load_tile
+from .fidelity import invented_lost, sharpness_ratio
 from .finerun import cases, to_grid
 from .metrics import border_crop, psnr
 from .train import EXIT_STOPPED, PAUSED, save_atomic
@@ -114,6 +120,11 @@ class Patches(Dataset):
         return to(lr), to(hr)
 
 
+def fmt(v: dict) -> str:
+    return (f"PSNR {v['psnr']:.3f} dB, sharpness {v['sharpness']:.2f}, invented {v['invented']:.1f}, "
+            f"lost {v['lost']:.1f}")
+
+
 def build_net(arch: str):
     """(trainable module, callable for inference on [0,1] tensors) at x4, from the authors' weights."""
     if arch == "imdn":
@@ -128,9 +139,9 @@ def build_net(arch: str):
 
 
 @torch.inference_mode()
-def validate(net, infer, val: list[dict], device: str) -> float:
+def validate(net, infer, val: list[dict], device: str) -> dict:
     net.eval()
-    scores = []
+    scores, fid = [], []
     for c in val:
         x = torch.from_numpy(np.ascontiguousarray(c["lr"])).permute(2, 0, 1)[None].float().div(255).to(device)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.startswith("cuda")):
@@ -141,9 +152,12 @@ def validate(net, infer, val: list[dict], device: str) -> float:
                 ref = c["refs"][g]
                 sr = to_grid(out, ref.shape[0])
                 b = math.ceil(4 * ref.shape[0] / c["lr"].shape[0])
-                scores.append(psnr(border_crop(sr, b), border_crop(ref, b)))
+                s_, r_ = border_crop(sr, b), border_crop(ref, b)
+                scores.append(psnr(s_, r_))
+                fid.append((sharpness_ratio(s_, r_), *invented_lost(s_, r_)))
     net.train()
-    return float(np.mean(scores))
+    f = np.mean(fid, axis=0)
+    return {"psnr": float(np.mean(scores)), "sharpness": float(f[0]), "invented": float(f[1]), "lost": float(f[2])}
 
 
 def main() -> None:
@@ -190,11 +204,12 @@ def main() -> None:
         start, best = int(ck["it"]), float(ck["best"])
         print(f"resuming {name} at iteration {start} (best val {best:.3f} dB)", flush=True)
     else:
-        best = validate(net, infer, val, device)
+        v = validate(net, infer, val, device)
+        best = v["psnr"]
         print(f"{name}: {len(files)} training tiles, degradation {ranges}, val on {len(val)} {val_data} tiles; "
-              f"val PSNR at init {best:.3f} dB", flush=True)
-        log.write(json.dumps({"it": 0, "val": best, "val_data": val_data, "ranges": ranges, "args": vars(a)}) + "\n")
-        save_atomic(net.state_dict(), out)
+              f"at init {fmt(v)}", flush=True)
+        log.write(json.dumps({"it": 0, "val": v, "val_data": val_data, "ranges": ranges, "args": vars(a)}) + "\n")
+        save_atomic(net.state_dict(), W_DIR / f"{name}_bestpsnr.pth")
     if start >= a.iters:
         print("already finished")
         return
@@ -233,15 +248,17 @@ def main() -> None:
             running, t0 = 0.0, time.time()
         if it % a.val_every == 0 or it == a.iters:
             v = validate(net, infer, val, device)
-            improved = v > best
+            improved = v["psnr"] > best
             if improved:
-                best = v
-                save_atomic(net.state_dict(), out)
-            print(f"it {it:6d}  val PSNR {v:.3f} dB  best {best:.3f}{'  (saved)' if improved else ''}", flush=True)
-            log.write(json.dumps({"it": it, "val": v, "best": best}) + "\n")
+                best = v["psnr"]
+                save_atomic(net.state_dict(), W_DIR / f"{name}_bestpsnr.pth")
+            save_atomic(net.state_dict(), run_dir / f"snap_{it}.pth")
+            print(f"it {it:6d}  val {fmt(v)}{'  (best PSNR)' if improved else ''}", flush=True)
+            log.write(json.dumps({"it": it, "val": v, "best_psnr": best}) + "\n")
             log.flush()
             save_atomic({"model": net.state_dict(), "opt": opt.state_dict(), "it": it, "best": best}, last)
-    print(f"done: best val PSNR {best:.3f} dB -> {out}")
+    save_atomic(net.state_dict(), out)
+    print(f"done: last iteration -> {out} (best val PSNR {best:.3f} dB -> {name}_bestpsnr.pth)")
 
 
 if __name__ == "__main__":
