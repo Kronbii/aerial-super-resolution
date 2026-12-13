@@ -300,7 +300,7 @@ REGISTRY: dict[str, Callable[..., Method]] = {
     "imdn_mix": _imdn_tuned("mix", "IMDN, fine-tuned on real pairs + random blur and noise (this repo)"),
     "liif": _liif,
     "imdn_p2": _phase2("imdn", "IMDN, phase-2 training (Catalan 10 cm, measured blur)"),
-    "hat_p2": _phase2("hat", "HAT, phase-2 training (same data and recipe)"),
+    "hat_p2": _phase2("hat", "HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000)"),
     "swinir": _spandrel_method(
         "swinir", "SwinIR-M, classical (DF2K)", "regression transformer",
         {2: "swinir_m_x2", 4: "swinir_m_x4", 8: "swinir_m_x8"}, plans={10: [8]},
