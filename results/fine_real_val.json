@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T00:09:26Z",
+ "generated_utc": "2026-12-13T10:36:52Z",
  "split": "val",
  "protocol_version": "0.1",
  "protocol": {
@@ -91,7 +91,8 @@
  },
  "commits": [
   "33f772e4d7",
-  "7b3eaaa307+dirty"
+  "7b3eaaa307+dirty",
+  "ac459179b8+dirty"
  ],
  "sensor": "Gaussian PSF (sigma = 0.39 x scale HR px, total MTF 0.30 at LR Nyquist) then box average over each s x s block (cv2.INTER_AREA), uint8",
  "data": "real",
@@ -977,6 +978,116 @@
     }
    },
    "ms_per_tile": 4.537132001132704
+  },
+  {
+   "method": "hat_p2",
+   "target_gsd_m": 0.4,
+   "native": 4,
+   "n": 6,
+   "commit": "ac459179b8+dirty",
+   "mean": {
+    "psnr": 18.523008075265306,
+    "psnr_area": 17.577242628293572,
+    "ssim": 0.4499717901013927,
+    "lpips": 0.33442556113004684,
+    "sharpness": 0.8590479708421622,
+    "invented": 1.2841590800538887,
+    "lost": 10.930480497255248,
+    "consistency": 39.87460704787209
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.86707917781353,
+     "ssim": 0.4359556070046204,
+     "lpips": 0.3710705637931824,
+     "psnr_area": 17.88344536144748,
+     "sharpness": 0.919968147602274,
+     "invented": 0.5701405462741979,
+     "lost": 6.51020949350305,
+     "consistency": 40.47419999535925
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.86547671647467,
+     "ssim": 0.564353397935606,
+     "lpips": 0.2468433827161789,
+     "psnr_area": 18.951066534726895,
+     "sharpness": 0.8041269354905313,
+     "invented": 0.8108108108108109,
+     "lost": 10.054054054054054,
+     "consistency": 39.3772656794904
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.088642900093742,
+     "ssim": 0.38618631734139264,
+     "lpips": 0.321250855922699,
+     "psnr_area": 17.552387497446375,
+     "sharpness": 0.8667399767588791,
+     "invented": 0.1219241853247617,
+     "lost": 5.165151851030814,
+     "consistency": 39.69545095054912
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.588637701034628,
+     "ssim": 0.5459710498107979,
+     "lpips": 0.22336125373840332,
+     "psnr_area": 19.455785501928954,
+     "sharpness": 0.886851389625845,
+     "invented": 0.28256189451022606,
+     "lost": 5.9068891280947255,
+     "consistency": 40.1832756251403
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.333441545615425,
+     "ssim": 0.3385823213637813,
+     "lpips": 0.44265589118003845,
+     "psnr_area": 13.670457535536089,
+     "sharpness": 0.7724179777525279,
+     "invented": 5.520315446596949,
+     "lost": 23.744213955083147,
+     "consistency": 39.5426752619671
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.394770410559836,
+     "ssim": 0.4287820471521584,
+     "lpips": 0.40137141942977905,
+     "psnr_area": 17.950313338675645,
+     "sharpness": 0.904183397822917,
+     "invented": 0.3992015968063872,
+     "lost": 14.202364501765699,
+     "consistency": 39.97477477472636
+    }
+   ],
+   "info": {
+    "name": "hat_p2",
+    "label": "HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000)",
+    "family": "regression transformer",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 20772507
+    }
+   },
+   "ms_per_tile": 460.42767099424964
   },
   {
    "method": "swinir",
@@ -2744,6 +2855,116 @@
    "ms_per_tile": 4.537132001132704
   },
   {
+   "method": "hat_p2",
+   "target_gsd_m": 0.3,
+   "native": 4,
+   "n": 6,
+   "commit": "ac459179b8+dirty",
+   "mean": {
+    "psnr": 18.29602504644166,
+    "psnr_area": 17.366672662465493,
+    "ssim": 0.42927050571045205,
+    "lpips": 0.4224358747402827,
+    "sharpness": 0.7737527754795451,
+    "invented": 1.0016707798532947,
+    "lost": 24.504620143886587,
+    "consistency": 39.74568914152192
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.666013169500513,
+     "ssim": 0.402224797174755,
+     "lpips": 0.48033449053764343,
+     "psnr_area": 17.684644866237605,
+     "sharpness": 0.8262742167857283,
+     "invented": 0.6943309916680281,
+     "lost": 18.66525077601699,
+     "consistency": 40.23890829241607
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.775658891327737,
+     "ssim": 0.5444457544783875,
+     "lpips": 0.3254314661026001,
+     "psnr_area": 18.739905910039912,
+     "sharpness": 0.7339605288277968,
+     "invented": 0.8817110432125709,
+     "lost": 24.626800523788738,
+     "consistency": 39.1521256636286
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 17.91106165122294,
+     "ssim": 0.3704270260654279,
+     "lpips": 0.38684093952178955,
+     "psnr_area": 17.289967759780613,
+     "sharpness": 0.7969201541376467,
+     "invented": 0.039785160135269546,
+     "lost": 13.686095086532724,
+     "consistency": 39.3773230192864
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.198576882872224,
+     "ssim": 0.49935794233124503,
+     "lpips": 0.3667849898338318,
+     "psnr_area": 19.196762616751297,
+     "sharpness": 0.8001550321349945,
+     "invented": 0.2949369162706865,
+     "lost": 18.44994265115517,
+     "consistency": 39.97579474351325
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 13.97061602490175,
+     "ssim": 0.3421952468801477,
+     "lpips": 0.5286105871200562,
+     "psnr_area": 13.573068868836714,
+     "sharpness": 0.6756381701600971,
+     "invented": 3.6250243617228612,
+     "lost": 40.81075813681544,
+     "consistency": 39.63377638987944
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.254223658824806,
+     "ssim": 0.4169722673327496,
+     "lpips": 0.44661277532577515,
+     "psnr_area": 17.715685953146835,
+     "sharpness": 0.8095685508310083,
+     "invented": 0.4742362061103511,
+     "lost": 30.788873689010487,
+     "consistency": 40.09620674040778
+    }
+   ],
+   "info": {
+    "name": "hat_p2",
+    "label": "HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000)",
+    "family": "regression transformer",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 20772507
+    }
+   },
+   "ms_per_tile": 460.42767099424964
+  },
+  {
    "method": "swinir",
    "target_gsd_m": 0.3,
    "native": 2,
@@ -4507,6 +4728,116 @@
     }
    },
    "ms_per_tile": 4.537132001132704
+  },
+  {
+   "method": "hat_p2",
+   "target_gsd_m": 0.2,
+   "native": 4,
+   "n": 6,
+   "commit": "ac459179b8+dirty",
+   "mean": {
+    "psnr": 18.08858967402031,
+    "psnr_area": 17.172420264447826,
+    "ssim": 0.41862106840644,
+    "lpips": 0.5186759928862253,
+    "sharpness": 0.6324840194659888,
+    "invented": 0.8343694997672598,
+    "lost": 54.47111496399114,
+    "consistency": 39.20135588599282
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.398174465436455,
+     "ssim": 0.38722916457195344,
+     "lpips": 0.5541746616363525,
+     "psnr_area": 17.53431724619505,
+     "sharpness": 0.668290688204046,
+     "invented": 0.6468250613004143,
+     "lost": 54.95899213663651,
+     "consistency": 39.803648730240816
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.65381141170838,
+     "ssim": 0.545679736902144,
+     "lpips": 0.418307900428772,
+     "psnr_area": 18.552161477085647,
+     "sharpness": 0.6223564224684829,
+     "invented": 1.3061701920265134,
+     "lost": 52.55872892094746,
+     "consistency": 38.570020531172794
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 17.60759118425903,
+     "ssim": 0.3456197647885193,
+     "lpips": 0.4927995800971985,
+     "psnr_area": 17.027206395572595,
+     "sharpness": 0.6515583705392447,
+     "invented": 0.08418326048243484,
+     "lost": 38.95742269710215,
+     "consistency": 38.74277192707315
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.921463818976783,
+     "ssim": 0.46592756765233484,
+     "lpips": 0.4832613468170166,
+     "psnr_area": 18.95611976954913,
+     "sharpness": 0.6422952642523494,
+     "invented": 0.1902217905131941,
+     "lost": 50.246883600453295,
+     "consistency": 39.41118504596983
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.0407372833721,
+     "ssim": 0.37033049536205215,
+     "lpips": 0.64473557472229,
+     "psnr_area": 13.49668630080342,
+     "sharpness": 0.5631500136691153,
+     "invented": 2.435974621405085,
+     "lost": 68.48978835733803,
+     "consistency": 38.992240018240736
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 17.909759880369105,
+     "ssim": 0.39693968116163597,
+     "lpips": 0.5187768936157227,
+     "psnr_area": 17.468030397481108,
+     "sharpness": 0.6472533576626942,
+     "invented": 0.34284207287591756,
+     "lost": 61.61487407146939,
+     "consistency": 39.68826906325955
+    }
+   ],
+   "info": {
+    "name": "hat_p2",
+    "label": "HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000)",
+    "family": "regression transformer",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 20772507
+    }
+   },
+   "ms_per_tile": 460.42767099424964
   },
   {
    "method": "swinir",

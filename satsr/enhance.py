@@ -70,6 +70,12 @@ class Enhancer:
             raise SystemExit(f"{model}: not a network with weights on this machine")
         self.native = min([s for s in self.net.native_scales if s >= scale] or [max(self.net.native_scales)])
         self.scale, self.tile = scale, tile
+        # Fast path for convolutional networks on the GPU: weights and activations in float16 and
+        # channels-last layout, about 25% faster than autocast on a laptop RTX 5050.
+        self.fast = None
+        if half and self.device.startswith("cuda") and self.net.family.startswith("regression CNN") and not self.net.max_tile:
+            torch.backends.cudnn.benchmark = True
+            self.fast = self.net.model(self.native).half().to(memory_format=torch.channels_last)
 
     def out_size(self, h: int, w: int) -> tuple[int, int]:
         return round(h * self.scale), round(w * self.scale)
@@ -78,7 +84,10 @@ class Enhancer:
     def tensor(self, x: torch.Tensor) -> torch.Tensor:
         """(1, 3, h, w) float in [0, 1] on the device -> (1, 3, H, W) at `scale`."""
         h, w = x.shape[-2:]
-        y = self.net.forward_tensor(x, self.native)
+        if self.fast is not None:
+            y = self.fast(x.half().contiguous(memory_format=torch.channels_last)).float()
+        else:
+            y = self.net.forward_tensor(x, self.native)
         H, W = self.out_size(h, w)
         if y.shape[-2:] != (H, W):
             y = F.interpolate(y, size=(H, W), mode="area" if self.native > self.scale else "bicubic")

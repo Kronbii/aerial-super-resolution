@@ -13,7 +13,7 @@
 <table>
 <tr>
 <td align="center" width="25%"><b>47% less</b><br><sub>real detail lost than bicubic at 20 cm, on 65 real satellite tiles from 17 images</sub></td>
-<td align="center" width="25%"><b>SPEED_FPS fps</b><br><sub>SPEED_LINE on a laptop RTX 5050</sub></td>
+<td align="center" width="25%"><b>18 fps</b><br><sub>live video, 640×360 to 1280×720, on an entry-level laptop GPU (RTX 5050)</sub></td>
 <td align="center" width="25%"><b>0.7 M</b><br><sub>parameters, 29× fewer than HAT</sub></td>
 <td align="center" width="25%"><b>16 methods</b><br><sub>benchmarked on 4 test sets, with a blind human review</sub></td>
 </tr>
@@ -60,9 +60,18 @@ Full tables with every method and measure: [results/fine_real.md](results/fine_r
 
 ---
 
-## Real time
+## Speed
 
-SPEED_TABLE
+Measured on a laptop RTX 5050 ([results/speed.md](results/speed.md), [scripts/speed.py](scripts/speed.py)): everything per frame except reading and writing files, median of 50 frames.
+
+| Input frame | Output | imdn_p2, float16 | imdn_p2, float32 | HAT, float16 |
+|:---|:---|---:|---:|---:|
+| 640×360 | 1280×720 (×2) | **18.4 fps** (54 ms) | 8.0 fps | 0.12 fps (8.5 s) |
+| 640×360 | 2560×1440 (×4) | **17.5 fps** (57 ms) | 8.0 fps | 0.12 fps |
+| 960×540 | 1920×1080 (×2) | 7.3 fps | 3.6 fps | |
+| 1280×720 | 2560×1440 (×2) | 4.1 fps | 2.0 fps | |
+
+The small network is about **150× faster than HAT** at the same job, and HAT trained the same way is not more accurate. Live use means a 640×360 feed at about 18 frames per second on this entry-level GPU; larger frames are a post-processing job, or a faster GPU (TensorRT is not used yet).
 
 On a drone this runs on the ground station or a companion computer; for post-processing, `satsr.enhance` works through a GeoTIFF of any size window by window.
 

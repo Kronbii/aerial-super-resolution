@@ -1,0 +1,132 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+ "torch": "2.9.1+cu128",
+ "rows": [
+  {
+   "model": "imdn_p2",
+   "precision": "fp16",
+   "scale": 2.0,
+   "input": "640x360",
+   "output": "1280x720",
+   "ms": 54.5,
+   "fps": 18.4
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp16",
+   "scale": 2.0,
+   "input": "960x540",
+   "output": "1920x1080",
+   "ms": 136.1,
+   "fps": 7.3
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp16",
+   "scale": 2.0,
+   "input": "1280x720",
+   "output": "2560x1440",
+   "ms": 244.0,
+   "fps": 4.1
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp16",
+   "scale": 4.0,
+   "input": "640x360",
+   "output": "2560x1440",
+   "ms": 57.2,
+   "fps": 17.5
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp16",
+   "scale": 4.0,
+   "input": "960x540",
+   "output": "3840x2160",
+   "ms": 138.6,
+   "fps": 7.2
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp16",
+   "scale": 4.0,
+   "input": "1280x720",
+   "output": "5120x2880",
+   "ms": 269.3,
+   "fps": 3.7
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp32",
+   "scale": 2.0,
+   "input": "640x360",
+   "output": "1280x720",
+   "ms": 124.5,
+   "fps": 8.0
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp32",
+   "scale": 2.0,
+   "input": "960x540",
+   "output": "1920x1080",
+   "ms": 277.1,
+   "fps": 3.6
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp32",
+   "scale": 2.0,
+   "input": "1280x720",
+   "output": "2560x1440",
+   "ms": 493.4,
+   "fps": 2.0
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp32",
+   "scale": 4.0,
+   "input": "640x360",
+   "output": "2560x1440",
+   "ms": 124.5,
+   "fps": 8.0
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp32",
+   "scale": 4.0,
+   "input": "960x540",
+   "output": "3840x2160",
+   "ms": 278.2,
+   "fps": 3.6
+  },
+  {
+   "model": "imdn_p2",
+   "precision": "fp32",
+   "scale": 4.0,
+   "input": "1280x720",
+   "output": "5120x2880",
+   "ms": 522.9,
+   "fps": 1.9
+  },
+  {
+   "model": "hat_p2",
+   "precision": "fp16",
+   "scale": 2.0,
+   "input": "640x360",
+   "output": "1280x720",
+   "ms": 8502.7,
+   "fps": 0.1
+  },
+  {
+   "model": "hat_p2",
+   "precision": "fp16",
+   "scale": 4.0,
+   "input": "640x360",
+   "output": "2560x1440",
+   "ms": 8519.5,
+   "fps": 0.1
+  }
+ ]
+}

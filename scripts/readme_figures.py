@@ -120,3 +120,25 @@ if __name__ == "__main__":
     real_figure()
     drone_figure()
     swipe_gif()
+    website_plates()
+
+
+def website_plates(tile="helene_06715D00_278100_3923760"):
+    """Text-free split plates for the website: left the 50 cm input, right imdn_p2 at 20 cm, same ground,
+    nearest-neighbour enlargement, a 4 px dark seam down the middle."""
+    inp, out = load("real_test", tile, None, "input"), load("real_test", tile, "20cm", "imdn_p2")
+    n_in, n_out = inp.shape[0], out.shape[0]          # 120 px at 0.5 m, 300 px at 0.2 m: the same 60 m
+    for W, H, name in ((800, 800, "aerial_header_800.png"), (1600, 1000, "aerial_card_1600x1000.png")):
+        # ground window: the whole 60 m tile wide, cropped to the plate's aspect, centred
+        gw, gh = (1.0, H / W) if W >= H else (W / H, 1.0)
+        x0, y0 = (1 - gw) / 2, (1 - gh) / 2
+        def view(a, n):
+            c = a[round(y0 * n):round((y0 + gh) * n), round(x0 * n):round((x0 + gw) * n)]
+            return np.asarray(Image.fromarray(c).resize((W, H), Image.NEAREST))
+        a, b = view(inp, n_in), view(out, n_out)
+        plate = np.concatenate([a[:, :W // 2], b[:, W // 2:]], axis=1)
+        plate[:, W // 2 - 2:W // 2 + 2] = (0x0d, 0x10, 0x0e)
+        p = ROOT / "results" / "figures" / "web" / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(plate).save(p, optimize=True)
+        print(f"wrote {p} ({p.stat().st_size // 1024} KB)")
