@@ -1,6 +1,6 @@
 # Phase 2 benchmark: 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m
 
-`python -m satsr.finerun --data sim --split test`, 2026-12-12T13:53:19Z, code 53c7354a2d+dirty.
+`python -m satsr.finerun --data sim --split test`, 2026-12-13T00:10:07Z, code 33f772e4d7, 53c7354a2d+dirty.
 
 **Data.** 27 tiles of 120 m from 8 places (antakya, douma, goynuk, kahramanmaras, kanot, karakutuk, nahariya, rehovot), cut from OpenAerialMap drone and aerial mosaics (CC BY 4.0 (each item's own licence is recorded in the manifest)).
 
@@ -26,6 +26,7 @@ None of these replaces looking at the images: see the review pack (NEXT_STEPS.md
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 37.08 | 31.34 | 0.9794 | 0.0138 | 0.92 | 0.0 | 0.0 | 35.3 | +0.13 [-0.15, +0.45] | 5/8 |
 | Bicubic (OpenCV) | target size | 37.07 | 30.57 | 0.9783 | 0.0669 | 0.93 | 0.0 | 0.1 | 36.4 | - | - |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 35.28 | 30.62 | 0.9748 | 0.0231 | 0.94 | 0.0 | 0.0 | 34.6 | -1.70 [-1.99, -1.44] | 0/8 |
+| IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 35.16 | 34.37 | 0.9734 | 0.0334 | 1.11 | 0.0 | 0.0 | 43.0 | -1.54 [-2.49, -0.55] | 1/8 |
 | Real-ESRNet x4plus (no GAN loss) | x4 | 33.80 | 32.38 | 0.9669 | 0.0376 | 1.09 | 0.0 | 0.0 | 38.6 | -3.20 [-4.10, -2.23] | 0/8 |
 | SwinIR-M, real-world degradations, PSNR loss | x4 | 32.49 | 31.60 | 0.9581 | 0.0566 | 1.10 | 0.0 | 0.1 | 37.2 | -4.34 [-5.02, -3.55] | 0/8 |
 | Real-ESRGAN x2plus / x4plus | x2 | 30.48 | 28.50 | 0.9182 | 0.0681 | 0.99 | 0.1 | 0.5 | 33.1 | -6.50 [-7.30, -5.75] | 0/8 |
@@ -42,6 +43,7 @@ None of these replaces looking at the images: see the review pack (NEXT_STEPS.md
 | DAT (DF2K) | x2 | 34.63 | 29.89 | 0.9568 | 0.0816 | 0.84 | 0.0 | 0.8 | 36.5 | +2.13 [+1.85, +2.40] | 8/8 |
 | SwinIR-M, classical (DF2K) | x2 | 34.58 | 29.86 | 0.9564 | 0.0825 | 0.84 | 0.0 | 0.8 | 36.5 | +2.07 [+1.80, +2.35] | 8/8 |
 | IMDN, DIV2K weights (off the shelf) | x2 | 34.35 | 29.72 | 0.9542 | 0.0887 | 0.84 | 0.0 | 0.9 | 36.5 | +1.85 [+1.62, +2.09] | 8/8 |
+| IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 34.25 | 31.84 | 0.9605 | 0.0346 | 1.08 | 0.0 | 0.1 | 44.9 | +1.96 [+1.37, +2.64] | 8/8 |
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 33.70 | 29.61 | 0.9494 | 0.0572 | 0.86 | 0.0 | 0.3 | 35.7 | +1.26 [+1.03, +1.53] | 8/8 |
 | Lanczos-4 (OpenCV) | target size | 32.93 | 28.82 | 0.9394 | 0.1653 | 0.83 | 0.0 | 1.7 | 36.2 | +0.39 [+0.38, +0.41] | 8/8 |
 | Real-ESRNet x4plus (no GAN loss) | x4 | 32.78 | 30.44 | 0.9469 | 0.0694 | 1.04 | 0.0 | 0.7 | 39.0 | +0.29 [-0.32, +0.95] | 4/8 |
@@ -56,6 +58,7 @@ None of these replaces looking at the images: see the review pack (NEXT_STEPS.md
 |:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x4 | 32.76 | 29.93 | 0.9203 | 0.1330 | 0.94 | 0.0 | 3.2 | 49.9 | +3.67 [+3.06, +4.32] | 8/8 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 32.17 | 29.23 | 0.9096 | 0.1573 | 0.86 | 0.0 | 5.0 | 43.3 | +3.07 [+2.56, +3.57] | 8/8 |
+| IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 31.78 | 29.48 | 0.9113 | 0.1329 | 0.97 | 0.1 | 2.8 | 48.1 | +2.79 [+2.38, +3.22] | 8/8 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 31.37 | 28.51 | 0.8941 | 0.1908 | 0.73 | 0.0 | 9.9 | 38.5 | +2.29 [+1.95, +2.63] | 8/8 |
 | HAT-L, ImageNet-pretrained | x4 | 31.18 | 28.37 | 0.8912 | 0.1934 | 0.72 | 0.0 | 10.6 | 37.9 | +2.09 [+1.78, +2.42] | 8/8 |
 | HAT, ImageNet-pretrained | x4 | 31.15 | 28.36 | 0.8906 | 0.1941 | 0.72 | 0.0 | 10.7 | 37.9 | +2.07 [+1.76, +2.38] | 8/8 |
@@ -76,6 +79,7 @@ None of these replaces looking at the images: see the review pack (NEXT_STEPS.md
 |:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x4 | 29.07 | 27.75 | 0.7844 | 0.3306 | 0.71 | 0.2 | 38.9 | 57.0 | +2.67 [+2.13, +3.23] | 8/8 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 28.59 | 27.30 | 0.7693 | 0.3643 | 0.63 | 0.0 | 47.1 | 45.9 | +2.20 [+1.75, +2.65] | 8/8 |
+| IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 28.46 | 27.29 | 0.7761 | 0.3369 | 0.75 | 3.0 | 36.4 | 48.7 | +2.14 [+1.76, +2.55] | 8/8 |
 | HAT-L, ImageNet-pretrained | x4 | 27.99 | 26.77 | 0.7529 | 0.4039 | 0.51 | 0.0 | 65.8 | 39.2 | +1.63 [+1.32, +1.94] | 8/8 |
 | HAT, ImageNet-pretrained | x4 | 27.97 | 26.75 | 0.7522 | 0.4049 | 0.51 | 0.0 | 66.0 | 39.2 | +1.61 [+1.31, +1.92] | 8/8 |
 | DAT (DF2K) | x4 | 27.95 | 26.74 | 0.7516 | 0.4073 | 0.51 | 0.0 | 66.8 | 39.2 | +1.59 [+1.30, +1.88] | 8/8 |
@@ -101,6 +105,7 @@ None of these replaces looking at the images: see the review pack (NEXT_STEPS.md
 | IMDN, fine-tuned on real satellite pairs (this repo) | regression CNN | x4, x10 | x4: 715,176 | 16 | satsr/train.py |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | regression CNN | x4, x10 | x4: 715,176 | 16 | satsr/train.py |
 | LIIF, RDN encoder (DIV2K, continuous scale) | regression CNN, continuous scale | any | 22,320,835 | - | https://github.com/yinboc/liif |
+| IMDN, phase-2 training (Catalan 10 cm, measured blur) | regression CNN | x4 | x4: 715,176 | 15 | satsr/train2.py |
 | SwinIR-M, classical (DF2K) | regression transformer | x2, x4, x8 | x2: 11,752,487, x4: 11,900,199 | 2402 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | SwinIR-M, real-world degradations, PSNR loss | regression transformer | x4 | x4: 11,715,559 | 1239 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | HAT, ImageNet-pretrained | regression transformer | x2, x4 | x2: 20,624,795, x4: 20,772,507 | 5731 | https://github.com/XPixelGroup/HAT |

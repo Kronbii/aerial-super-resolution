@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12T20:47:00Z",
+ "generated_utc": "2026-12-13T00:09:26Z",
  "split": "val",
  "protocol_version": "0.1",
  "protocol": {
@@ -90,6 +90,7 @@
   "min_spacing_tiles": 2
  },
  "commits": [
+  "33f772e4d7",
   "7b3eaaa307+dirty"
  ],
  "sensor": "Gaussian PSF (sigma = 0.39 x scale HR px, total MTF 0.30 at LR Nyquist) then box average over each s x s block (cv2.INTER_AREA), uint8",
@@ -866,6 +867,116 @@
     "native_scales": []
    },
    "ms_per_tile": null
+  },
+  {
+   "method": "imdn_p2",
+   "target_gsd_m": 0.4,
+   "native": 4,
+   "n": 6,
+   "commit": "33f772e4d7",
+   "mean": {
+    "psnr": 18.522630349752195,
+    "psnr_area": 17.58751640917073,
+    "ssim": 0.4411814422922709,
+    "lpips": 0.3201264912883441,
+    "sharpness": 0.8871957788521362,
+    "invented": 1.3038455727680434,
+    "lost": 5.32914292514709,
+    "consistency": 43.257317991589815
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.851529712480918,
+     "ssim": 0.42340317902139873,
+     "lpips": 0.3458402454853058,
+     "psnr_area": 17.891927182894317,
+     "sharpness": 0.9462120772345313,
+     "invented": 0.7159904534606205,
+     "lost": 1.975603288252453,
+     "consistency": 44.38101292910822
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.890047255934657,
+     "ssim": 0.5532663735838405,
+     "lpips": 0.24749931693077087,
+     "psnr_area": 19.009568823868268,
+     "sharpness": 0.8280324405580889,
+     "invented": 1.1891891891891893,
+     "lost": 4.027027027027027,
+     "consistency": 43.338841166209335
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.030708546935,
+     "ssim": 0.37493314151690044,
+     "lpips": 0.3001629710197449,
+     "psnr_area": 17.499474138763453,
+     "sharpness": 0.9084363348744946,
+     "invented": 0.21059632010640655,
+     "lost": 1.8288627798714254,
+     "consistency": 41.570677593859344
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.61530169371174,
+     "ssim": 0.5406522934883969,
+     "lpips": 0.19879652559757233,
+     "psnr_area": 19.49226481542561,
+     "sharpness": 0.9093467589986629,
+     "invented": 0.3363832077502691,
+     "lost": 2.11248654467169,
+     "consistency": 43.39516732775974
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.362795334724158,
+     "ssim": 0.3346584888133289,
+     "lpips": 0.4262746274471283,
+     "psnr_area": 13.696269611773342,
+     "sharpness": 0.7893419818597114,
+     "invented": 4.971712669295388,
+     "lost": 15.275158580490313,
+     "consistency": 43.50345644794034
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.385399554726703,
+     "ssim": 0.42017517732976,
+     "lpips": 0.40218526124954224,
+     "psnr_area": 17.93559388229939,
+     "sharpness": 0.9418050795873277,
+     "invented": 0.3992015968063872,
+     "lost": 6.75571933056963,
+     "consistency": 43.354752484661894
+    }
+   ],
+   "info": {
+    "name": "imdn_p2",
+    "label": "IMDN, phase-2 training (Catalan 10 cm, measured blur)",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 4.537132001132704
   },
   {
    "method": "swinir",
@@ -2523,6 +2634,116 @@
    "ms_per_tile": null
   },
   {
+   "method": "imdn_p2",
+   "target_gsd_m": 0.3,
+   "native": 4,
+   "n": 6,
+   "commit": "33f772e4d7",
+   "mean": {
+    "psnr": 18.2946855867734,
+    "psnr_area": 17.37822674370549,
+    "ssim": 0.4172067662699417,
+    "lpips": 0.40739118059476215,
+    "sharpness": 0.8219591990299179,
+    "invented": 0.9530422001782891,
+    "lost": 14.183311851568797,
+    "consistency": 43.18881408931839
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.638094815572302,
+     "ssim": 0.3844192415099594,
+     "lpips": 0.4294153153896332,
+     "psnr_area": 17.6908623809635,
+     "sharpness": 0.8837592378196357,
+     "invented": 0.7841855905897729,
+     "lost": 7.882698905407613,
+     "consistency": 44.2771429146137
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.797629492890238,
+     "ssim": 0.5278236920909262,
+     "lpips": 0.3367767333984375,
+     "psnr_area": 18.80492487471994,
+     "sharpness": 0.7739661130202368,
+     "invented": 1.178524661719773,
+     "lost": 14.264513312963771,
+     "consistency": 43.22169364800436
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 17.848384676161558,
+     "ssim": 0.35665893524241143,
+     "lpips": 0.3760048449039459,
+     "psnr_area": 17.23352716072566,
+     "sharpness": 0.8636134034854216,
+     "invented": 0.07293946024799416,
+     "lost": 5.755586499568994,
+     "consistency": 41.02790727995991
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.238451585015135,
+     "ssim": 0.4929660465228592,
+     "lpips": 0.3432290256023407,
+     "psnr_area": 19.23530497597745,
+     "sharpness": 0.8424244834059039,
+     "invented": 0.3113223005079469,
+     "lost": 9.814845158118958,
+     "consistency": 43.23101409659159
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.001702377142234,
+     "ssim": 0.33625253635747954,
+     "lpips": 0.5145546197891235,
+     "psnr_area": 13.603115154177964,
+     "sharpness": 0.701723553175935,
+     "invented": 2.796725784447476,
+     "lost": 29.65308906645878,
+     "consistency": 43.72076490625503
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.24385057385892,
+     "ssim": 0.40512014589601447,
+     "lpips": 0.44436654448509216,
+     "psnr_area": 17.70162591566843,
+     "sharpness": 0.8662684032723749,
+     "invented": 0.5745554035567716,
+     "lost": 17.729138166894664,
+     "consistency": 43.65436169048578
+    }
+   ],
+   "info": {
+    "name": "imdn_p2",
+    "label": "IMDN, phase-2 training (Catalan 10 cm, measured blur)",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 4.537132001132704
+  },
+  {
    "method": "swinir",
    "target_gsd_m": 0.3,
    "native": 2,
@@ -4176,6 +4397,116 @@
     "native_scales": []
    },
    "ms_per_tile": null
+  },
+  {
+   "method": "imdn_p2",
+   "target_gsd_m": 0.2,
+   "native": 4,
+   "n": 6,
+   "commit": "33f772e4d7",
+   "mean": {
+    "psnr": 18.08432466030626,
+    "psnr_area": 17.183311216491198,
+    "ssim": 0.4041407600554104,
+    "lpips": 0.5179585466782252,
+    "sharpness": 0.6917024289042075,
+    "invented": 0.7282518700223776,
+    "lost": 42.08668909950065,
+    "consistency": 42.38081245682731
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.363911182935755,
+     "ssim": 0.364392998969862,
+     "lpips": 0.5459827184677124,
+     "psnr_area": 17.534819045331403,
+     "sharpness": 0.7474744953617691,
+     "invented": 0.6933288238775682,
+     "lost": 33.65181364674051,
+     "consistency": 43.387545050612616
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.674282051655677,
+     "ssim": 0.5244723371013711,
+     "lpips": 0.42480409145355225,
+     "psnr_area": 18.619276997880945,
+     "sharpness": 0.6721491156200192,
+     "invented": 1.354907885758846,
+     "lost": 45.32118140169607,
+     "consistency": 42.44267293184265
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 17.545941101445706,
+     "ssim": 0.33055476612917684,
+     "lpips": 0.5011910200119019,
+     "psnr_area": 16.970331383318054,
+     "sharpness": 0.731493864957308,
+     "invented": 0.05180508337380606,
+     "lost": 25.135178889428524,
+     "consistency": 40.09018895820728
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.943610080237764,
+     "ssim": 0.4560075755428068,
+     "lpips": 0.47112932801246643,
+     "psnr_area": 18.992234423628524,
+     "sharpness": 0.6952231731557224,
+     "invented": 0.16593815768172251,
+     "lost": 37.54249635745508,
+     "consistency": 42.34323988307
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.077451930499809,
+     "ssim": 0.36456918809204736,
+     "lpips": 0.6357239484786987,
+     "psnr_area": 13.529020604451166,
+     "sharpness": 0.5923413393607342,
+     "invented": 1.6903626175149353,
+     "lost": 60.95957023109341,
+     "consistency": 43.03157790526218
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 17.900751615062855,
+     "ssim": 0.38484769449719863,
+     "lpips": 0.5289201736450195,
+     "psnr_area": 17.454184844337107,
+     "sharpness": 0.7115325849696923,
+     "invented": 0.41316865192738783,
+     "lost": 49.909894070590305,
+     "consistency": 42.989650011969154
+    }
+   ],
+   "info": {
+    "name": "imdn_p2",
+    "label": "IMDN, phase-2 training (Catalan 10 cm, measured blur)",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 4.537132001132704
   },
   {
    "method": "swinir",
