@@ -1,5 +1,5 @@
 """Measure how a real 0.5 m satellite image is blurred and how noisy it is, from real pairs
-(NEXT_STEPS.md, C8: the blur model used so far was assumed, never measured).
+(AUDIT.md, C8: the blur model used so far was assumed, never measured).
 
     python -m satsr.calibrate --split val       # results/calibration_<split>.json
 

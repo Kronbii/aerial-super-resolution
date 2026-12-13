@@ -285,3 +285,15 @@ def test_local_alignment_undoes_a_known_shift():
     back = align_to(moved, field)
     assert psnr(back[inner, inner], img[inner, inner]) > psnr(moved[inner, inner], img[inner, inner]) + 10
 
+
+
+def test_enhancer_tiles_match_a_single_pass():
+    from satsr.enhance import Enhancer
+    if not (protocol.WEIGHTS_DIR / "phase2" / "imdn_p2.pth").exists():
+        import pytest
+        pytest.skip("imdn_p2 weights not on this machine")
+    img = cv2.resize(rand_img(40, 40), (100, 90), interpolation=cv2.INTER_CUBIC)
+    whole = Enhancer("imdn_p2", 2.5, "cpu", half=False, tile=4096)(img)
+    tiled = Enhancer("imdn_p2", 2.5, "cpu", half=False, tile=48)(img)
+    assert whole.shape == tiled.shape == (225, 250, 3)
+    assert psnr(tiled, whole) > 40

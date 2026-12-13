@@ -277,7 +277,7 @@ FINE = {
         "los_bates": ["6807bd47cd738b2388b0ff9f", "6830cbf643c4d68ed0d01bca"],
     },
     # Places used only for choices (checkpoints, recipes, thresholds). The test places are looked
-    # at once, at the end (NEXT_STEPS.md, E6). Validation is Mediterranean too, but away from Lebanon.
+    # at once, at the end (AUDIT.md, E6). Validation is Mediterranean too, but away from Lebanon.
     "val_places": ["ios", "bozcaada", "kotor", "chibayish", "los_bates"],
     "tiles_per_place": 6,
     # Tiles of one place are kept at least one tile apart, so neighbours do not count twice (E3).
@@ -287,7 +287,7 @@ FINE = {
 # --------------------------------------------------------------------------
 # Phase 2, real pairs: a ~0.5 m satellite image against a finer aerial image of the same ground
 # --------------------------------------------------------------------------
-# The phase-2 benchmark above simulates its inputs. This is the exam (NEXT_STEPS.md, step 3): the
+# The phase-2 benchmark above simulates its inputs. This is the exam: the
 # input is what a 0.5 m class satellite delivered, the reference is an aerial camera days later.
 REAL_FINE = {
     "input_gsd_m": 0.5,

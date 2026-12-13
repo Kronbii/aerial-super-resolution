@@ -11,7 +11,7 @@ model. A method runs once per native scale it needs (x2, x4) and its output is r
 each target grid, so every method is scored on the same four grids against the same references.
 
 Besides PSNR, SSIM and LPIPS against that reference, every output gets (satsr/fidelity.py): PSNR
-against a plain area average of the truth (no simulated blur; NEXT_STEPS.md, A3), a sharpness
+against a plain area average of the truth (no simulated blur; AUDIT.md, A3), a sharpness
 ratio, invented and lost detail, and consistency with its input. Gains over bicubic are averaged
 per place first, and their intervals resample places, not tiles (E3). Use the validation places
 for every choice; look at the test places once, at the end.
@@ -277,7 +277,7 @@ def report(OUT) -> None:
             "of the input and the reference, then smoothed. The warp depends on the input and the reference only, never "
             "on a method's output. **PSNR, unaligned** is against the reference as cut. " + measures, "",
             "**Caveats.** " + Rf["caveats"][0].upper() + Rf["caveats"][1:] + ".", "",
-            "None of these replaces looking at the images: see the review pack (NEXT_STEPS.md, part 4).", ""]
+            "None of these replaces looking at the images: see the review pack (AUDIT.md, part 3).", ""]
     else:
         lines = head + [
             f"**Data.** {res['n_tiles']} tiles of {F['tile_m']} m from {len(res['places'])} places "
@@ -287,7 +287,7 @@ def report(OUT) -> None:
             "sensor would deliver at that pixel size. " + F["resampling"][0].upper() + F["resampling"][1:] + ". "
             "**PSNR, plain ref**: against a plain area average of the truth, with no simulated blur; if a ranking "
             "changes between the two PSNR columns, it depends on our blur model. " + measures, "",
-            "None of these replaces looking at the images: see the review pack (NEXT_STEPS.md, part 4).", "",
+            "None of these replaces looking at the images: see the review pack (AUDIT.md, part 3).", "",
             "**Simulated inputs.** " + F["simulated"][0].upper() + F["simulated"][1:] + ".", ""]
     for g in F["targets_gsd_m"]:
         rows = [r for r in R if r["target_gsd_m"] == g]

@@ -8,7 +8,7 @@
 
 **Caveats.** Days to weeks between the two images (debris, cars, vegetation, shadows from a different sun position); different viewing angles (tall objects lean differently). Both affect every method alike, so they lower absolute scores and widen intervals but do not favour a method.
 
-None of these replaces looking at the images: see the review pack (NEXT_STEPS.md, part 4).
+None of these replaces looking at the images: see the review pack (AUDIT.md, part 3).
 
 ## 0.5 m → 0.4 m (x1.25), 65 tiles
 

@@ -104,7 +104,7 @@ def mask_scores(m: np.ndarray, ref: np.ndarray) -> dict:
     fp = int((m & ~ref).sum())
     fn = int((~m & ref).sum())
     # Precision is undefined for an empty mask (an output in which nothing looks like a building);
-    # it used to be scored 1.0, which made empty outputs look precise (NEXT_STEPS.md, E7).
+    # it used to be scored 1.0, which made empty outputs look precise (AUDIT.md, E7).
     return {"b_precision": tp / (tp + fp) if tp + fp else float("nan"),
             "b_recall": tp / (tp + fn) if tp + fn else 1.0,
             "b_f1": 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 1.0}

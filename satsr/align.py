@@ -1,6 +1,6 @@
 """Sub-pixel registration between a low-resolution input and its high-resolution reference.
 
-The audit of 12 Dec 2026 (NEXT_STEPS.md, E1) found the real multispectral inputs sit about half
+The audit of 12 Dec 2026 (AUDIT.md, E1) found the real multispectral inputs sit about half
 an HR pixel off their references. A check in LR pixels had called the offset negligible, so
 offsets are measured here at the HR pixel level: the input is bicubic-upscaled to the reference
 grid and moved by the (dx, dy) that maximises PSNR against the reference.

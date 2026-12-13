@@ -26,7 +26,7 @@ def image_of(file: str) -> str:
 
 def paired_gain(row: dict, base: dict, key: str = "psnr") -> str:
     """Gain over base averaged per satellite image, with a 95% interval that resamples images:
-    tiles of one image are not independent (NEXT_STEPS.md, E3). Formatted for a table cell."""
+    tiles of one image are not independent (AUDIT.md, E3). Formatted for a table cell."""
     by_file = {t["file"]: t[key] for t in base["per_tile"]}
     by: dict[str, list[float]] = {}
     for t in row["per_tile"]:

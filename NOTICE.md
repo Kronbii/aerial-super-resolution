@@ -1,6 +1,6 @@
 # Third-party code, weights and data
 
-This repository's own code is MIT-licensed (see LICENSE once added). It uses,
+This repository's own code is MIT-licensed (see LICENSE). It uses,
 but does not redistribute, the following. Check each licence before any
 operational or commercial use.
 
@@ -49,3 +49,10 @@ score the building detectors (`satsr/labels.py`, `satsr/segment.py`, `satsr/buil
 SHA-256 of every downloaded file is pinned in `satsr/weights.lock.json`.
 All of these were trained on DIV2K/Flickr2K/ImageNet-style photos, whose own
 terms apply to the training data.
+
+## This project's weights
+
+`imdn_p2` (published as a release asset) was trained only on ICGC orthophotos (CC BY 4.0,
+Institut Cartogràfic i Geològic de Catalunya), starting from the IMDN authors' DIV2K weights.
+Credit the ICGC when you use it. The phase-1 models (`imdn_real`, `imdn_mix`, `imdn_sat`) were
+trained on Maxar Open Data (CC BY-NC 4.0) and are not published.

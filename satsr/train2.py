@@ -1,5 +1,5 @@
 """Train a phase-2 model (0.5 m input, x4 output at 0.125 m), the same recipe for every network
-(NEXT_STEPS.md, step 6), so a small and a large model can finally be compared fairly (A4).
+so a small and a large model can be compared fairly (AUDIT.md, A4).
 
     tools/heavy.sh python -m satsr.train2 --arch imdn              # weights/phase2/imdn_p2.pth
     tools/heavy.sh python -m satsr.train2 --arch hat --batch 4     # weights/phase2/hat_p2.pth

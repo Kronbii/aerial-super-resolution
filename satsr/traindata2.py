@@ -1,4 +1,4 @@
-"""Training tiles for phase 2 (NEXT_STEPS.md, step 5): 10 cm aerial orthophotos of Catalan towns.
+"""Training tiles for phase 2: 10 cm aerial orthophotos of Catalan towns.
 
     python -m satsr.traindata2                       # data/tiles/train2/ and satsr/manifests/train2.json
     python -m satsr.traindata2 --towns 20            # fewer towns, for a quick start

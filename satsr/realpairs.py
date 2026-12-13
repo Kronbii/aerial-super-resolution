@@ -49,7 +49,7 @@ SCALES = (4, 10)           # x2 would need 1 m inputs; the MS bands are 1.3-1.7 
 RGB_BANDS = ("BAND_R", "BAND_G", "BAND_B")
 MARGIN = 4                 # MS pixels read around the footprint, for the resampling kernel
 OUT = protocol.DATA_DIR / "realpairs"
-# The multispectral and visual products of one image are offset by up to 0.3 m (NEXT_STEPS.md, E1).
+# The multispectral and visual products of one image are offset by up to 0.3 m (AUDIT.md, E1).
 # satsr/manifests/realpairs_offsets.json holds the offset per image, measured by satsr/align.py
 # (scripts/phase1/measure_offsets.py); building with it moves each footprint so the pair lines up.
 OFFSETS = protocol.MANIFEST_DIR / "realpairs_offsets.json"

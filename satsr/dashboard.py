@@ -12,11 +12,11 @@ if its benchmark has been run (results/fine*.json); the methods shown are those 
 so the dashboard and the tables always agree. Images are written as PNG (lossless: JPEG would add
 its own artefacts to what is being judged); outputs already on disk are kept unless --force.
 
-It is not blind: names and scores are on screen. The blind review (part 4 of NEXT_STEPS.md) is
+It is not blind: names and scores are on screen. The blind review (part 3 of AUDIT.md) is
 satsr/review.py. The dashboard is for looking closely, comparing two methods, and noting what is
 seen; notes and ratings stay in the browser (localStorage) and can be exported as JSON.
 
-The output (review/) is not committed: it holds imagery, and CNRS-L imagery must stay local.
+The output (review/) is not committed: it holds imagery, and a client's imagery must stay on their machine.
 """
 
 import argparse

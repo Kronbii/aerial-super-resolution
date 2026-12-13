@@ -1,4 +1,4 @@
-"""Blind visual review pack (NEXT_STEPS.md, part 4).
+"""Blind visual review pack (AUDIT.md, part 3).
 
     python -m satsr.review make --data real --methods imdn_mix hat liif --out review/round1
     python -m satsr.review summarise review/round1 scores_*.json

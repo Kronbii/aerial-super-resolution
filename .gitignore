@@ -21,3 +21,7 @@ results/partial/
 
 # Review packs embed imagery and hold their answer keys; they are made per review, not committed.
 review/
+
+# Private working notes and client-specific scripts stay on this machine.
+NEXT_STEPS.md
+scripts/cnrsl/

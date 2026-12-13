@@ -1,5 +1,5 @@
 """Measures that say what PSNR does not: how sharp an output is, what detail it invented or lost,
-and whether it still agrees with its input. Added after the audit of 12 Dec 2026 (NEXT_STEPS.md,
+and whether it still agrees with its input. Added after the audit of 12 Dec 2026 (AUDIT.md,
 A8): PSNR rewards blur and cannot tell a faithful image from a plausible one.
 
 All work on uint8 RGB at the output grid and compare with a reference on the same grid.
@@ -22,7 +22,7 @@ All work on uint8 RGB at the output grid and compare with a reference on the sam
   method's output, so every method is scored against the same warped reference.
 - cluster_ci: a 95% interval for a mean difference that treats tiles from one place (or one
   satellite image) as one sample, by resampling places. Tiles from one place are not
-  independent (NEXT_STEPS.md, E3).
+  independent (AUDIT.md, E3).
 """
 
 import math

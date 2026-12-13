@@ -1,7 +1,7 @@
 [project]
 name = "satsr"
-version = "0.1.0"
-description = "Super-resolution for satellite imagery, with a reproducible benchmark"
+version = "1.0.0"
+description = "Super-resolution for drone and satellite imagery, real time or georeferenced batch, with a benchmark on real satellite-aircraft pairs"
 requires-python = ">=3.11"
 dependencies = [
     "torch>=2.4",
