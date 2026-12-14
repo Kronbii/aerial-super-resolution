@@ -178,10 +178,12 @@ def _liif(device, fp16):
     return ArbSR("liif", "LIIF, RDN encoder (DIV2K, continuous scale)", load, device, "https://github.com/yinboc/liif")
 
 
-def _phase2(arch: str, label: str):
-    """A model trained by satsr/train2.py: weights/phase2/<arch>_p2.pth, x4 from a 0.5 m input."""
+def _phase2(arch: str, label: str, name: str | None = None):
+    """A model trained by satsr/train2.py: weights/phase2/<name>.pth (default <arch>_p2), x4 from a 0.5 m input."""
+    name = name or f"{arch}_p2"
+
     def make(device, fp16):
-        path = protocol.WEIGHTS_DIR / "phase2" / f"{arch}_p2.pth"
+        path = protocol.WEIGHTS_DIR / "phase2" / f"{name}.pth"
 
         def load():
             sd = torch.load(path, map_location="cpu", weights_only=True)
@@ -195,7 +197,7 @@ def _phase2(arch: str, label: str):
             desc.model.load_state_dict(sd, strict=True)
             return _Spandrel(desc)
         loaders = {4: load} if path.exists() else {}
-        return NetSR(f"{arch}_p2", label, "regression CNN" if arch == "imdn" else "regression transformer",
+        return NetSR(name, label, "regression CNN" if arch == "imdn" else "regression transformer",
                      loaders, device=device, fp16=fp16, source="satsr/train2.py", max_tile=0 if arch == "imdn" else 128)
     return make
 
@@ -300,6 +302,7 @@ REGISTRY: dict[str, Callable[..., Method]] = {
     "imdn_mix": _imdn_tuned("mix", "IMDN, fine-tuned on real pairs + random blur and noise (this repo)"),
     "liif": _liif,
     "imdn_p2": _phase2("imdn", "IMDN, phase-2 training (Catalan 10 cm, measured blur)"),
+    "imdn_p2r": _phase2("imdn", "IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica)", "imdn_p2r"),
     "hat_p2": _phase2("hat", "HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000)"),
     "swinir": _spandrel_method(
         "swinir", "SwinIR-M, classical (DF2K)", "regression transformer",

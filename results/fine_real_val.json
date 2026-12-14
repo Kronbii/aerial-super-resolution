@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T10:36:52Z",
+ "generated_utc": "2026-12-14T11:16:22Z",
  "split": "val",
  "protocol_version": "0.1",
  "protocol": {
@@ -91,6 +91,7 @@
  },
  "commits": [
   "33f772e4d7",
+  "7b040c77eb+dirty",
   "7b3eaaa307+dirty",
   "ac459179b8+dirty"
  ],
@@ -978,6 +979,116 @@
     }
    },
    "ms_per_tile": 4.537132001132704
+  },
+  {
+   "method": "imdn_p2r",
+   "target_gsd_m": 0.4,
+   "native": 4,
+   "n": 6,
+   "commit": "7b040c77eb+dirty",
+   "mean": {
+    "psnr": 19.204396290958027,
+    "psnr_area": 18.268160343170052,
+    "ssim": 0.46605548818811354,
+    "lpips": 0.32824133584896725,
+    "sharpness": 0.7190949761228241,
+    "invented": 1.042052287608738,
+    "lost": 9.4202008586139,
+    "consistency": 32.30025983589048
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.375559650410125,
+     "ssim": 0.4653752607911659,
+     "lpips": 0.34007084369659424,
+     "psnr_area": 18.393835325847007,
+     "sharpness": 0.774016366673033,
+     "invented": 0.46406788650225406,
+     "lost": 5.17104216388226,
+     "consistency": 31.966823350773748
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.675286928315852,
+     "ssim": 0.5675382741521345,
+     "lpips": 0.2613569498062134,
+     "psnr_area": 19.83351649164156,
+     "sharpness": 0.6746210132477931,
+     "invented": 0.44594594594594594,
+     "lost": 9.675675675675675,
+     "consistency": 32.117129546007874
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.055771697705673,
+     "ssim": 0.4055710404080484,
+     "lpips": 0.3194569945335388,
+     "psnr_area": 18.55934513875723,
+     "sharpness": 0.6607347281206116,
+     "invented": 0.08867213478164487,
+     "lost": 3.8461538461538463,
+     "consistency": 30.771177665026812
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 21.107094144542632,
+     "ssim": 0.5578352524250999,
+     "lpips": 0.20966719090938568,
+     "psnr_area": 19.902061062773477,
+     "sharpness": 0.8270839509250631,
+     "invented": 0.2691065662002153,
+     "lost": 3.0005382131324003,
+     "consistency": 35.97867473377259
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.603392916812744,
+     "ssim": 0.34771146226419164,
+     "lpips": 0.431515097618103,
+     "psnr_area": 13.891580391657763,
+     "sharpness": 0.7110774046954681,
+     "invented": 4.800274301388651,
+     "lost": 19.166809531973257,
+     "consistency": 33.360311933095495
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.40927240796112,
+     "ssim": 0.45230163908804033,
+     "lpips": 0.40738093852996826,
+     "psnr_area": 19.02862364834327,
+     "sharpness": 0.6670363930749764,
+     "invented": 0.18424689083371718,
+     "lost": 15.66098572086596,
+     "consistency": 29.607441786666318
+    }
+   ],
+   "info": {
+    "name": "imdn_p2r",
+    "label": "IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica)",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 6.277613996644504
   },
   {
    "method": "hat_p2",
@@ -2855,6 +2966,116 @@
    "ms_per_tile": 4.537132001132704
   },
   {
+   "method": "imdn_p2r",
+   "target_gsd_m": 0.3,
+   "native": 4,
+   "n": 6,
+   "commit": "7b040c77eb+dirty",
+   "mean": {
+    "psnr": 18.964165647780487,
+    "psnr_area": 18.048906662519997,
+    "ssim": 0.4434441722931925,
+    "lpips": 0.4069165736436844,
+    "sharpness": 0.6486529520026331,
+    "invented": 0.6834059385199689,
+    "lost": 20.695725477495202,
+    "consistency": 32.352720414956615
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.12108014191365,
+     "ssim": 0.42728731860677943,
+     "lpips": 0.4287341833114624,
+     "psnr_area": 18.189482150336662,
+     "sharpness": 0.7002141670609859,
+     "invented": 0.49011599411860807,
+     "lost": 14.891357621303708,
+     "consistency": 31.995778616669284
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.562682048001495,
+     "ssim": 0.5471905150198149,
+     "lpips": 0.330199658870697,
+     "psnr_area": 19.62174691290495,
+     "sharpness": 0.6152148720885834,
+     "invented": 0.4539502400698385,
+     "lost": 21.492797904845045,
+     "consistency": 32.182454911577075
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.89161509451474,
+     "ssim": 0.3865600515793661,
+     "lpips": 0.39642202854156494,
+     "psnr_area": 18.272650639119604,
+     "sharpness": 0.6053409975262393,
+     "invented": 0.03315430011272462,
+     "lost": 11.76977654001724,
+     "consistency": 30.84710692924002
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.728793196765537,
+     "ssim": 0.5105366715608565,
+     "lpips": 0.33578529953956604,
+     "psnr_area": 19.638576602147012,
+     "sharpness": 0.7528214186874552,
+     "invented": 0.30312960838931674,
+     "lost": 11.674586269048008,
+     "consistency": 36.01870294726723
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.219823123703485,
+     "ssim": 0.3502963621603344,
+     "lpips": 0.5052330493927002,
+     "psnr_area": 13.798548680338323,
+     "sharpness": 0.62213393430469,
+     "invented": 2.592087312414734,
+     "lost": 33.50224127850321,
+     "consistency": 33.41775492794297
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.261000281784007,
+     "ssim": 0.43879411483200353,
+     "lpips": 0.4451252222061157,
+     "psnr_area": 18.772434990273425,
+     "sharpness": 0.5961923223478446,
+     "invented": 0.22799817601459188,
+     "lost": 30.84359325125399,
+     "consistency": 29.65452415704311
+    }
+   ],
+   "info": {
+    "name": "imdn_p2r",
+    "label": "IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica)",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 6.277613996644504
+  },
+  {
    "method": "hat_p2",
    "target_gsd_m": 0.3,
    "native": 4,
@@ -4728,6 +4949,116 @@
     }
    },
    "ms_per_tile": 4.537132001132704
+  },
+  {
+   "method": "imdn_p2r",
+   "target_gsd_m": 0.2,
+   "native": 4,
+   "n": 6,
+   "commit": "7b040c77eb+dirty",
+   "mean": {
+    "psnr": 18.74300107690284,
+    "psnr_area": 17.837858109757583,
+    "ssim": 0.4301323382312255,
+    "lpips": 0.47157979508241016,
+    "sharpness": 0.5369388627768404,
+    "invented": 0.43004808571625014,
+    "lost": 46.86315394057399,
+    "consistency": 32.429740152411576
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.8632653405033,
+     "ssim": 0.4071552862289612,
+     "lpips": 0.4720168709754944,
+     "psnr_area": 18.025172797664275,
+     "sharpness": 0.5779139028687938,
+     "invented": 0.28325019024266507,
+     "lost": 40.91062822355627,
+     "consistency": 32.07691604941041
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.45260439878561,
+     "ssim": 0.5457106521798395,
+     "lpips": 0.38297468423843384,
+     "psnr_area": 19.41779319224334,
+     "sharpness": 0.5270027154691981,
+     "invented": 0.4240179354712935,
+     "lost": 46.86616629301101,
+     "consistency": 32.28073956591112
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.528158021126508,
+     "ssim": 0.3605658410928945,
+     "lpips": 0.45306074619293213,
+     "psnr_area": 17.97972014752753,
+     "sharpness": 0.5004528489708177,
+     "invented": 0.029140359397765905,
+     "lost": 34.57989315201554,
+     "consistency": 30.966154795819918
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.41036218516038,
+     "ssim": 0.47174388718590055,
+     "lpips": 0.424870103597641,
+     "psnr_area": 19.388027207652712,
+     "sharpness": 0.6134328527391015,
+     "invented": 0.15784361340456532,
+     "lost": 37.24299821920026,
+     "consistency": 36.05339183122451
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.320673228180532,
+     "ssim": 0.3780399497747296,
+     "lpips": 0.5997805595397949,
+     "psnr_area": 13.72291693342082,
+     "sharpness": 0.5210179032935187,
+     "invented": 1.5190107905339694,
+     "lost": 61.700551104524614,
+     "consistency": 33.43872188782617
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.882943287660687,
+     "ssim": 0.41757841292502756,
+     "lpips": 0.4967758059501648,
+     "psnr_area": 18.493518380036814,
+     "sharpness": 0.48181295331961327,
+     "invented": 0.16702562524724188,
+     "lost": 59.87868665113621,
+     "consistency": 29.762516784277338
+    }
+   ],
+   "info": {
+    "name": "imdn_p2r",
+    "label": "IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica)",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 6.277613996644504
   },
   {
    "method": "hat_p2",

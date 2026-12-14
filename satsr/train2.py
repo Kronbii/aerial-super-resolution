@@ -120,6 +120,69 @@ class Patches(Dataset):
         return to(lr), to(hr)
 
 
+REAL_GSD = 0.25    # real pairs are scored at 0.25 m: half the x4 grid, and coarse enough for 15 cm aerial photos
+
+
+def prepare_real(split: str = "train") -> list[tuple[np.ndarray, np.ndarray]]:
+    """Real satellite/aerial pairs (satsr/realfine.py) for training: (0.5 m input, 0.25 m target). The aerial
+    reference is warped onto the input's local geometry exactly as the benchmark does (fidelity.displacement,
+    guided by the bicubic enlargement), so roof lean is not taught as detail."""
+    from .fidelity import align_to, displacement
+    from .realfine import load as load_real
+    out = []
+    for meta, imgs in load_real(split):
+        if "ref20" not in imgs:
+            continue
+        lr, ref = imgs["input"], imgs["ref20"]
+        size = ref.shape[0]
+        guide = cv2.resize(lr, (size, size), interpolation=cv2.INTER_CUBIC)
+        ref = align_to(ref, displacement(guide, ref, round(8.0 / 0.2), round(4.0 / 0.2)))
+        n = round(lr.shape[0] * 0.5 / REAL_GSD)
+        tgt = np.clip(np.rint(cv2.resize(ref.astype(np.float32), (n, n), interpolation=cv2.INTER_AREA)), 0, 255).astype(np.uint8)
+        out.append((lr, tgt))
+    return out
+
+
+def shift_tolerant_l1(pred: torch.Tensor, target: torch.Tensor, reach: int) -> torch.Tensor:
+    """Per sample, the L1 under the best integer shift within +-reach pixels, averaged over the batch.
+    The aerial photo is a different moment and viewing angle: after the patch-wise warp, objects can still sit a
+    pixel or two off. A plain L1 then rewards blur (the average of the possible positions); taking the best
+    shift does not."""
+    if reach <= 0:
+        return F.l1_loss(pred, target)
+    h, w = pred.shape[-2:]
+    core = target[..., reach:h - reach, reach:w - reach]
+    best = None
+    for dy in range(-reach, reach + 1):
+        for dx in range(-reach, reach + 1):
+            p = pred[..., reach + dy:h - reach + dy, reach + dx:w - reach + dx]
+            e = (p - core).abs().mean(dim=(1, 2, 3))
+            best = e if best is None else torch.minimum(best, e)
+    return best.mean()
+
+
+class RealPatches(Dataset):
+    """Patches of real pairs: input p x p at 0.5 m, target 2p x 2p at 0.25 m, same flips and turns."""
+
+    def __init__(self, pairs, patch_lr: int, length: int, offset: int = 0):
+        self.pairs, self.p, self.length, self.offset = pairs, patch_lr, length, offset
+
+    def __len__(self):
+        return self.length
+
+    def __getitem__(self, i):
+        rng = random.Random(protocol.SEED * 7_000_003 + self.offset + i)
+        lr, tgt = self.pairs[rng.randrange(len(self.pairs))]
+        y, x = rng.randrange(lr.shape[0] - self.p + 1), rng.randrange(lr.shape[1] - self.p + 1)
+        a, b = lr[y:y + self.p, x:x + self.p], tgt[2 * y:2 * (y + self.p), 2 * x:2 * (x + self.p)]
+        k = rng.randrange(4)
+        a, b = np.rot90(a, k), np.rot90(b, k)
+        if rng.random() < 0.5:
+            a, b = a[:, ::-1], b[:, ::-1]
+        to = lambda a_: torch.from_numpy(np.ascontiguousarray(a_)).permute(2, 0, 1).float().div(255)
+        return to(a), to(b)
+
+
 def fmt(v: dict) -> str:
     return (f"PSNR {v['psnr']:.3f} dB, sharpness {v['sharpness']:.2f}, invented {v['invented']:.1f}, "
             f"lost {v['lost']:.1f}")
@@ -171,6 +234,12 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--name", default=None)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--init", default=None, help="start from these weights (e.g. weights/phase2/imdn_p2.pth)")
+    ap.add_argument("--real-shift", type=int, default=3, help="real pairs: L1 under the best shift within +-N px at 0.25 m")
+    ap.add_argument("--real-lpips", type=float, default=0.1,
+                    help="real pairs: weight of an LPIPS-VGG term (the benchmark scores with LPIPS-Alex, a different network)")
+    ap.add_argument("--real-frac", type=float, default=0.0,
+                    help="share of each batch taken from real satellite/aerial training pairs (realfine split 'train')")
     a = ap.parse_args()
     name = a.name or f"{a.arch}_p2"
     lr0 = a.lr or (2e-4 if a.arch == "imdn" else 5e-5)
@@ -192,7 +261,23 @@ def main() -> None:
     if not val:
         val_data, val = "sim", cases("val", "sim")
     net, infer = build_net(a.arch)
+    if a.init:
+        net.load_state_dict(torch.load(a.init, map_location="cpu", weights_only=True), strict=True)
+        print(f"starting from {a.init}", flush=True)
     net.to(device)
+    n_real = round(a.batch * a.real_frac)
+    real_pairs = prepare_real() if n_real else []
+    if n_real and not real_pairs:
+        raise SystemExit("--real-frac given but there are no real training pairs (python -m satsr.realfine build)")
+    if n_real:
+        print(f"real pairs: {len(real_pairs)} tiles, {n_real} of every {a.batch} patches; loss: L1 at the best shift "
+              f"within +-{a.real_shift} px at 0.25 m + {a.real_lpips} x LPIPS-VGG", flush=True)
+    lpips_vgg = None
+    if n_real and a.real_lpips > 0:
+        import lpips
+        lpips_vgg = lpips.LPIPS(net="vgg", version="0.1", verbose=False).to(device).eval()
+        for q in lpips_vgg.parameters():
+            q.requires_grad_(False)
     opt = torch.optim.Adam(net.parameters(), lr=lr0, betas=(0.9, 0.99))
     log = open(run_dir / "log.jsonl", "a")
     last = run_dir / "last.pt"
@@ -213,9 +298,12 @@ def main() -> None:
     if start >= a.iters:
         print("already finished")
         return
-    loader = DataLoader(Patches(files, a.patch_lr, (a.iters - start) * a.batch, ranges, start * a.batch),
-                        batch_size=a.batch, num_workers=a.workers, pin_memory=True, drop_last=True,
+    n_syn = a.batch - n_real
+    loader = DataLoader(Patches(files, a.patch_lr, (a.iters - start) * n_syn, ranges, start * n_syn),
+                        batch_size=n_syn, num_workers=a.workers, pin_memory=True, drop_last=True,
                         persistent_workers=a.workers > 0, prefetch_factor=2 if a.workers > 0 else None)
+    real_iter = iter(DataLoader(RealPatches(real_pairs, a.patch_lr, (a.iters - start) * n_real, start * n_real),
+                                batch_size=n_real, num_workers=1, drop_last=True)) if n_real else None
     stop = []
     signal.signal(signal.SIGTERM, lambda sig, frame: stop.append(sig))
     warmup = 500
@@ -226,12 +314,24 @@ def main() -> None:
         for g in opt.param_groups:
             g["lr"] = max(lr0 * f, 1e-7)
         x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+        if real_iter is not None:
+            xr, yr = next(real_iter)
+            x = torch.cat([x, xr.to(device, non_blocking=True)])
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.startswith("cuda") and a.arch != "imdn"):
             pred = net(x)
         # L1 at 0.125 m, and at 0.25 and 0.5 m: the coarser targets (0.4-0.2 m) are what must be right
         pred = pred.float()
-        loss = F.l1_loss(pred, y) + 0.5 * F.l1_loss(F.avg_pool2d(pred, 2), F.avg_pool2d(y, 2)) \
-            + 0.25 * F.l1_loss(F.avg_pool2d(pred, 4), F.avg_pool2d(y, 4))
+        ps = pred[:n_syn]
+        loss = F.l1_loss(ps, y) + 0.5 * F.l1_loss(F.avg_pool2d(ps, 2), F.avg_pool2d(y, 2)) \
+            + 0.25 * F.l1_loss(F.avg_pool2d(ps, 4), F.avg_pool2d(y, 4))
+        if real_iter is not None:
+            # real pairs: the aerial photo only says what is true at 0.25 m and coarser
+            pr, yr = F.avg_pool2d(pred[n_syn:], 2), yr.to(device, non_blocking=True)
+            loss_r = shift_tolerant_l1(pr, yr, a.real_shift) \
+                + 0.5 * shift_tolerant_l1(F.avg_pool2d(pr, 2), F.avg_pool2d(yr, 2), max(1, a.real_shift // 2))
+            if lpips_vgg is not None:
+                loss_r = loss_r + a.real_lpips * lpips_vgg(pr * 2 - 1, yr * 2 - 1).mean()
+            loss = (n_syn * loss + n_real * loss_r) / a.batch
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)

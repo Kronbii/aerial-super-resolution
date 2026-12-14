@@ -1,0 +1,132 @@
+{
+ "event": "maria",
+ "n_items": 3,
+ "items": [
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Maria-PuertoRico-Oct-2017/ard/19/122002311231/2017-10-12/105001000C60ED00.json",
+   "id": "19/122002311231/105001000C60ED00",
+   "catalog_id": "105001000C60ED00",
+   "bbox": [
+    -66.2081874160953,
+    18.472691697615726,
+    -66.15783265825966,
+    18.47857
+   ],
+   "date": "2017-10-12",
+   "platform": "GE01",
+   "gsd": 0.45,
+   "off_nadir": 18.8,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Maria-PuertoRico-Oct-2017/ard/19/122002311231/2017-10-12/105001000C60ED00-visual.tif",
+   "epsg": 32619,
+   "noaa": [
+    {
+     "date": "2017-09-24",
+     "key": "2017_Hurricane_Maria/20170924b_RGB/20170924bC0661030w182830n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2017_Hurricane_Maria/20170924b_RGB/20170924bC0661030w182830n.tif",
+     "bbox": [
+      -66.17500000000001,
+      18.4625,
+      -66.16250000000001,
+      18.474999999999998
+     ]
+    },
+    {
+     "date": "2017-09-24",
+     "key": "2017_Hurricane_Maria/20170924b_RGB/20170924bC0661200w182830n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2017_Hurricane_Maria/20170924b_RGB/20170924bC0661200w182830n.tif",
+     "bbox": [
+      -66.2,
+      18.4625,
+      -66.1875,
+      18.474999999999998
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Maria-PuertoRico-Oct-2017/ard/19/122002311320/2017-10-12/105001000C60ED00.json",
+   "id": "19/122002311320/105001000C60ED00",
+   "catalog_id": "105001000C60ED00",
+   "bbox": [
+    -66.16088597807129,
+    18.471975828027343,
+    -66.11051986744164,
+    18.47857
+   ],
+   "date": "2017-10-12",
+   "platform": "GE01",
+   "gsd": 0.45,
+   "off_nadir": 18.8,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Maria-PuertoRico-Oct-2017/ard/19/122002311320/2017-10-12/105001000C60ED00-visual.tif",
+   "epsg": 32619,
+   "noaa": [
+    {
+     "date": "2017-09-24",
+     "key": "2017_Hurricane_Maria/20170924b_RGB/20170924bC0660730w182830n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2017_Hurricane_Maria/20170924b_RGB/20170924bC0660730w182830n.tif",
+     "bbox": [
+      -66.125,
+      18.4625,
+      -66.1125,
+      18.474999999999998
+     ]
+    },
+    {
+     "date": "2017-09-24",
+     "key": "2017_Hurricane_Maria/20170924b_RGB/20170924bC0660900w182830n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2017_Hurricane_Maria/20170924b_RGB/20170924bC0660900w182830n.tif",
+     "bbox": [
+      -66.15,
+      18.4625,
+      -66.1375,
+      18.474999999999998
+     ]
+    }
+   ]
+  },
+  {
+   "item": "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Maria-PuertoRico-Oct-2017/ard/19/122002311321/2017-10-12/105001000C60ED00.json",
+   "id": "19/122002311321/105001000C60ED00",
+   "catalog_id": "105001000C60ED00",
+   "bbox": [
+    -66.1135866815783,
+    18.471455251790825,
+    -66.0768,
+    18.47857
+   ],
+   "date": "2017-10-12",
+   "platform": "GE01",
+   "gsd": 0.45,
+   "off_nadir": 18.9,
+   "clouds": 0,
+   "visual": "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Maria-PuertoRico-Oct-2017/ard/19/122002311321/2017-10-12/105001000C60ED00-visual.tif",
+   "epsg": 32619,
+   "noaa": [
+    {
+     "date": "2017-09-24",
+     "key": "2017_Hurricane_Maria/20170924b_RGB/20170924bC0660600w182830n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2017_Hurricane_Maria/20170924b_RGB/20170924bC0660600w182830n.tif",
+     "bbox": [
+      -66.1,
+      18.4625,
+      -66.08749999999999,
+      18.474999999999998
+     ]
+    },
+    {
+     "date": "2017-09-24",
+     "key": "2017_Hurricane_Maria/20170924b_RGB/20170924bC0660730w182830n.tif",
+     "url": "https://noaa-eri-pds.s3.amazonaws.com/2017_Hurricane_Maria/20170924b_RGB/20170924bC0660730w182830n.tif",
+     "bbox": [
+      -66.125,
+      18.4625,
+      -66.1125,
+      18.474999999999998
+     ]
+    }
+   ]
+  }
+ ]
+}

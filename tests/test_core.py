@@ -297,3 +297,26 @@ def test_enhancer_tiles_match_a_single_pass():
     tiled = Enhancer("imdn_p2", 2.5, "cpu", half=False, tile=48)(img)
     assert whole.shape == tiled.shape == (225, 250, 3)
     assert psnr(tiled, whole) > 40
+
+
+def test_real_patches_keep_input_and_target_on_the_same_ground():
+    from satsr.train2 import RealPatches
+    lr = rand_img(120, 120)
+    tgt = cv2.resize(lr, (240, 240), interpolation=cv2.INTER_NEAREST)     # target = input, enlarged x2
+    ds = RealPatches([(lr, tgt)], patch_lr=48, length=8)
+    for i in range(8):
+        a, b = ds[i]
+        assert a.shape == (3, 48, 48) and b.shape == (3, 96, 96)
+        # shrinking the target back must give the input patch exactly: same ground, same turn and flip
+        back = torch.nn.functional.avg_pool2d(b[None], 2)[0]
+        assert torch.allclose(back, a, atol=1e-6)
+
+
+def test_shift_tolerant_l1_forgives_a_small_offset_but_not_blur():
+    from satsr.train2 import shift_tolerant_l1
+    t = torch.rand(2, 3, 40, 40)
+    moved = torch.roll(t, shifts=(2, -1), dims=(2, 3))
+    blurred = torch.nn.functional.avg_pool2d(t, 3, stride=1, padding=1)
+    assert shift_tolerant_l1(moved, t, 3) < 1e-6                      # a shift within reach costs nothing
+    assert shift_tolerant_l1(blurred, t, 3) > 0.05                    # blur still costs
+    assert torch.nn.functional.l1_loss(moved, t) > shift_tolerant_l1(blurred, t, 3)   # plain L1 prefers the blur

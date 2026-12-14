@@ -1,6 +1,6 @@
 # Phase 2 benchmark, real pairs: 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m
 
-`python -m satsr.finerun --data real --split val`, 2026-12-13T10:36:52Z, code 33f772e4d7, 7b3eaaa307+dirty, ac459179b8+dirty.
+`python -m satsr.finerun --data real --split val`, 2026-12-14T11:16:22Z, code 33f772e4d7, 7b040c77eb+dirty, 7b3eaaa307+dirty, ac459179b8+dirty.
 
 **Data.** 6 tiles of 60 m from 1 satellite images in 1 events (texas_flood). Input: Maxar Open Data Program, 'visual' product (pan-sharpened RGB, 8-bit); only WorldView-2 and GeoEye-1, whose native resolution is 0.4-0.55 m, so the input is close to a true 0.5 m image, area-averaged to 0.5 m. Reference: NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB, area-averaged onto the input's grid at each target. A target is scored only where the aerial image is at least 1.3x finer than it.
 
@@ -14,6 +14,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 
 | Method | Runs at | PSNR | PSNR, unaligned | SSIM | LPIPS ↓ | Sharp. | Invented ↓ | Lost ↓ | Consist. | Gain vs bicubic (95% CI, by satellite image) | Satellite images better |
 |:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | x4 | 19.20 | 18.27 | 0.4661 | 0.3282 | 0.72 | 1.0 | 9.4 | 32.3 | +0.26 [+nan, +nan] | 1/1 |
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 19.02 | 18.06 | 0.4631 | 0.3962 | 0.70 | 0.7 | 11.8 | 38.9 | +0.07 [+nan, +nan] | 1/1 |
 | SwinIR-M, classical (DF2K) | x2 | 18.99 | 18.02 | 0.4628 | 0.3992 | 0.71 | 0.7 | 13.2 | 40.2 | +0.04 [+nan, +nan] | 1/1 |
 | DAT (DF2K) | x2 | 18.99 | 18.02 | 0.4628 | 0.3990 | 0.71 | 0.7 | 13.2 | 40.2 | +0.04 [+nan, +nan] | 1/1 |
@@ -36,6 +37,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 
 | Method | Runs at | PSNR | PSNR, unaligned | SSIM | LPIPS ↓ | Sharp. | Invented ↓ | Lost ↓ | Consist. | Gain vs bicubic (95% CI, by satellite image) | Satellite images better |
 |:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | x4 | 18.96 | 18.05 | 0.4434 | 0.4069 | 0.65 | 0.7 | 20.7 | 32.4 | +0.22 [+nan, +nan] | 1/1 |
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 18.79 | 17.86 | 0.4413 | 0.4874 | 0.62 | 0.4 | 29.3 | 39.3 | +0.05 [+nan, +nan] | 1/1 |
 | SwinIR-M, classical (DF2K) | x2 | 18.76 | 17.82 | 0.4416 | 0.4976 | 0.62 | 0.4 | 33.3 | 40.7 | +0.02 [+nan, +nan] | 1/1 |
 | IMDN, DIV2K weights (off the shelf) | x2 | 18.76 | 17.82 | 0.4416 | 0.4974 | 0.62 | 0.4 | 33.5 | 40.7 | +0.02 [+nan, +nan] | 1/1 |
@@ -58,6 +60,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 
 | Method | Runs at | PSNR | PSNR, unaligned | SSIM | LPIPS ↓ | Sharp. | Invented ↓ | Lost ↓ | Consist. | Gain vs bicubic (95% CI, by satellite image) | Satellite images better |
 |:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | x4 | 18.74 | 17.84 | 0.4301 | 0.4716 | 0.54 | 0.4 | 46.9 | 32.4 | +0.20 [+nan, +nan] | 1/1 |
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 18.57 | 17.67 | 0.4282 | 0.5779 | 0.50 | 0.1 | 65.6 | 40.0 | +0.03 [+nan, +nan] | 1/1 |
 | Lanczos-4 (OpenCV) | target size | 18.56 | 17.64 | 0.4317 | 0.6429 | 0.49 | 0.1 | 79.6 | 41.4 | +0.02 [+nan, +nan] | 1/1 |
 | IMDN, DIV2K weights (off the shelf) | x3 | 18.54 | 17.63 | 0.4294 | 0.6110 | 0.50 | 0.1 | 74.2 | 42.0 | +0.00 [+nan, +nan] | 1/1 |
@@ -88,6 +91,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | regression CNN | x4, x10 | x4: 715,176 | 4 | satsr/train.py |
 | LIIF, RDN encoder (DIV2K, continuous scale) | regression CNN, continuous scale | any | 22,320,835 | - | https://github.com/yinboc/liif |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | regression CNN | x4 | x4: 715,176 | 5 | satsr/train2.py |
+| IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | regression CNN | x4 | x4: 715,176 | 6 | satsr/train2.py |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | regression transformer | x4 | x4: 20,772,507 | 460 | satsr/train2.py |
 | SwinIR-M, classical (DF2K) | regression transformer | x2, x4, x8 | x2: 11,752,487, x4: 11,900,199 | 461 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | SwinIR-M, real-world degradations, PSNR loss | regression transformer | x4 | x4: 11,715,559 | 217 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |

@@ -4,7 +4,7 @@
   "aerial": "NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB"
  },
  "method": "The input is the satellite's 'visual' image area-averaged to 0.5 m on its own UTM grid. Each target\nreference is the aerial image area-averaged onto the same grid at the target pixel size, after the\naerial image is moved onto the satellite image (see protocol.REAL_FINE['registration']) and its colours\nmapped onto the input's. Nothing here looks at any super-resolution output, so tile selection cannot\nfavour a method.",
- "n": 71,
+ "n": 242,
  "tiles": [
   {
    "offset_m": [
@@ -2632,6 +2632,5966 @@
     "ref30": "c9df557e43e48ae2fe78efed6aca3f234c2b682ca86fe81f470194951cd76ef1",
     "ref20": "5aa5e25e160fdad51d2e38d75bbfa6f1bfe3519e1e262405518332781eb04e9a",
     "ref10": "eb7c7a191e252c60517ed4585ebf7c64ca60e2c323dc6560834f31ee6568aec9"
+   }
+  },
+  {
+   "offset_m": [
+    -1.103,
+    -0.487
+   ],
+   "ncc": 0.709,
+   "ncc_fine": 0.695,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419760_2896560",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419760.0,
+   "y0": 2896560.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "0bbad889edfa2cc85c98523df51a05702a08e881311479bb79124755f233113a",
+    "ref40": "0bf9dca25d053d38a0c9d4fd7283ce7336bf71a51ae383ab1cf4b3188b669bca"
+   }
+  },
+  {
+   "offset_m": [
+    -0.086,
+    -0.689
+   ],
+   "ncc": 0.672,
+   "ncc_fine": 0.659,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419520_2896020",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419520.0,
+   "y0": 2896020.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "5ebcc95d71f6914f2d99fd9efdc8c1ffeabed689a72523eb9fc61af5232f9f3e",
+    "ref40": "24ce924e6f1a6a5c356b91f1f23eda0f4a1e49dea5e11f0f0d19fa07b1a19357"
+   }
+  },
+  {
+   "offset_m": [
+    -1.817,
+    -2.773
+   ],
+   "ncc": 0.679,
+   "ncc_fine": 0.668,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419340_2896080",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419340.0,
+   "y0": 2896080.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "a66d9fb8c99d86bc7609ebb1571aa152fa973e3d143099ba1ad75a52c551cdf4",
+    "ref40": "4c24529631c85572191f27e2dac7b43f7aca3218c2377314f684c3ac131b2562"
+   }
+  },
+  {
+   "offset_m": [
+    -1.393,
+    -1.357
+   ],
+   "ncc": 0.827,
+   "ncc_fine": 0.816,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419340_2895600",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419340.0,
+   "y0": 2895600.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "087af0ce272acb09c3cbbef4b9f215b5f95d29644b7a072267e234869c0c298d",
+    "ref40": "b7b8e009c43393537df878c2209187b7126feb0f613e8019270e570591705ea7"
+   }
+  },
+  {
+   "offset_m": [
+    -1.115,
+    -0.838
+   ],
+   "ncc": 0.764,
+   "ncc_fine": 0.751,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419160_2896620",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419160.0,
+   "y0": 2896620.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "60d9f670cb74f4e98ffe5324e8f5f0ae3a4a05bcf62cf81bc98523493565531f",
+    "ref40": "c251edaebbb0e7628ab472f3414acef9056100cb1113f0a224cf838886012c8c"
+   }
+  },
+  {
+   "offset_m": [
+    -1.192,
+    -4.295
+   ],
+   "ncc": 0.846,
+   "ncc_fine": 0.84,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419940_2896380",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419940.0,
+   "y0": 2896380.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "c60556ab2d4cce6e22c4de4390c7fe6a38b064e4b6d45d4b51d8ff7f779d5445",
+    "ref40": "0339a14df194aef44911d135154b4f59487130f39f37aac47709c31c39cb59e1"
+   }
+  },
+  {
+   "offset_m": [
+    -1.225,
+    -0.625
+   ],
+   "ncc": 0.719,
+   "ncc_fine": 0.709,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419880_2896620",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419880.0,
+   "y0": 2896620.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "87bd9db19d76b76597259c5e65296f09bdffeb652d08811cf98ef197b28ef5be",
+    "ref40": "f15c8e97bc87f97f22e6311399922045cb1129f93a565cfd8f1fbce59bdea490"
+   }
+  },
+  {
+   "offset_m": [
+    -0.762,
+    -0.65
+   ],
+   "ncc": 0.696,
+   "ncc_fine": 0.68,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419880_2895480",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261115n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419880.0,
+   "y0": 2895480.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "c3cd2f3f706aa0a689e743c6bc49b110c179a1ad20acbe269ec2907657451564",
+    "ref40": "3011e5e23529e0d8b371d555af19af240904b5126286a239e902c113fca82b82"
+   }
+  },
+  {
+   "offset_m": [
+    -1.287,
+    -2.06
+   ],
+   "ncc": 0.83,
+   "ncc_fine": 0.815,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419760_2896920",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419760.0,
+   "y0": 2896920.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "7c905aaad93853aeebd11617ee86f79dd68ecdc32f43392ec13f67839b36416a",
+    "ref40": "51da36dd95100a313719eac09cae977cefab9413961f92af3a3f4f71a88600eb"
+   }
+  },
+  {
+   "offset_m": [
+    -1.499,
+    -1.142
+   ],
+   "ncc": 0.819,
+   "ncc_fine": 0.81,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419460_2896920",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419460.0,
+   "y0": 2896920.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "fe74376b288a78a492ffa1d1fb0d33d73a8899a7aa595e5697cbf0f3c9a59a96",
+    "ref40": "49ccabb3c6e712d178822a744af36377eb97614e1fdd08daad128e5d7ba4b67d"
+   }
+  },
+  {
+   "offset_m": [
+    -1.54,
+    -0.306
+   ],
+   "ncc": 0.853,
+   "ncc_fine": 0.841,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419640_2896920",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419640.0,
+   "y0": 2896920.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "ca3f63f1da3814ceea797df16f2a316389240a65eac7aa02269850dad296c493",
+    "ref40": "965997f5fb29d35999f8756ca28f137a74e78e27a3b578e587e7804ae21b8ff0"
+   }
+  },
+  {
+   "offset_m": [
+    -1.358,
+    -1.393
+   ],
+   "ncc": 0.823,
+   "ncc_fine": 0.813,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419520_2898060",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419520.0,
+   "y0": 2898060.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "a8f1db7c2b54413cb4a78310fedd10a386e56da2fb1f92f10735332f3d45b66a",
+    "ref40": "2921128459b0ae4d71fe6e65551bb0924371dea3cf51421f1309ed036d9a98eb"
+   }
+  },
+  {
+   "offset_m": [
+    -1.72,
+    -2.33
+   ],
+   "ncc": 0.775,
+   "ncc_fine": 0.769,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419400_2897520",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419400.0,
+   "y0": 2897520.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "ec0bc9e56d712612b46970ed9ad5373d954c1ce64f683357043186249be687c9",
+    "ref40": "0182af18f21a23c70020ef90646f2191a3a13a97a8235b122ddc9886b265dd89"
+   }
+  },
+  {
+   "offset_m": [
+    -1.156,
+    -0.828
+   ],
+   "ncc": 0.795,
+   "ncc_fine": 0.785,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419400_2897100",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419400.0,
+   "y0": 2897100.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "6da360de1e14a804dfb8504bf64ddaa327115834569c7215fe9409e7d16c527c",
+    "ref40": "f34bd1151078b46f9885b327be6dea24540b8aa18cd2fc8e6c07c008de894b96"
+   }
+  },
+  {
+   "offset_m": [
+    -1.661,
+    -0.712
+   ],
+   "ncc": 0.741,
+   "ncc_fine": 0.725,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DA368900_419340_2898060",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331323311/10300100DA368900",
+   "catalog_id": "10300100DA368900",
+   "platform": "WV02",
+   "gsd": 0.6,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0814845w261200n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2504,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 419340.0,
+   "y0": 2898060.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "1d7c5594cf3b3aafe8a3f7fd37603b978dac85a7a154e0d1d8ac8a81dfc4a74d",
+    "ref40": "7d38d575743ab0da68bd91766531aef59a2972962ef87d01870329b26b72c7dd"
+   }
+  },
+  {
+   "offset_m": [
+    0.532,
+    0.545
+   ],
+   "ncc": 0.727,
+   "ncc_fine": 0.71,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_394380_2976840",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 394380.0,
+   "y0": 2976840.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "b1a8202660029b9154db9aca8fc53f129317bd0db7fb5868b833996295346777",
+    "ref40": "bf5626ee7ec8038f729dccb228edc8d017b603b7047cfd4c30a0ae52223558b7"
+   }
+  },
+  {
+   "offset_m": [
+    0.44,
+    0.41
+   ],
+   "ncc": 0.834,
+   "ncc_fine": 0.815,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_394020_2976600",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 394020.0,
+   "y0": 2976600.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "7e29350e1639f28c1ddf25564f595ec1af402ad33777aff41264dc10a7ba8a11",
+    "ref40": "2dee11dff75fd06e56c1457e90affec05717c81bad684b8c6319c1e3c99d3a2a"
+   }
+  },
+  {
+   "offset_m": [
+    0.188,
+    0.405
+   ],
+   "ncc": 0.831,
+   "ncc_fine": 0.816,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393660_2976600",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393660.0,
+   "y0": 2976600.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "671cb6c0875a04ad547351581b94388b2ed25aa1fcaa398cf4984ad0e2d50131",
+    "ref40": "d8fc2dd7b582788314828aa35cd136569d62922a077bb5fc9473dce9d2ae01b0"
+   }
+  },
+  {
+   "offset_m": [
+    0.2,
+    0.105
+   ],
+   "ncc": 0.886,
+   "ncc_fine": 0.874,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393780_2976540",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393780.0,
+   "y0": 2976540.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "015cbd93d0e961778cb8d14887cdb05530077b520149fb728cd18bbe0f87c2e0",
+    "ref40": "ffd2351888377ef4c956a307aefae4d5e295f51f13ec8556e3f5bc5b149f7dac"
+   }
+  },
+  {
+   "offset_m": [
+    0.285,
+    0.149
+   ],
+   "ncc": 0.817,
+   "ncc_fine": 0.812,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_394260_2976060",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 394260.0,
+   "y0": 2976060.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "a7d90448f3b1b46582ec8c04e7d733ec2c54d8c140531848a1fd76d3d03a15d0",
+    "ref40": "230d0a281e07fcc1a70efefef9328b319fde79cf56fd590d519cb49e813237e8"
+   }
+  },
+  {
+   "offset_m": [
+    0.384,
+    0.063
+   ],
+   "ncc": 0.89,
+   "ncc_fine": 0.876,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393900_2976540",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393900.0,
+   "y0": 2976540.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "e623e0bbefb4bf9240911aed9e2dbbda194340f345e749ecf7be46ff009f10a4",
+    "ref40": "5854243256fae3f298e5ee222e6d5aaffcd6b97ce516382ed23d2d8ee8aee337"
+   }
+  },
+  {
+   "offset_m": [
+    0.666,
+    -0.393
+   ],
+   "ncc": 0.901,
+   "ncc_fine": 0.89,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393900_2976120",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393900.0,
+   "y0": 2976120.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "70dde1019e71d46588451463f6cc43088b4838194d18c8a2414929c6e2b83b9c",
+    "ref40": "2e02231782d08ce75009ff8ce73fca5e92922573b20284beaeaa7be28115b5a0"
+   }
+  },
+  {
+   "offset_m": [
+    0.231,
+    0.309
+   ],
+   "ncc": 0.853,
+   "ncc_fine": 0.849,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393480_2976540",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393480.0,
+   "y0": 2976540.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "a8b7fc8c49631518add8943f89c8c6d0a2d08aa3a33b2e9ecf81532eb0db2e3d",
+    "ref40": "089dc15261c7db5b4973a41cae2d4389c59374e76de0fd26202e76a06a19f50d"
+   }
+  },
+  {
+   "offset_m": [
+    0.194,
+    0.126
+   ],
+   "ncc": 0.872,
+   "ncc_fine": 0.86,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393360_2976420",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393360.0,
+   "y0": 2976420.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "ebf5d58bb362905695ce6d9708442af28c6d7237db1ab660a8d97f510ef3d187",
+    "ref40": "57d1d60a8a98a0e4ac7f0609a79fb9fa9cc62c9c96586f6ddeccf51d11e6e385"
+   }
+  },
+  {
+   "offset_m": [
+    0.86,
+    1.032
+   ],
+   "ncc": 0.863,
+   "ncc_fine": 0.854,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_394320_2977080",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265445n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 394320.0,
+   "y0": 2977080.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "db7dbd2b2bfce38472a7bf356ea80d0b6497592a1344ef2dd82658272bea2199",
+    "ref40": "71f2dcb3ef442a1c644467ba647297e440d047aeba342cc39509cb8bfa3e6986"
+   }
+  },
+  {
+   "offset_m": [
+    0.631,
+    0.522
+   ],
+   "ncc": 0.871,
+   "ncc_fine": 0.858,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393780_2978160",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265530n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393780.0,
+   "y0": 2978160.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "1c701627224dd336bab320841e4331a4bc411bfefdf59210d802ea6e3fee7a1b",
+    "ref40": "223e90e773e6f7eacd0011ced9fdefa7ce988b9422a534c61d50f6cbbe8cb061"
+   }
+  },
+  {
+   "offset_m": [
+    0.415,
+    0.026
+   ],
+   "ncc": 0.908,
+   "ncc_fine": 0.894,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393720_2977800",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265530n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393720.0,
+   "y0": 2977800.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "e83c0e0886a3a22b139c1434b6d8a54ffd307c067cf6a6abfb99c640f51216b9",
+    "ref40": "42a81c5372470b7541ec30a6d7bec05d55fad8a6eb72c99fcce37655932670e1"
+   }
+  },
+  {
+   "offset_m": [
+    0.187,
+    -0.164
+   ],
+   "ncc": 0.915,
+   "ncc_fine": 0.904,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_393300_2977440",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265530n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 393300.0,
+   "y0": 2977440.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "e7998766bbb7650bdc19e5d99741c46103b74faf712d307c52c74a335d9d5a09",
+    "ref40": "2c7b9fb2d3c86011e55695092faae0e6b21cd4d08904d7eaa28b9869baf81010"
+   }
+  },
+  {
+   "offset_m": [
+    0.1,
+    -0.355
+   ],
+   "ncc": 0.867,
+   "ncc_fine": 0.856,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_394380_2977440",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265530n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 394380.0,
+   "y0": 2977440.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "297f0b99995012959110f8e9612e04e282256588600e4e45bd3126025751e8ea",
+    "ref40": "c1a53f28feb89be88e6611380846a30c6a4a28eded8bc79448fd3bc08a8fc364"
+   }
+  },
+  {
+   "offset_m": [
+    0.428,
+    0.507
+   ],
+   "ncc": 0.677,
+   "ncc_fine": 0.658,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB06A700_394320_2978280",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331303210/10300100DB06A700",
+   "catalog_id": "10300100DB06A700",
+   "platform": "WV02",
+   "gsd": 0.54,
+   "off_nadir": 24.0,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20220930b_RGB/20220930bC0820430w265530n.tif",
+   "aerial_date": "2022-09-30",
+   "aerial_gsd_m": 0.2509,
+   "gap_days": 0,
+   "epsg": 32617,
+   "x0": 394320.0,
+   "y0": 2978280.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "455a196ab0ee206196940f7a7261cea57f00ac21df9cae16f0327f3c5d52e418",
+    "ref40": "61d832d2e6de48645e7aa30ccb8a97b27adf3852fdbad0ee6aac1c1a3eb00a5a"
+   }
+  },
+  {
+   "offset_m": [
+    2.3,
+    -0.541
+   ],
+   "ncc": 0.616,
+   "ncc_fine": 0.61,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340140_3045900",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340140.0,
+   "y0": 3045900.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "efb4124cee1bd7b76014fedcc4cceadbdcaca707324bb8685c79e4697eb84402",
+    "ref40": "4fdc42ffafabf22f48e3bca01cdc11b6d292f569f4555fcc9b28edb276ac9631"
+   }
+  },
+  {
+   "offset_m": [
+    0.684,
+    -2.145
+   ],
+   "ncc": 0.698,
+   "ncc_fine": 0.694,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340440_3046080",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340440.0,
+   "y0": 3046080.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "270bbb573c6e0a0a14c7f5456620e541b2a5b6d0142035a8286f7db8de5bfc8d",
+    "ref40": "2f422cf4a888ab7ba4ed050ee268b4fc9de3542ef04bafb9f4b446d59953a44a"
+   }
+  },
+  {
+   "offset_m": [
+    2.087,
+    -0.886
+   ],
+   "ncc": 0.752,
+   "ncc_fine": 0.743,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340020_3045720",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340020.0,
+   "y0": 3045720.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "c63e51a6a8ff276fa3ea3f9abe0b38cc9f5c80f729ef6944730221f80df95eb6",
+    "ref40": "b5e8036b156793bd162aceb8cf5af906908bf68f018caafabb2cbffd1853d88e"
+   }
+  },
+  {
+   "offset_m": [
+    1.334,
+    -0.132
+   ],
+   "ncc": 0.679,
+   "ncc_fine": 0.671,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_339960_3045840",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 339960.0,
+   "y0": 3045840.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "7e3b24b43ccba2be36516cbd03746b36282fd259edc7f67fe50bbd386461a3ed",
+    "ref40": "db1720bcf258f608a64b33bd6bcef5a4f7dfb119489a73ebfb9cdc80ef70b15c"
+   }
+  },
+  {
+   "offset_m": [
+    -1.421,
+    -0.542
+   ],
+   "ncc": 0.754,
+   "ncc_fine": 0.748,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340380_3045720",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340380.0,
+   "y0": 3045720.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "6eb53d445fdfa1d1a101ba9588848ed47bf57b8635339fea4ecb4369f5773409",
+    "ref40": "b5677ca94fcce229fca08244cd1a29d66e54392b27430d8ba641568a4314bcda"
+   }
+  },
+  {
+   "offset_m": [
+    0.693,
+    -2.41
+   ],
+   "ncc": 0.687,
+   "ncc_fine": 0.678,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340320_3046440",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340320.0,
+   "y0": 3046440.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "0a5876995157980563e5e273afb089bbeb0f2681fae83ff793916f09b81b7030",
+    "ref40": "61beb9e74c4c5e1db9de91c5019950ba3ca0216bb087d5d55b72ebcae174bccb"
+   }
+  },
+  {
+   "offset_m": [
+    2.786,
+    -1.349
+   ],
+   "ncc": 0.817,
+   "ncc_fine": 0.811,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340320_3046260",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340320.0,
+   "y0": 3046260.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "214461b4f379f60149feda21ed1e59dfcd061d4353ec6551380241a92e25cb4b",
+    "ref40": "6ac559e3827d522c563d89902583eb2b6dcf404d51c40a096042e5a30513cca7"
+   }
+  },
+  {
+   "offset_m": [
+    -1.068,
+    -2.745
+   ],
+   "ncc": 0.728,
+   "ncc_fine": 0.718,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340260_3045960",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823730w273215n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340260.0,
+   "y0": 3045960.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "2463f53f61447ded1089982843d336f4cb830c79a7ca9112600f3702cc36c906",
+    "ref40": "f45b8f9a292344a36a4cb5cf600f58a946ff1a917ab1918d31acf78686827297"
+   }
+  },
+  {
+   "offset_m": [
+    -0.486,
+    -3.922
+   ],
+   "ncc": 0.664,
+   "ncc_fine": 0.659,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_340980_3045540",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331122220/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.5,
+   "off_nadir": 16.6,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823645w273130n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.252,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 340980.0,
+   "y0": 3045540.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "ffff4b0564379dca5580692a2275144355bdc365dafeed4452e64b75f1f665ef",
+    "ref40": "a3e925759d9add1c89dc580d80ccfb57c44fbdb419aa7438f7ad17c0ec856ecd"
+   }
+  },
+  {
+   "offset_m": [
+    -1.161,
+    -0.93
+   ],
+   "ncc": 0.666,
+   "ncc_fine": 0.658,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_350580_3030480",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331300012/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 15.1,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823044w272400n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.2518,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 350580.0,
+   "y0": 3030480.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "4d33ab6931fc21315a71437aa2c69d20111b07272c627470323ad22387812bbd",
+    "ref40": "473060f6456459a2acf4a67c75919b6008725137a1cd0af740f8200a28036cb8"
+   }
+  },
+  {
+   "offset_m": [
+    -1.864,
+    -1.692
+   ],
+   "ncc": 0.741,
+   "ncc_fine": 0.738,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_349860_3030960",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331300012/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 15.1,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823130w272400n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.2518,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 349860.0,
+   "y0": 3030960.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "b03e56abcd879480a5dc8b337a798a160a35db2706eeabde7025d80c6015e3f7",
+    "ref40": "df750ec672bc21c553e1d83d567d99532bbd57ab1c725ee0f8c446f5f99efa9d"
+   }
+  },
+  {
+   "offset_m": [
+    -1.493,
+    -3.584
+   ],
+   "ncc": 0.616,
+   "ncc_fine": 0.611,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_350220_3030960",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331300012/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 15.1,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0823130w272400n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.2518,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 350220.0,
+   "y0": 3030960.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "ffe03c3b11744edeb1dbc0de76b4318b0b506d83cdb8bddbfacef8006ca707dc",
+    "ref40": "46af98c6077609b95c9185804e1b662dfc609628b5bc36c44a725f58cdd820c8"
+   }
+  },
+  {
+   "offset_m": [
+    0.44,
+    -1.463
+   ],
+   "ncc": 0.643,
+   "ncc_fine": 0.636,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_353040_3027180",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331300030/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 14.8,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0822915w272145n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.2517,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 353040.0,
+   "y0": 3027180.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "651ff46e0b818ae8e898c946bd3bac4f9d343cc2cbee745c022b303f0614660c",
+    "ref40": "4351b09dbcf2667b659ef5c99c788c52f70cf431c90f51ab225587565ae896af"
+   }
+  },
+  {
+   "offset_m": [
+    0.627,
+    -1.926
+   ],
+   "ncc": 0.71,
+   "ncc_fine": 0.703,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_352920_3027180",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331300030/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 14.8,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0822915w272145n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.2517,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 352920.0,
+   "y0": 3027180.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "fc2daf5a585763a2e6f935cd403579230c18d76da6664b8230673b2e0b937459",
+    "ref40": "cdca632d710cefebfe0e0335e175b043455cf5d0ff4ca62541dfcc07897ff66b"
+   }
+  },
+  {
+   "offset_m": [
+    0.68,
+    -1.767
+   ],
+   "ncc": 0.776,
+   "ncc_fine": 0.772,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DB9E6F00_353100_3027060",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031331300030/10300100DB9E6F00",
+   "catalog_id": "10300100DB9E6F00",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 14.8,
+   "satellite_date": "2022-09-30",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221001b_RGB/20221001bC0822915w272145n.tif",
+   "aerial_date": "2022-10-01",
+   "aerial_gsd_m": 0.2517,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 353100.0,
+   "y0": 3027060.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "b8c6287aa1d8a4368f014fdb8168a36b23f44b53fc493df9c5ecd4862f99196d",
+    "ref40": "a6571c12fc821638f1add5141abf14e6f8341c448197019519de80f01514e479"
+   }
+  },
+  {
+   "offset_m": [
+    2.818,
+    -2.675
+   ],
+   "ncc": 0.623,
+   "ncc_fine": 0.62,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DCA2CF00_481140_3271440",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031313331102/10300100DCA2CF00",
+   "catalog_id": "10300100DCA2CF00",
+   "platform": "WV02",
+   "gsd": 0.61,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-10-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221002a_RGB/20221002aC0811200w293430n.tif",
+   "aerial_date": "2022-10-02",
+   "aerial_gsd_m": 0.2495,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 481140.0,
+   "y0": 3271440.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "5dad2f806c234879a51f805ce68dc4d8a46986cac034c566db98d2ad08222705",
+    "ref40": "e301a07fffd27cac5e4baaf0a15a2ecb5a0c10ea5b17fffa11597e7994f463ba"
+   }
+  },
+  {
+   "offset_m": [
+    0.322,
+    -3.361
+   ],
+   "ncc": 0.66,
+   "ncc_fine": 0.659,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DCA2CF00_480720_3272280",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031313331102/10300100DCA2CF00",
+   "catalog_id": "10300100DCA2CF00",
+   "platform": "WV02",
+   "gsd": 0.61,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-10-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221002a_RGB/20221002aC0811200w293515n.tif",
+   "aerial_date": "2022-10-02",
+   "aerial_gsd_m": 0.2495,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 480720.0,
+   "y0": 3272280.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "2fbcc52b1589a67a52b6f4be4154d45f918219352799591189423bdf40ea90f7",
+    "ref40": "eac7f89a62ceacd32c9f01fd54e47f46b5c707d6484af7fe2f059108f2d651b3"
+   }
+  },
+  {
+   "offset_m": [
+    1.36,
+    -3.037
+   ],
+   "ncc": 0.6,
+   "ncc_fine": 0.594,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DCA2CF00_480660_3272100",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031313331102/10300100DCA2CF00",
+   "catalog_id": "10300100DCA2CF00",
+   "platform": "WV02",
+   "gsd": 0.61,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-10-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221002a_RGB/20221002aC0811200w293515n.tif",
+   "aerial_date": "2022-10-02",
+   "aerial_gsd_m": 0.2495,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 480660.0,
+   "y0": 3272100.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "2ae466b72c11c2e31cf4571e4ab75331c747d488e4b71e23a3145a0f16fb6770",
+    "ref40": "fc6af22f0011dcd40f06dedd9982e0abb907a2ff14e3397b04a31e9383c4f20b"
+   }
+  },
+  {
+   "offset_m": [
+    4.603,
+    -2.013
+   ],
+   "ncc": 0.694,
+   "ncc_fine": 0.688,
+   "targets": [
+    0.4
+   ],
+   "file": "ian_DCA2CF00_480840_3272040",
+   "event": "ian",
+   "split": "train",
+   "item_id": "17/031313331102/10300100DCA2CF00",
+   "catalog_id": "10300100DCA2CF00",
+   "platform": "WV02",
+   "gsd": 0.61,
+   "off_nadir": 30.0,
+   "satellite_date": "2022-10-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2022_Hurricane_Ian/20221002a_RGB/20221002aC0811200w293515n.tif",
+   "aerial_date": "2022-10-02",
+   "aerial_gsd_m": 0.2495,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 480840.0,
+   "y0": 3272040.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "b5c3b5984c179cae345c51954fbf34c6ff615464f755366412a66b1585e8c9f7",
+    "ref40": "d3a228dc5b68f0cec6af99718fadb70e2aeca0327590bd0d60bae7ea3a5dbaa1"
+   }
+  },
+  {
+   "offset_m": [
+    -1.107,
+    -0.114
+   ],
+   "ncc": 0.647,
+   "ncc_fine": 0.632,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_197760_2041380",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 197760.0,
+   "y0": 2041380.0,
+   "edge_score": 21.0,
+   "sha256": {
+    "input": "6da22f16b1ddc7f9760216fb3746425fe5b91ead9c503462c4560c0785032b30",
+    "ref40": "e6f08620ced5e86c6fea5a99596751abc3b090d662ff961cd2a9ca6ecc364c94",
+    "ref30": "b3c8a0921c2324a44d43af71355b9c54a73a44efe479d7f7f6845e7fa08a9864",
+    "ref20": "e0abdba8b348794df4288b40dce4b2fbc97ef7351c5c0ed76adfdc5ea6e791b5"
+   }
+  },
+  {
+   "offset_m": [
+    -1.391,
+    -0.329
+   ],
+   "ncc": 0.792,
+   "ncc_fine": 0.778,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_197760_2041200",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 197760.0,
+   "y0": 2041200.0,
+   "edge_score": 14.0,
+   "sha256": {
+    "input": "7fc4522239cfbe216fc5ec81b4e4a62b0a465c958c3cae6e1cd4fa7939c20881",
+    "ref40": "ab66fca546754bf4381bcaccfc61c038fbb59a76d37b181632ab93b15c6f1d44",
+    "ref30": "e272afed07b267ed17fc62f871f066c994fc0675388e41ce399bbe861b69f0e4",
+    "ref20": "21bd982c34791cac7a088112b1b32ab5fc2fd15556a941766a982495b57f957b"
+   }
+  },
+  {
+   "offset_m": [
+    -1.021,
+    0.418
+   ],
+   "ncc": 0.673,
+   "ncc_fine": 0.657,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_198300_2041080",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 198300.0,
+   "y0": 2041080.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "3752806e39444380338478f1e1504fd45645f4171eca969cc06bb8dee523bdb0",
+    "ref40": "c5a60872a4eb757387036488379451b859f5f50cac9723b7d15be04465a7d4b3",
+    "ref30": "c9f3b594badfeb13da9975f7be171d86d6daeb3131973582bb5a61cdf6e5313d",
+    "ref20": "318aa84f08e90553a87c2a3f9be134160bb3d71b1163eee1fc5187369b71d439"
+   }
+  },
+  {
+   "offset_m": [
+    0.037,
+    0.975
+   ],
+   "ncc": 0.694,
+   "ncc_fine": 0.664,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_197940_2041140",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 197940.0,
+   "y0": 2041140.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "1602cfb72e1567215e282346055484c889b45eb68867831ad6ebfa5c726b4e67",
+    "ref40": "d4842544a1026c6f4aeca6f9d53fb6fde37e1cfab9cafac62a24df5227eb8eea",
+    "ref30": "00d9f2b9c56c90f44cff6df83b69b5f36cd3649f862073b07337901b642b1cec",
+    "ref20": "61a140e082f96b90b99a1cad9a6676a19d25ee1eb8ff20da50ad144fc690e7e8"
+   }
+  },
+  {
+   "offset_m": [
+    -0.219,
+    -1.208
+   ],
+   "ncc": 0.635,
+   "ncc_fine": 0.617,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_198420_2041440",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 198420.0,
+   "y0": 2041440.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "0b430ec6a5afeb7dd40522c053950941007fdbcae8d930df04b71da58b11b773",
+    "ref40": "9e1d0dc0286ef7a71f88a260599701af61d0a03a643536567d7d0fd12e0b19e7",
+    "ref30": "d3e318827b6e296341a8f709e234781c5cb5b0333a143fdda3aed6969cc6c3d1",
+    "ref20": "73e2719bdb0ec114bf0e7858648018b87bdddc1fe623a1775382509883efd944"
+   }
+  },
+  {
+   "offset_m": [
+    -0.933,
+    0.529
+   ],
+   "ncc": 0.677,
+   "ncc_fine": 0.658,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_197940_2041260",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 197940.0,
+   "y0": 2041260.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "0ff7e3d3f6e38e30b256d5567c2dfcfecfe7b6c3ccc01e3fbc7c2b9efd1c3b51",
+    "ref40": "39953c1e0647a9f5ef22a1ea8b08f0d9819d38a1fe60bf24c2074a1480b349f7",
+    "ref30": "a18616a9c171f1a2cb317bb700442a02f9e9d63fce46070b51e07770082fbcb6",
+    "ref20": "a751d92514e75ed3f30f1a02c70296aecc5f9413676d91c103265bcd43c22625"
+   }
+  },
+  {
+   "offset_m": [
+    -2.114,
+    0.38
+   ],
+   "ncc": 0.762,
+   "ncc_fine": 0.742,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_197820_2041080",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 197820.0,
+   "y0": 2041080.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "629aa84ce6888393ba4b8ca9cc23bf4933af128736490998816efe794b29b1df",
+    "ref40": "f6ec16d0f4a1e1c865b749fa3ad99397954fc6814cfd60f1c5e5e0bcc8d78f44",
+    "ref30": "db4ce20dbabff6a817bd130e7d8b518f5a6d43a0c99ffc331935697116622ee6",
+    "ref20": "12d20114b03e6818ecd63251d722dbeaa2c6413e4ddb90072bcd5df4b4e61e88"
+   }
+  },
+  {
+   "offset_m": [
+    0.671,
+    1.976
+   ],
+   "ncc": 0.6,
+   "ncc_fine": 0.581,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_197700_2042880",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182745n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 197700.0,
+   "y0": 2042880.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "b91e19066fe085a4b4b5a31cec5272cf6b96714dd1e49bf88c672eaee58ab40b",
+    "ref40": "9abba09bdc2a112c5575b60b621e4019648de501f7a8f15486594badca92a46f",
+    "ref30": "04fe76455898358a8bf1655b6bbf18f717a038818d680d3c1e48dfe1c27c03cd",
+    "ref20": "008ded0d47d3a84f8b556d62600c8579c4a89489b561d9c66aab4dfd378206cf"
+   }
+  },
+  {
+   "offset_m": [
+    -0.031,
+    -0.49
+   ],
+   "ncc": 0.704,
+   "ncc_fine": 0.686,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_199140_2041260",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775100w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 199140.0,
+   "y0": 2041260.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "cfdabb9df6d8e5fb555e89075892933dba144d3799aa8b05bc185ab788edb29f",
+    "ref40": "1fd64d8e5a12f9e67dd83faab8f5382b7d5362394a5dfc72b387a1aff1d51ad6",
+    "ref30": "30d83b0fb58cb803f04331e2bc5b892ab098c09e13d5a93ada0f5d1e199ceb7d",
+    "ref20": "23b4dfe4d2205d4029ead14d93352d7194bdbe376209198462dade915ccbc0ff"
+   }
+  },
+  {
+   "offset_m": [
+    -1.095,
+    -3.164
+   ],
+   "ncc": 0.743,
+   "ncc_fine": 0.726,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_199200_2042280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200233/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775100w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 199200.0,
+   "y0": 2042280.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "6d3ccb5c98de3a50ef9fb59c8d8eb107c506d602d2fffbe4b43d092194541d39",
+    "ref40": "1d9ea6105929b0db24ce938cb4f76debbe9afd4695c4702b35b5c52a7d212931",
+    "ref30": "38bade4b57a96d9de74595c3b798428f1d5822d365a9357f41b0c1dfaae9f361",
+    "ref20": "249cfc020463314f5ff83cdf5884f63213aba14170d2176e2ae1faf25d851e13"
+   }
+  },
+  {
+   "offset_m": [
+    -1.47,
+    0.24
+   ],
+   "ncc": 0.804,
+   "ncc_fine": 0.789,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_203400_2041020",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774845w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 203400.0,
+   "y0": 2041020.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "3aa9f1093df8d12968f067b839aac72b9fde77ba04d881a80116b04566729946",
+    "ref40": "4cf41116544fb8b2bcb3da6e4b4d4e3ee37fd376df6d6ea51baff3e5dcb91cd5",
+    "ref30": "6f6e93eb6b6a172046d6d13f4cad34a64cb54dc5c0e63c0279b00a71c673b963",
+    "ref20": "9e853992fa389d9ab508b516b70bf193142b326d7d3345a28c97ff494e687327"
+   }
+  },
+  {
+   "offset_m": [
+    -4.886,
+    2.473
+   ],
+   "ncc": 0.687,
+   "ncc_fine": 0.665,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202980_2041800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774845w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202980.0,
+   "y0": 2041800.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "8dcf93ed6953557655f5cad7bbeceffdff20b12aef98cad37aabd919db321037",
+    "ref40": "47e8bd923a9b009799e8c9d970930396922a8cb8014bc5d7670d69aa342499d3",
+    "ref30": "6e30f14de6d7c9a612cf3d6309bdf2a7e94cddd1fef6d0c01f4124581a65d305",
+    "ref20": "680eddddefa43310b76e7b4305f0a9d1e473b63abbda9fb4c370044377b26f14"
+   }
+  },
+  {
+   "offset_m": [
+    -0.689,
+    0.731
+   ],
+   "ncc": 0.769,
+   "ncc_fine": 0.769,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202560_2041920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202560.0,
+   "y0": 2041920.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "466640ee6d4c8f2a22ca7a4c3eea2a8f0de6d062bb0957a227d5b49de053c8d7",
+    "ref40": "f4b274fb495653de022ead71b53d2765106b659c9d420c0dc2b790fe2e4824b6",
+    "ref30": "6184ecb1963a1dd2ee821fe6ff0e6cd84ba6fc8f8e064a3b4186a76c4b3a7c7b",
+    "ref20": "fb62a84773decbdb3ac63df48b89a853bd8750091f0f1f02e68f62e8e99b95d7"
+   }
+  },
+  {
+   "offset_m": [
+    -1.058,
+    0.678
+   ],
+   "ncc": 0.801,
+   "ncc_fine": 0.79,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202740_2041920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202740.0,
+   "y0": 2041920.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "00ca019b6866196bcc67614f9576eb24fe13babddcd15af105fdb75aef7f57ea",
+    "ref40": "7ab899690798b563c4805327a0287e8320301905309fd61d4b1ad374e5d5689c",
+    "ref30": "6edc3e2ec21b733ae6ae29c3e41577df1073055e3a00890b8964e6ecef8cfd96",
+    "ref20": "a930c5d34fda9fe1146639f76388ff6243d80160149e5d1acc153bf6a22db7be"
+   }
+  },
+  {
+   "offset_m": [
+    -5.437,
+    -2.135
+   ],
+   "ncc": 0.806,
+   "ncc_fine": 0.796,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202320_2042220",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202320.0,
+   "y0": 2042220.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "bfae73347362688bafb0f0d01783213ae22b423645c910eda2265db9dffc836f",
+    "ref40": "ea93ed024275c67e0a42ae31a738756bc357a7f93284a6ea634950ebbf5a969f",
+    "ref30": "60099d77274af55b489f27aba85ec1e5ab56cf4336cfdb253a6dfce470a633fc",
+    "ref20": "56604b3c78af008b3ad5bb61a0482d81b06520545ea1fdaf109f5c8693173856"
+   }
+  },
+  {
+   "offset_m": [
+    -0.982,
+    0.862
+   ],
+   "ncc": 0.852,
+   "ncc_fine": 0.83,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202140_2042040",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202140.0,
+   "y0": 2042040.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "583c00df27fbc1141cc2ef5802f28e0d7ce8b1c8e0f62ca59ab7e61eeea55cf8",
+    "ref40": "0c99e00b1d1c4d73b656ef1c6f7327528e6c32e67383ef104612323d6a54b04b",
+    "ref30": "2177580059a26f61b44578262efd6ca5dc9a91c0f758b53094163fcf57d48a65",
+    "ref20": "b776cf963a3bb85a8608c14204501dc9d408092fd74c2ab1b8ad86a3f290eba4"
+   }
+  },
+  {
+   "offset_m": [
+    -0.843,
+    0.899
+   ],
+   "ncc": 0.809,
+   "ncc_fine": 0.783,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202620_2041800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202620.0,
+   "y0": 2041800.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "af5bed024cdf659a942a2298089ad7901a79a847fbe6c2d9c661c588d5b8532d",
+    "ref40": "6a8e904ee9b7168b046bce1181f14c591219f4c0a3dd342faa1cb56f8eecac27",
+    "ref30": "0ad159b676e58fe039cf69f79682d492f1ad0398aa37d2ad1cee6692a304d0fe",
+    "ref20": "8741893899b05dfaa3eeea6c6bedad6bcfa51af7a93dd9c3db566394868d3ea0"
+   }
+  },
+  {
+   "offset_m": [
+    -1.432,
+    0.34
+   ],
+   "ncc": 0.836,
+   "ncc_fine": 0.816,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202200_2042160",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202200.0,
+   "y0": 2042160.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "a4980495a544c203f478f8775b40811427d6d42b8817607342fef8c860efd3fe",
+    "ref40": "3ecf5f5fbddfba74e48fc5a099af798f10719c53052a46648812469156d35eab",
+    "ref30": "927802c47c35a559038e244757f771f705d83cdaf87a7a2c654f00ce75166247",
+    "ref20": "a263ccd1f0f6d9487bee44ab1208c99ae03fbf312a328a6635cd5770f0221e89"
+   }
+  },
+  {
+   "offset_m": [
+    -1.475,
+    1.325
+   ],
+   "ncc": 0.77,
+   "ncc_fine": 0.75,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202200_2041920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202200.0,
+   "y0": 2041920.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "cb5cf35c50bbc67372e88bd68bf1b1b6c8e0e2aaf590546efcf76818fd35d78b",
+    "ref40": "6fda6709f46891c7ab8584d9db5240f9930c465bb4658acec480833124b01ecf",
+    "ref30": "0e6104e81afc27c9baf039c0dc49d4cad6a496c3ab4dc35fa9b56de8b033e92a",
+    "ref20": "0deef007f4dcfc459412df370a3926328ef97991bc7bd832048ef88e0b6f3917"
+   }
+  },
+  {
+   "offset_m": [
+    -1.295,
+    2.231
+   ],
+   "ncc": 0.75,
+   "ncc_fine": 0.739,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_202200_2041800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 202200.0,
+   "y0": 2041800.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "77d32d1ceae72e9736cd5186a23534f25776fda9a0193e94977f4d4deb79e66f",
+    "ref40": "f49f8e44c674f167dad6e24426aca6dbac87dcbd00bfa47701dce64f127801be",
+    "ref30": "a94921c1391bd6b24c1807780c4d3e2b4776375c9221291967cb8c055d3ded6f",
+    "ref20": "70c83b3bd82a217bda1a82d189a398c309dec7974af58a6a26681bd93b0ab5d0"
+   }
+  },
+  {
+   "offset_m": [
+    -0.706,
+    0.637
+   ],
+   "ncc": 0.65,
+   "ncc_fine": 0.639,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_201780_2042700",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200322/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 10.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0774930w182745n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 201780.0,
+   "y0": 2042700.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "f17961b55832ca13715600d769cac0dfc049ff531406a9f728cded2a50c71893",
+    "ref40": "05a73fa9413bb5c4082c5695c986f084a80589533a5fa1addf10220a960b1ff5",
+    "ref30": "42666942822c7ab74127cf0d72774aa9f0f69c6b79dab7efe1f3a234ac95bd68",
+    "ref20": "2eb49eda104b361be42d2f49bb4b2ba5a86f5c93de3de7066d14f271c4e41c3a"
+   }
+  },
+  {
+   "offset_m": [
+    -0.179,
+    0.755
+   ],
+   "ncc": 0.612,
+   "ncc_fine": 0.596,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_203880_2029980",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202102/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 9.9,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0774845w182100n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 203880.0,
+   "y0": 2029980.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "0259ac8240d392fc2b09c5fa79e7d5039cf26da15dfdf42a5782531f6332b397",
+    "ref40": "fc055fc3f07d4e151438493e876a13473105082807f29026c09967b0315d13b6",
+    "ref30": "f6d739aa0d9d007fc040f391092baffcab52f2ed67e4991bd224435ebff7a066",
+    "ref20": "2db32dc6f96f265b12d52e568fe23c6427c3562a0b1efee9a622ea25c2fb1a31"
+   }
+  },
+  {
+   "offset_m": [
+    2.284,
+    1.655
+   ],
+   "ncc": 0.736,
+   "ncc_fine": 0.718,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_201720_2030100",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202102/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 9.9,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0774930w182100n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201720.0,
+   "y0": 2030100.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "349abd89a186c36179918fc2a26581e76c2c8d40673c9697649ba1450ff8212b",
+    "ref40": "f5623380e60d94d16be23774507ef4d6691c04ace7d75f504d36a07c908d761d",
+    "ref30": "17bda1fc411fe1ab60a25247035070d9815f7324055f5a8778822c530d253536",
+    "ref20": "18388f75de0792ee1385ecab1b316d92d1854c53dfb51ad326446797ee439335"
+   }
+  },
+  {
+   "offset_m": [
+    1.86,
+    1.182
+   ],
+   "ncc": 0.692,
+   "ncc_fine": 0.676,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_201900_2030880",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202102/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 9.9,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0774930w182100n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201900.0,
+   "y0": 2030880.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "999d23059252b58e864881b726f4d26fd4137073b03a0f467720fed4d78b170b",
+    "ref40": "f7d3a0ab216c37a961b52bfbbfc4fb1c78c75151c1bd5147d450379c4be3854f",
+    "ref30": "9f1dc71f3da77c8a143457e239796e154d17b7d3295ba022b2ee2a668338f870",
+    "ref20": "00614f28f00a48a95412b5207c97139aa7bf80833d82a495564e38df7fdae847"
+   }
+  },
+  {
+   "offset_m": [
+    2.166,
+    1.364
+   ],
+   "ncc": 0.702,
+   "ncc_fine": 0.675,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D0A3500_201900_2030520",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202102/103001011D0A3500",
+   "catalog_id": "103001011D0A3500",
+   "platform": "WV02",
+   "gsd": 0.47,
+   "off_nadir": 9.9,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0774930w182100n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201900.0,
+   "y0": 2030520.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "1f5c6f0254447f142dce3445fa9e5473fc74338bed5049b6a46ea2f799df7e3a",
+    "ref40": "eb928044dfed4fc4543036002f434da1922d172ad856f5357f48f77f5eb5c242",
+    "ref30": "55a7c10d9c8001a1c24947b3a72488af7c7a62f62dad023bb231f68f8df63dc2",
+    "ref20": "10eef4fb13ff104825f582342b787b0ae3927d8d8d38f526c8e17833a4bf913c"
+   }
+  },
+  {
+   "offset_m": [
+    3.047,
+    0.702
+   ],
+   "ncc": 0.739,
+   "ncc_fine": 0.718,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313800_1988280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313800.0,
+   "y0": 1988280.0,
+   "edge_score": 15.0,
+   "sha256": {
+    "input": "70ec9c51cc58ef1c71efdfdc9b22ed31f955766dabdc3ad06e061f8082ac3403",
+    "ref40": "f13e3907bafaf41ad5dc97383c4e8b8acbbe9679868a758a7cb0001d5c346ab1",
+    "ref30": "e95ddc388c9b84d4dc7b3b0d03696146edd28519ef7bacfe91c8db5be77647f2",
+    "ref20": "2246e2159ac77740811688120c60c7e641c1c35e4261befe014045a1f08ed721"
+   }
+  },
+  {
+   "offset_m": [
+    1.762,
+    0.488
+   ],
+   "ncc": 0.672,
+   "ncc_fine": 0.648,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313860_1987740",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313860.0,
+   "y0": 1987740.0,
+   "edge_score": 14.0,
+   "sha256": {
+    "input": "3b668ab9063e1a0b73d90f9452b7c11d8cb0e27bafc3eb1b518518ccb12a526d",
+    "ref40": "471d4b0797903af48441d56948f19054df1c9d66adc93791776723b2ee31c052",
+    "ref30": "dae3bec58adadaaf36732334297aceb5c626000c61cc9b4fb38706838e4adab7",
+    "ref20": "50411f556ae6b5bb8093fa185d029d17a8fd60570c6cb02c16f498a9bf667f66"
+   }
+  },
+  {
+   "offset_m": [
+    3.035,
+    4.419
+   ],
+   "ncc": 0.66,
+   "ncc_fine": 0.642,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_314400_1988280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 314400.0,
+   "y0": 1988280.0,
+   "edge_score": 13.0,
+   "sha256": {
+    "input": "d2ca106c03e5a96b839d8c3146fa6d71da9c276f7a2bbb4a9718e2e66985e2c6",
+    "ref40": "0b608354098577909612d781371d3c1f5e2b439253c81d1fb52ae30bc7ec1941",
+    "ref30": "02bbe2ba5bc64b928f801b0c7c6f796308cc863b3a24260d56e0d19ac1dcc111",
+    "ref20": "874aae2ab33aaeb1985c8f0fe6a51bf432d9bcadd91bbd9bf547c78a555f5a9d"
+   }
+  },
+  {
+   "offset_m": [
+    3.538,
+    0.584
+   ],
+   "ncc": 0.781,
+   "ncc_fine": 0.754,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313620_1987860",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313620.0,
+   "y0": 1987860.0,
+   "edge_score": 13.0,
+   "sha256": {
+    "input": "620a0d8a24fbfa2a6a8f282c154c8000a5b487fb53b890bef62a556fbb3af10e",
+    "ref40": "2fc9cb24c79fee0d4fa2a8ffa2f1e88a108710f43f204a07599b11d79d2582f3",
+    "ref30": "90dcd5ca9a46e3899fa554800f1681d0bae337dd516c17e3fa2a05e18465ed52",
+    "ref20": "3e8132dfe0cd814b9408fad91de8311253f06ae3873d5662c485c50fedbd6e10"
+   }
+  },
+  {
+   "offset_m": [
+    2.533,
+    1.165
+   ],
+   "ncc": 0.691,
+   "ncc_fine": 0.664,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_314340_1988160",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 314340.0,
+   "y0": 1988160.0,
+   "edge_score": 12.0,
+   "sha256": {
+    "input": "7ee1c538bf80f7687768060f4594ce6e55a360741d761e59125a39b1555249f6",
+    "ref40": "0ca7b9ef41311daebd419e35a5266824cb181db6cbe3100035f0edd6d1e1d9c6",
+    "ref30": "59369743e37ba81c8c1bc155ca6aa387b5c2f969953f8ce045f57e2b0aa6e6cf",
+    "ref20": "72b2241bf9b72888a5e21807e68295a06b3005db22c2d5faa3979e775bdd71bf"
+   }
+  },
+  {
+   "offset_m": [
+    2.793,
+    1.062
+   ],
+   "ncc": 0.67,
+   "ncc_fine": 0.646,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_314220_1988100",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 314220.0,
+   "y0": 1988100.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "b71ebf2a3de0ceecf9c8f0691d589a804c01ea643c5588d5fed1ea1183795845",
+    "ref40": "194c179135fb338c3eac766ffdab14da06aaeb781066d414a77d9ff9b6b53323",
+    "ref30": "a5b76defa260adeb7316a22bdc0f63df38c8eccc3dc89c9a2d413abf42421756",
+    "ref20": "005bfc298baf4f8ac54d1fd46dec3fc552d4539f2f58a7d7d5d8cecf4aaebd41"
+   }
+  },
+  {
+   "offset_m": [
+    1.284,
+    0.614
+   ],
+   "ncc": 0.627,
+   "ncc_fine": 0.609,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313740_1987800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313740.0,
+   "y0": 1987800.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "6b7769aebfebf6d9731bc1a32773ce7e368d861859eee4d6be259d34aac3da93",
+    "ref40": "905c77993ae619affa4ed21a76963e8624ccc377a5a0b02c60dcbc949ab55c40",
+    "ref30": "ec0b3db64c3e6bba8a098e993182735f6f79cf3dcdc385413b27f80e652840f3",
+    "ref20": "c1f85c6c7fd553952154ea7122cd644ad89ac4bc6b53fcde800606c22f1dd8f9"
+   }
+  },
+  {
+   "offset_m": [
+    3.125,
+    0.6
+   ],
+   "ncc": 0.703,
+   "ncc_fine": 0.68,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313500_1987920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175830n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313500.0,
+   "y0": 1987920.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "1b308c847c05cc36ac9f05dd3f972185e5150a4f0c951d8c6f60afe3d7657af8",
+    "ref40": "290571d664b57eed8e56d51933ed26d926784a9ad975495feefad20e505c1f13",
+    "ref30": "66c7660b9ae3ae73ca67d97d1be8c996d2a1dcc0de105dff31cf96eabba7bc31",
+    "ref20": "16ed12af631bed208b81faa7519fa57d3d3e455df356016de4311a7fa3d33f26"
+   }
+  },
+  {
+   "offset_m": [
+    3.67,
+    1.388
+   ],
+   "ncc": 0.721,
+   "ncc_fine": 0.705,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313980_1988640",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313980.0,
+   "y0": 1988640.0,
+   "edge_score": 15.0,
+   "sha256": {
+    "input": "43868c4ad0912703921c7c58f400d0acebd66f7b81ebcee92a6396c49ccd47a1",
+    "ref40": "ed6d85ae65e08bcd9d3880e7521c533b3dcb9a72904bc060d332e5e50626c951",
+    "ref30": "0ddccb035a29f31e235f029f71a3a868706fafb49dc1eb74d11106dd3d875f34",
+    "ref20": "e85fe43c798470d83a4335da41da0459618d1be2585920c5bc43b1c7986a9dc1"
+   }
+  },
+  {
+   "offset_m": [
+    1.453,
+    -0.522
+   ],
+   "ncc": 0.691,
+   "ncc_fine": 0.662,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313560_1989420",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313560.0,
+   "y0": 1989420.0,
+   "edge_score": 15.0,
+   "sha256": {
+    "input": "fc261cde524ac930a4b5ca93b852c74c8716bbf4d56f761b1f1111671b14af0b",
+    "ref40": "257de9361c6cbc86682fb55464e0dfe695cd39b37b54f7b3b80f8953a083ed69",
+    "ref30": "85e0f209f78bc49ffb88ab007342724a5ad9f7b2f2e5655d2717fa5eb07c882f",
+    "ref20": "4294403bd78f92261524fadc42a52b1f019e5cbc63c4d656b74c01648dc924d4"
+   }
+  },
+  {
+   "offset_m": [
+    3.668,
+    0.905
+   ],
+   "ncc": 0.667,
+   "ncc_fine": 0.646,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313920_1988460",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313920.0,
+   "y0": 1988460.0,
+   "edge_score": 14.0,
+   "sha256": {
+    "input": "a96f6b1316ef4afe068e4df7bad6cbc4f3940a3626cdefdb98b124b938f78976",
+    "ref40": "9e73f6215b91ec35111ce581ca220adb93ca97dc7b050769b3d84ccca633701c",
+    "ref30": "b881fa4bf3e950549c53bd1998d1b4906a93476667180037e02bccc8b87ef818",
+    "ref20": "fd70d70aca14e6e355e6d8158e31a4630455c6b6c3957a6e628bcfb2ba20fc53"
+   }
+  },
+  {
+   "offset_m": [
+    2.672,
+    1.341
+   ],
+   "ncc": 0.672,
+   "ncc_fine": 0.649,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313440_1988400",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313440.0,
+   "y0": 1988400.0,
+   "edge_score": 14.0,
+   "sha256": {
+    "input": "2e323478843858a650ed36e99ee0258fc51f273e8bfc97e166df275be53bab63",
+    "ref40": "6ffe095459f6f46e1729c2ccfe09557af429ec9b2a87fc01fef4872ebf77f327",
+    "ref30": "14b8c52937fe3a5ea43d1f514cdb14a8b607ed75d7eb162c1205904d47395b6f",
+    "ref20": "c6531d56aa3d834b58bd01c5c39cbedc551704f7b2a45d5824b31994babd05f9"
+   }
+  },
+  {
+   "offset_m": [
+    2.126,
+    -0.032
+   ],
+   "ncc": 0.641,
+   "ncc_fine": 0.618,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313860_1988820",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313860.0,
+   "y0": 1988820.0,
+   "edge_score": 13.0,
+   "sha256": {
+    "input": "386f73fce79ec8a6187670979fea69248acda3745add415341bea47ee2266f00",
+    "ref40": "d4ed1754a94caff9402fc7ddb7798e88d8c0fe051ee983d68ef8f7eea9c80ac0",
+    "ref30": "ff330acf9443a96acf0b57dbfac225be096da51df37e3df61c8e3a4db3e64081",
+    "ref20": "a46cb58b4e9b258537c15f9f0003d5c0d9bc7113d540770fe20d0e9894534f4b"
+   }
+  },
+  {
+   "offset_m": [
+    -0.525,
+    -1.536
+   ],
+   "ncc": 0.61,
+   "ncc_fine": 0.588,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313680_1989240",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313680.0,
+   "y0": 1989240.0,
+   "edge_score": 13.0,
+   "sha256": {
+    "input": "52be2d78d0bffb0b86bf7bd223852e58791ecc8272570f2c592d584aa8f17aee",
+    "ref40": "27c080f6b88c0004ad00fb564e0c780a7a44c8848ec59bed2d8e22a519675683",
+    "ref30": "bd0897a824bf7161b625566db02e9df80604029d7c132ae4981330007ad4999a",
+    "ref20": "56f35f8df812726607457bb47879e470bfbb1c4c52eb3d2c412000ac16367591"
+   }
+  },
+  {
+   "offset_m": [
+    2.376,
+    -0.011
+   ],
+   "ncc": 0.663,
+   "ncc_fine": 0.637,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313440_1989480",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313440.0,
+   "y0": 1989480.0,
+   "edge_score": 13.0,
+   "sha256": {
+    "input": "a7baa12ffac74a223291610ced3b693be57992893eba3b7858410aa1883ff3d3",
+    "ref40": "2f3324652d0c8cd75e572b6d74cfb6929f6308a5c7dc9f4819f49cb17309be1b",
+    "ref30": "2840ee42009ed326bb480e27486815d4c2047ef6b319862d9b2ea607f93f9f6a",
+    "ref20": "a4b392df25de2296f1d5c6982dcfe4fc66507ae961ee077f3bb4b56415ade0fb"
+   }
+  },
+  {
+   "offset_m": [
+    2.627,
+    0.259
+   ],
+   "ncc": 0.693,
+   "ncc_fine": 0.679,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313440_1989300",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313440.0,
+   "y0": 1989300.0,
+   "edge_score": 13.0,
+   "sha256": {
+    "input": "f8bb68cb5523390939984354ebe1ac0b04d0ecb2feca19db66434d444336c80f",
+    "ref40": "baaffb0edda666e66ca496e15501b57fec7946183070aebae28cefcccaa86e07",
+    "ref30": "701e55f9cad989b10108aeb7133045578a955c5f84984e979698e95ac58a157a",
+    "ref20": "be428155590f04a0efdaf2c66b1d16bb5aa61edafe6249bc5ca8e796eace7cde"
+   }
+  },
+  {
+   "offset_m": [
+    3.116,
+    1.226
+   ],
+   "ncc": 0.707,
+   "ncc_fine": 0.687,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D265E00_313560_1988400",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113231030/103001011D265E00",
+   "catalog_id": "103001011D265E00",
+   "platform": "WV02",
+   "gsd": 0.57,
+   "off_nadir": 26.5,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0764545w175915n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1506,
+   "gap_days": 4,
+   "epsg": 32618,
+   "x0": 313560.0,
+   "y0": 1988400.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "cc76f92dc9d5ba15b8347f2ca527320981f90c776b1623a79d5f0924b91349bd",
+    "ref40": "1376a650e4300cd66e0de82245dbe072e1c6f9ed8a4288d23e07c972d824adfa",
+    "ref30": "420a5be8671128525637c5f32a3f2800bd73fd6464d2c5f6a57f1f228cc950cf",
+    "ref20": "440b8df2e8caedd4bf189bbc3d7afe63b3149db903f8c9c36ed5c2710e3b7b8d"
+   }
+  },
+  {
+   "offset_m": [
+    1.155,
+    -8.136
+   ],
+   "ncc": 0.601,
+   "ncc_fine": 0.586,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_189180_2041500",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775700w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 189180.0,
+   "y0": 2041500.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "0d54d96e56702d2e2b7c586710bcc2fb3b80b2df8f09e38cb07a276fe61e9d6a",
+    "ref40": "becb38e922d75fe4a8d4537778b8229473ddfe0518b82f4daa2b9cd28904f1c4",
+    "ref30": "53821153991a262407ed83b738dab9efc8910172f5d7c9eac3ea2c1f0710aa2e",
+    "ref20": "4a1a2836d2ea684dfa37a8293a758695cb7e645b21f273c548df51e411a53b01"
+   }
+  },
+  {
+   "offset_m": [
+    3.076,
+    2.213
+   ],
+   "ncc": 0.647,
+   "ncc_fine": 0.635,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_189000_2041800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775700w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 189000.0,
+   "y0": 2041800.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "f6cd0d23dce65dfea66fd3d3d2483202bb6fd138ac66af35acfa81620c3305da",
+    "ref40": "13394a56a19da59037d7ebdfe304b7b55fa136bddac0bd7d606c7fd33cefd0e1",
+    "ref30": "a950b64bc3b951e5ab1b801006bd543ab0da3ee1c8a59a36d60193d1e7979311",
+    "ref20": "1e53d1577731394291784bdf6fb85c57459707caeaed3f97be76142c4fce431a"
+   }
+  },
+  {
+   "offset_m": [
+    3.014,
+    2.679
+   ],
+   "ncc": 0.607,
+   "ncc_fine": 0.592,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_187860_2041320",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775745w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 187860.0,
+   "y0": 2041320.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "1a30a93512b09f6a4f1b494a260764c4f9e19e5f896c8117d97dbedbbb4d2fc4",
+    "ref40": "b1fec30f866fdd5766ceea5b5a6cf7a4a705155f13e270b22d17da387c0de24f",
+    "ref30": "7b6d7134892574d6e89cade27a58e876d8345475cffebb425ca646d2b339bdba",
+    "ref20": "cfae727e8f579795a30c369d937b8f5c2aa2f7b033c39b268f012d9c2d55a4e7"
+   }
+  },
+  {
+   "offset_m": [
+    6.192,
+    6.738
+   ],
+   "ncc": 0.607,
+   "ncc_fine": 0.594,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_187980_2041920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775745w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 187980.0,
+   "y0": 2041920.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "df8856e779627ed00b3821cfe80bd6082e39057865ebd02e74b3a643c34294a0",
+    "ref40": "feda012e8b3dc60dcf9b372e80494c6ca9c6da837c83c6c76d386f5d579954db",
+    "ref30": "356d9fe037a0774c922465590488ffcdb9a8e3a3a1b418aafc0c10b2b79dd8fb",
+    "ref20": "c45b5a7bc4f1499824cd3bd1529b7e8d4b0dc7bf975ccda1af48457c341e0d8d"
+   }
+  },
+  {
+   "offset_m": [
+    2.111,
+    0.477
+   ],
+   "ncc": 0.717,
+   "ncc_fine": 0.692,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_187740_2041260",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775745w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 187740.0,
+   "y0": 2041260.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "ea6dcf3abfd3d2a7519fbfe22482efeb48e77734a88347cb18264431b6fe787f",
+    "ref40": "e7ffef26a3a66d67b23f30f281029fecca60b3ec5a3543e453c1320d080baa8f",
+    "ref30": "ea71fb944b5f69cf88f0866c122fd001e4dbbc3dd24b16add36b9deebd249836",
+    "ref20": "5dab13cd99ce3f6d112f9d4991bba6227a64cb0c6a386a83955c97949ac4f956"
+   }
+  },
+  {
+   "offset_m": [
+    3.89,
+    -1.572
+   ],
+   "ncc": 0.713,
+   "ncc_fine": 0.692,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_188100_2041380",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775745w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 188100.0,
+   "y0": 2041380.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "8cb6bc0d1334956766d53ae23c3fc378c710dc6dff307e21a8589ecc87b401a3",
+    "ref40": "53e9cc6149eed8270eea77d27a7188dd1153d755d6987965a90d5245784ed8d7",
+    "ref30": "972a5eb4b6696a8c3c76b82f320a4389f722eed6e1218402f5e6c24d69eea0e9",
+    "ref20": "3665344bd51d3ce17213eb518d6f5f9886dcdb75a6b4a86036e49d3368a0d83e"
+   }
+  },
+  {
+   "offset_m": [
+    0.019,
+    3.328
+   ],
+   "ncc": 0.714,
+   "ncc_fine": 0.695,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_186900_2041620",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775830w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 186900.0,
+   "y0": 2041620.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "a89dec3822df4dd8e2c16462272643ef21c885e39ee58b48df0d26534802875e",
+    "ref40": "edc210c370adcee9dfed3be3a78904437d8817e5a459bdab04f8a24bd3f64697",
+    "ref30": "2ae2efce678a038434149de269eb331d29d7cba4e95181caa33047c8b338838e",
+    "ref20": "b0fb4a7ecf1dcb78ca45d9e067a7c3ee4ef853b13cdf6e8c4c21045efc7e40bc"
+   }
+  },
+  {
+   "offset_m": [
+    2.362,
+    0.859
+   ],
+   "ncc": 0.617,
+   "ncc_fine": 0.6,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_186900_2041260",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775830w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 186900.0,
+   "y0": 2041260.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "b9cdbb3d269c40f76cfa6337016e67b0a87e9796dcb3513437491d98abae1d0b",
+    "ref40": "d2f2e8724f7921835cb716983ba9f9ebe201e3446514b5f526bf83359807c36a",
+    "ref30": "ab2d1f692926d248d21b1cbbdcd1163e8f3001539ae6342be1f1c9ed0f6db2bf",
+    "ref20": "58834c04220eda639f0632d24d12c49f3f4c53564c48bcb405af88c37bc41881"
+   }
+  },
+  {
+   "offset_m": [
+    1.984,
+    0.179
+   ],
+   "ncc": 0.622,
+   "ncc_fine": 0.604,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_186960_2041380",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775830w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 186960.0,
+   "y0": 2041380.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "522a2ffc5b7956780c79a58c445194f7acd2cb702d38f3adc44dfb03e57cf064",
+    "ref40": "1ee3e706cc65ce648ccc509ee374e58d1451e50258995adef8b3cb1fecf97ddc",
+    "ref30": "f502f229961bbc38a5da50c08d1fc204cf3137bcc95fcc3b540280199960c2bd",
+    "ref20": "71f5f431d74609f57b16fe810435445a44bbf57deeda93387d433fed257e7296"
+   }
+  },
+  {
+   "offset_m": [
+    1.458,
+    4.876
+   ],
+   "ncc": 0.764,
+   "ncc_fine": 0.743,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_186780_2041620",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775830w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 186780.0,
+   "y0": 2041620.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "2722727e19007528061cf443f05ee22b6097bcdba66d36d4f2914614bedf3525",
+    "ref40": "8719f8e1177a202ad05fd365b4225c29e764bff02e57fc477413d9a06b7469bb",
+    "ref30": "95467c04aed65a285c08ed2ab10baa264d944e0173c9d3c1f55608360684b70c",
+    "ref20": "5091ca171d758e5cbf5013efeb48341b282a5ff26b10de3577043c4df0e49eac"
+   }
+  },
+  {
+   "offset_m": [
+    2.963,
+    -1.523
+   ],
+   "ncc": 0.653,
+   "ncc_fine": 0.641,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_186720_2041860",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775830w182700n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 186720.0,
+   "y0": 2041860.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "4716ccb5fc105a710fda0f221ae200bdfff3cbb6d569cf09297870e08108f187",
+    "ref40": "0a1084497262b51e3757f10140681621445112b4955ba42985f4d484cd82c34c",
+    "ref30": "bc6bc3bee9dbd5943d25f3133ff81bc8369428ca18a78b65514a2ad6834b7b73",
+    "ref20": "95f90e17efbdf002e019fe23a5d55e76667ec2f2712836770d47a2f567e8a675"
+   }
+  },
+  {
+   "offset_m": [
+    4.076,
+    -5.586
+   ],
+   "ncc": 0.601,
+   "ncc_fine": 0.588,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_189420_2041560",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200223/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 13.8,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251106b_RGB/20251106bC0775700w182700n.tif",
+   "aerial_date": "2025-11-06",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 6,
+   "epsg": 32618,
+   "x0": 189420.0,
+   "y0": 2041560.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "839852ed55e3c0106a46736969a5c5b64822a0b0cb2df83fb2208d95d55c9838",
+    "ref40": "0db6bb8aad33329e7d8f7a7e52a6bffd2d63d76c0ccc0d302819aa30981568ec",
+    "ref30": "062fae83c2faef52dca2e27e89135df4c1cd06a331f0a236e3e2272e4ad2409a",
+    "ref20": "60a091ea9b4501c8c61d5699fb7f359096f02a1b73201bb0b4614f8eea4a6fad"
+   }
+  },
+  {
+   "offset_m": [
+    1.885,
+    0.215
+   ],
+   "ncc": 0.608,
+   "ncc_fine": 0.596,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_194820_2045280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113200230/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 14.1,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251106b_RGB/20251106bC0775400w182915n.tif",
+   "aerial_date": "2025-11-06",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 6,
+   "epsg": 32618,
+   "x0": 194820.0,
+   "y0": 2045280.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "dead4eb7ecd01c604f7205fd53eab549a58d465f9d78517a66b6ba74809bea8e",
+    "ref40": "c378f821580936c3e61dedf4a189cb5140cb0e89ba206d3120ae3b15b5dddead",
+    "ref30": "3413eefdf74129056b8c56637bb4a5ad0cf76d64d9199f1878361658b916bd07",
+    "ref20": "20171bb20e6e86573b2c09b4d4daa6c0fdb5b18b9fbe5a3ea90fc8c8f4aaacfc"
+   }
+  },
+  {
+   "offset_m": [
+    2.013,
+    0.981
+   ],
+   "ncc": 0.69,
+   "ncc_fine": 0.645,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_198240_2033700",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202013/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 14.3,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775145w182230n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 198240.0,
+   "y0": 2033700.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "f01a2d793af3b10c01ac4b770ccdab2eef61b9d25cffa760de1f324f66868d80",
+    "ref40": "1cbef716ef9e62463123de7f7b28560a52266f843dac7fc2e8ee64f39ac9b985",
+    "ref30": "608f2ceb82f2a989c662cdfa281ef22d69aa59f3d1242a6920c570c4db65cc1d",
+    "ref20": "6ebc6a6bd0721dc53373967dd035e3ebeadbe76744a0662ed2b26e841504b9b9"
+   }
+  },
+  {
+   "offset_m": [
+    2.434,
+    -0.266
+   ],
+   "ncc": 0.676,
+   "ncc_fine": 0.62,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1D843000_194940_2033760",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202013/103001011D843000",
+   "catalog_id": "103001011D843000",
+   "platform": "WV02",
+   "gsd": 0.49,
+   "off_nadir": 14.3,
+   "satellite_date": "2025-10-31",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105a_RGB/20251105aC0775315w182230n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 5,
+   "epsg": 32618,
+   "x0": 194940.0,
+   "y0": 2033760.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "51296f5b5997f93574c6f551c75d7385498a38a5998b7f8c022436dc07951d21",
+    "ref40": "b49663e7a68d1d0a81746e5931e7e92e365e636d73c0b6554b592d4b74d4a9a4",
+    "ref30": "2782f227a6ee0654331f5b08d90381b7b023ee97e01172df3491e8eb1b0c2384",
+    "ref20": "0508468e976f6f618f2f7631589d9e73aabe44716672ae4cd36b659fccb0e92a"
+   }
+  },
+  {
+   "offset_m": [
+    1.003,
+    0.553
+   ],
+   "ncc": 0.734,
+   "ncc_fine": 0.719,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802920_2021520",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104b_RGB/20251104bC0780815w181545n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 802920.0,
+   "y0": 2021520.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "bab9c48d37b0e390b79f20408ba68bb14b9d43c0fe7736bf1c8b494e0615bee8",
+    "ref40": "8f75bcb0695823543ff36af72d41073c7b6a7cc7634f68b7d490e0341788bdfb",
+    "ref30": "9daac8440133985f8bc8510d32fbd9814ce365c50b05043d44a691388c4012af",
+    "ref20": "c4a95546711476ada605120143aa24cdcfb04faa5ec72c838e41e440db6fd7e3"
+   }
+  },
+  {
+   "offset_m": [
+    0.826,
+    0.911
+   ],
+   "ncc": 0.632,
+   "ncc_fine": 0.616,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802920_2021820",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104b_RGB/20251104bC0780815w181630n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 1,
+   "epsg": 32617,
+   "x0": 802920.0,
+   "y0": 2021820.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "059a271c4cf0298ef0b0dd0d261c50370e5e6f429195359950ff69c5349f82f6",
+    "ref40": "9bb4abd8f1e3e8944042f14b7801ca87ae38b3f8a219df7c366fd2f9c8821886",
+    "ref30": "a888693abd2ac4cc720aa9444205c823a44d78611d1762070a2fa3b22706f8b6",
+    "ref20": "9896fdf57ace549e1f9aa86591e9e49d0ce340115b58fd77f65eb86fcb729ea3"
+   }
+  },
+  {
+   "offset_m": [
+    1.153,
+    0.056
+   ],
+   "ncc": 0.825,
+   "ncc_fine": 0.802,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803100_2020860",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803100.0,
+   "y0": 2020860.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "8026b0d8bf81d5bf6701900beb37984a63babded86f26d1608e3edd9e4e7c445",
+    "ref40": "54e2758e6a646fc788fda990ee809f7abd8d1b3eb35ccd614b5e1ee5b772017d",
+    "ref30": "d2b6f9a32d7cd784aee81e577b8842beb8e49c04b85794f594afaf35e6647f81",
+    "ref20": "d84ee13979c0ea4f5f05fda8c54564b50f9e0827faf003732272d2932252745c"
+   }
+  },
+  {
+   "offset_m": [
+    1.061,
+    1.658
+   ],
+   "ncc": 0.713,
+   "ncc_fine": 0.685,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802920_2021280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802920.0,
+   "y0": 2021280.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "e650b8dab87d06ddb9dcd46d8e0889c6760bb05d011d3e8ad9f5ec48595314bc",
+    "ref40": "01be1b4867a45f3a7dc921870f97fa8d8e0a058f1d2e93bdd323926348e60b8a",
+    "ref30": "216bc7183924d35c73c5aba088cdd42b172848846c585bd1c8b3f728f7618f9c",
+    "ref20": "3fe8aa35e747cdd52cd32fd567eda1a5e6f3904ea0f1a6ae1b5580b5e77d9869"
+   }
+  },
+  {
+   "offset_m": [
+    1.116,
+    0.944
+   ],
+   "ncc": 0.737,
+   "ncc_fine": 0.701,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803160_2021100",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803160.0,
+   "y0": 2021100.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "e0be08c75ffc53637127ed4fa8537b79b37c27486097bd0bf3cba7b2893a7588",
+    "ref40": "03e3e473e6dd9f00968b82a419a85fcc89b443e80396ffc5f808fe25c346a433",
+    "ref30": "c9a577c130de61217dc8599fde03bca2996dbadda524ed56d8fd077658062e28",
+    "ref20": "a61212c1d9a483b4ff930fbe121bb34cb1836316d587e731ee33d453cdf3d985"
+   }
+  },
+  {
+   "offset_m": [
+    0.886,
+    1.466
+   ],
+   "ncc": 0.82,
+   "ncc_fine": 0.788,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802920_2021100",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802920.0,
+   "y0": 2021100.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "11272cd7f3d27d2f5d126689bb8eccddf80e39e0d42d547905f8534a328c97e1",
+    "ref40": "4c61f0298731d72cd0cc36a82b93b85d11294b935f2fda20054f6a95a5fa3175",
+    "ref30": "aa5f5aba77f75d7d83893a50c60d9564d84bc9262de120f7c95f8b0e64f83a53",
+    "ref20": "195c2fe1f6ccd4790c5c8c11014b3443aafc74239a2c51f1073d05c6471ed253"
+   }
+  },
+  {
+   "offset_m": [
+    1.098,
+    1.049
+   ],
+   "ncc": 0.798,
+   "ncc_fine": 0.779,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802920_2020920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802920.0,
+   "y0": 2020920.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "64cdc966c0e79f25c0c70dc6e5bbb114e6eed8ac981a621009a73dc70f218665",
+    "ref40": "4116378e2a07399479673a08aaf668b72933f599de6dccb2bb224995fc27cca9",
+    "ref30": "c7a4350704d8704d96c81c6d182a33b796db2c5af983018753dd16580df53c3d",
+    "ref20": "b9d0f05f7abae6d588f6d37cb1758481d02c3b5b3f12218e1752e53f70d7e65b"
+   }
+  },
+  {
+   "offset_m": [
+    0.7,
+    1.588
+   ],
+   "ncc": 0.841,
+   "ncc_fine": 0.817,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803040_2021220",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803040.0,
+   "y0": 2021220.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "2cb57228bfda376b495cde2fd976686407799d0dcee5dd7d42bafa987f90243f",
+    "ref40": "8eaad1494119fc631d30c3008a7ed430a1e94bfc6eb6ff68c9941f91cd2136bc",
+    "ref30": "5898167245c1a25f40b87aa4cf91c254a170c7d267504054b89a4a5474adcb9c",
+    "ref20": "b6763afa480bb2d5f9d02c03f13cc1d45f67fc874fffe131beca0e4e4cd13912"
+   }
+  },
+  {
+   "offset_m": [
+    0.881,
+    0.283
+   ],
+   "ncc": 0.767,
+   "ncc_fine": 0.748,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802980_2020800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802980.0,
+   "y0": 2020800.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "960a41aba1f3c2272996f87252110791089e8b2587bb04e124464211a9c4de88",
+    "ref40": "32e8ce3deae938986150b0e5d15df4e8e9e8d210d5834f5aef4a545339927e44",
+    "ref30": "4349ca4327482b03011a00038703a4ac65e1bb4cba0ce8f0739dfd1616ad0ab3",
+    "ref20": "4952148b80678b14f0a13844562aa6a6795949a7ee6231eff41ba075109f70c4"
+   }
+  },
+  {
+   "offset_m": [
+    0.947,
+    1.497
+   ],
+   "ncc": 0.733,
+   "ncc_fine": 0.696,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802800_2021280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802800.0,
+   "y0": 2021280.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "1512b5505ce641db44ffd8f08fe1dbb3c6260aa1fd92decb02096af8b5076051",
+    "ref40": "7a1e2482d9d6690610a0ea6459e733405ad2a631927ff0b2f318bb5ab279d18b",
+    "ref30": "5efaa629700c4984ee7698f388cccb234bf507a07b152c61f328036a3b340d3d",
+    "ref20": "949ccff61cb6b0121b79e8153e210ba0976b8b3b158390d1b2fb4a97c8baf74b"
+   }
+  },
+  {
+   "offset_m": [
+    0.654,
+    1.506
+   ],
+   "ncc": 0.824,
+   "ncc_fine": 0.795,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802800_2020920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802800.0,
+   "y0": 2020920.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "ee39ad52b6021a8545df865b7cabd6050adc16f5a3413ca4072ee4a074cc36d8",
+    "ref40": "3fd56ad41192cd2f42bb2a89fd8592bbb7093b10b1f8e52e379e9b8fae00b0e1",
+    "ref30": "1607f87eca27e14faa470ddbb2cf3642397c4ec611b69af530100e3d9c0b31b8",
+    "ref20": "5bcc56e098864ea43174665e99c4800e5431ae593e9e7ff98eeb31a31efad47f"
+   }
+  },
+  {
+   "offset_m": [
+    0.82,
+    1.586
+   ],
+   "ncc": 0.8,
+   "ncc_fine": 0.776,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802740_2021160",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313122/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.8,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181545n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802740.0,
+   "y0": 2021160.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "5ffa11e14c8267cfc81e7701369742b69aa3ed51966cb921d0bc111059fd0040",
+    "ref40": "c442bb651d8f6711314b545b1f0019b584c63e31d1eb663f5976108fb11789f3",
+    "ref30": "82f83574ee38721dd8b61dcc3027cbe30cfccaa995d503469efaac168966c8cc",
+    "ref20": "7f0fb284f1ec62589d390542afea1970aa1010bbdcd6d3e4290ea43ce476de59"
+   }
+  },
+  {
+   "offset_m": [
+    1.173,
+    0.124
+   ],
+   "ncc": 0.725,
+   "ncc_fine": 0.707,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803820_2017080",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181330n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803820.0,
+   "y0": 2017080.0,
+   "edge_score": 12.0,
+   "sha256": {
+    "input": "8add72fcc49e7373f29d994c2ef52dba368ff109d8afe684d44e81cd340ecbd4",
+    "ref40": "d6a67df61a688d0383eaae0c21941bd6aa6e12e53d441e80895bb650d4a9c1cd",
+    "ref30": "f51139b9354e956670824af2a56990672100cd0a28fe50d9a6166ab3f00326bd",
+    "ref20": "db8b92c6507d91a271525d6dbeb9c76e3e7aad4c58b8b494800b48191bf9fd46"
+   }
+  },
+  {
+   "offset_m": [
+    0.928,
+    1.389
+   ],
+   "ncc": 0.667,
+   "ncc_fine": 0.627,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803820_2017560",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181415n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803820.0,
+   "y0": 2017560.0,
+   "edge_score": 14.0,
+   "sha256": {
+    "input": "bb2e643265ac13b416c07176a037ede6dcdd8b8c3434eca5534848d097116413",
+    "ref40": "1dbd523f60cd74ec81e9268029c907550c34e0193f1f93a631d0959b89d99533",
+    "ref30": "f942f12bf2fef9e257aaaa4007548f1c9678e629d0bc04678ed5266fac226588",
+    "ref20": "508c75bce8752de65bac848132232faff30f091e50f989abbec0e85c1016194d"
+   }
+  },
+  {
+   "offset_m": [
+    1.238,
+    -0.166
+   ],
+   "ncc": 0.626,
+   "ncc_fine": 0.6,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803880_2018160",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181415n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803880.0,
+   "y0": 2018160.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "7fb68beb543f2a1cf267505500f1c1a90fd20bcbd0aa46cd139678fafb2f4930",
+    "ref40": "e7e657f1d451b29ff6c400f800bff117a7238468cb8478babcfb46a6a1632a7d",
+    "ref30": "e9a84806710a7f8fe9591f06113e50c14a4871d42b015389e785e6ec08f369c0",
+    "ref20": "a4748266bc5a2efce87b30d4260a088d75d3d900284da92a8cd7bc79af111e99"
+   }
+  },
+  {
+   "offset_m": [
+    0.894,
+    0.853
+   ],
+   "ncc": 0.804,
+   "ncc_fine": 0.768,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803520_2018640",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181415n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803520.0,
+   "y0": 2018640.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "8a4cbb019a8e851bafbf6e2ab88d5b26c616a93b5286a3ddfdead8e0c0b791ad",
+    "ref40": "d6de534b73929178ebfe2c64e1550a76fcadd4355f7425ff07d00307904f51e0",
+    "ref30": "c039f0321f353b67de6cd81488b3f2bfd84d9533bdfa1b6cafc7c5e77e09f084",
+    "ref20": "a74ac1c570183d7094f78aeaebd0e85e324a13c6128accf2816e33605dc5cf63"
+   }
+  },
+  {
+   "offset_m": [
+    0.727,
+    1.018
+   ],
+   "ncc": 0.627,
+   "ncc_fine": 0.604,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803520_2018280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181415n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803520.0,
+   "y0": 2018280.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "64eef67ac6fb5fb9fbe8c2c1841c72faff34450170ff1499a74d1c1e4b2bfb8b",
+    "ref40": "614efbf6e3179dd60398bae2cf781469c6e2662b1c3c7b9183f5e4bcba76c3c7",
+    "ref30": "6b97f8c20f41f9cbe57471ae2b918578f8efdecc3817d32fe57cd026bb0b95b1",
+    "ref20": "9330c7a08569cf32629549c0dc7f207f939fe42914d10c36d7fd93c0516211bc"
+   }
+  },
+  {
+   "offset_m": [
+    1.208,
+    -0.188
+   ],
+   "ncc": 0.704,
+   "ncc_fine": 0.686,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802860_2018220",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181415n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802860.0,
+   "y0": 2018220.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "4b5189f16c954f66b48d4ed8450a305853eb3da3dff4966d5df2b77e6cafd7a8",
+    "ref40": "6fcdd6d63063d2b6c1a2611162badfecd94b7bf1f319585bde94e2f0c65fc273",
+    "ref30": "5dbfe7b9889a98645cffadf5e8c9a4aaf6375025cc6059307544789192fb8197",
+    "ref20": "86286021102dca9d73651ad97268545fa6d7670ace6d51152463b1ef4fe3d4a1"
+   }
+  },
+  {
+   "offset_m": [
+    0.961,
+    -0.213
+   ],
+   "ncc": 0.62,
+   "ncc_fine": 0.593,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803400_2018940",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803400.0,
+   "y0": 2018940.0,
+   "edge_score": 10.0,
+   "sha256": {
+    "input": "64d350009a364afffe57b8559fbfc69adde4d1c107d6401437573fc5901b30f7",
+    "ref40": "e124b9f9846c69b389c3daabe58c44efe01fb69f5949d54feb5d85cb59249cf6",
+    "ref30": "b7e375f7e8f6204de150c7aca4684058535e1ff44bd66258f1218a68017a57a1",
+    "ref20": "14996f2d32a187cf2c85ee0fb09dbc2247a52e465c4b26186bd28ab01c087c5a"
+   }
+  },
+  {
+   "offset_m": [
+    1.672,
+    -1.676
+   ],
+   "ncc": 0.611,
+   "ncc_fine": 0.59,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802740_2019000",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802740.0,
+   "y0": 2019000.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "0a98530616965774a76c590117149b4b033f049b3e4044c1a8d98aa9b02cfe9b",
+    "ref40": "edce12f2e57a5c3b8026e058f22e442fd3fb7f230c4577edfa58fdeeaf251f03",
+    "ref30": "0962cfe151897fae3d6a636c2a967aa797c85e984f0e6e4436b28a55f57bd9c2",
+    "ref20": "def05a8255ad6a860fa594a51255ff29af898865defb157f347b4bc8d9f6d7ec"
+   }
+  },
+  {
+   "offset_m": [
+    0.693,
+    1.468
+   ],
+   "ncc": 0.794,
+   "ncc_fine": 0.774,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802860_2019660",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802860.0,
+   "y0": 2019660.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "03f743dbe804294e0a4e0fc11a56898a34a70af0a200095ac1a51a20be24f5ae",
+    "ref40": "0df488fe51d77a9718f06e1c7975dbf894883dc68559cf78c7b8b9f1c2f34481",
+    "ref30": "f3e16fa384f1ecf1a019312478f4d08df6dcd899ac322440e5012a7388e121c7",
+    "ref20": "9e5d8dc79b87da779f514671797c05f19f2001ff32cd765277bbc59bb1085600"
+   }
+  },
+  {
+   "offset_m": [
+    1.593,
+    1.121
+   ],
+   "ncc": 0.772,
+   "ncc_fine": 0.754,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803040_2019840",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803040.0,
+   "y0": 2019840.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "8539d214152b52a6e27e482e5e560d8c4aaf0767d5e72a493ec2235f174557fc",
+    "ref40": "2d8516dff9a68f96012fb185b3ceda0c6aba211efd6a4c6acfabbedf8985b7a4",
+    "ref30": "e8ab61bcaa82d6270201268a07cd249aeafa7947c240646343999d18e464c373",
+    "ref20": "2d2cbcda67a3a45c098f53ab1644b60403a9a40921ba1a9d8a973b50438cce59"
+   }
+  },
+  {
+   "offset_m": [
+    0.961,
+    -0.187
+   ],
+   "ncc": 0.755,
+   "ncc_fine": 0.738,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802980_2019000",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802980.0,
+   "y0": 2019000.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "bbee192a96173e73c16574ed41be040346d09783447c21a48ce43f102c5e23ff",
+    "ref40": "35a0452912f4af99017dfde4a8d4ff2bb073454ebe662aec8f51fb72397ce0cc",
+    "ref30": "daa5134ed4d3b908fec433f8ca86ce18c75378774c372df4ea2a50d1be5218f9",
+    "ref20": "6aed691e41264e9939c8e3ef596c6f2887813f6cadc6d110cd3acd5f6ca64acf"
+   }
+  },
+  {
+   "offset_m": [
+    0.867,
+    0.121
+   ],
+   "ncc": 0.657,
+   "ncc_fine": 0.636,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_802860_2019180",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 802860.0,
+   "y0": 2019180.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "d4f00a9eedcac8bef99051b9178f95e397030b55b4e0ef37a43948848327b599",
+    "ref40": "0dafa1ccc7a75ead0e357a3c205fea0e60a2d58e7de1e38cac9d72be0fa42fa6",
+    "ref30": "f67eecdff8efd1391c720b0a97df1f57871ab89e2206e3e84087fba55d7ef035",
+    "ref20": "1d41ddb6ecb354ff483a9381749f6a3d9e199dec1623e5e6e870d033087c62fb"
+   }
+  },
+  {
+   "offset_m": [
+    0.964,
+    0.176
+   ],
+   "ncc": 0.684,
+   "ncc_fine": 0.664,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1DB01B00_803100_2019480",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "17/122002313300/103001011DB01B00",
+   "catalog_id": "103001011DB01B00",
+   "platform": "WV02",
+   "gsd": 0.51,
+   "off_nadir": 19.7,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251101a_RGB/20251101aC0780815w181500n.tif",
+   "aerial_date": "2025-11-01",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 2,
+   "epsg": 32617,
+   "x0": 803100.0,
+   "y0": 2019480.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "80607b970050881dc40e8aabcb3f349622478dcda5a096bcf2487dbd4f8ed6a2",
+    "ref40": "91e5cd45cdddf2114d7b7b9b83d3684a6a7aca8f39be1b44a68bbd4e23be473e",
+    "ref30": "82a755e16984c17741ba1c2fbc8d2646fad24eacf3946888f32062cbb34e4b64",
+    "ref20": "14ef40b7d78b379cad4ebb23313dc5264cb0f5f1bfd71f4545f52b3da23ada88"
+   }
+  },
+  {
+   "offset_m": [
+    -0.028,
+    0.818
+   ],
+   "ncc": 0.771,
+   "ncc_fine": 0.743,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_187620_2026440",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202021/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775745w181845n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 187620.0,
+   "y0": 2026440.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "ff508b49d7622732e72c3da6bf3278d77a487ef65bc40a932a2aa6992ba87c7d",
+    "ref40": "959e8e8dd17444f971da2afcb9604cdcab98548ba0fbd058dd71ad3d2d087f88",
+    "ref30": "f206b842c6f3cb3cf08b3d004740494a3eb425dedbef3ee4fe3466852b39489c",
+    "ref20": "518eafe2d461b662da0602c16ab44233725c3ea5ade3abd9694151ed4a628290"
+   }
+  },
+  {
+   "offset_m": [
+    0.585,
+    0.827
+   ],
+   "ncc": 0.62,
+   "ncc_fine": 0.607,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_187860_2026140",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202021/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775745w181845n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 187860.0,
+   "y0": 2026140.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "171d29d1e2c89ef4ef5c8b60439da7c2999fe2c49e62c79f35e8e9587828534e",
+    "ref40": "ee87ccb157b3e91b8e716347917e1e048b4c6078cc51f149a0ab809ec5028b5a",
+    "ref30": "815f1c5a62795aaab594889cffd1c726b186131818a7a581726c66e359bfafb0",
+    "ref20": "ca53490f4aab3d4f69c2619686da8fbc2f525268a96979b8d7ac37479e3e524d"
+   }
+  },
+  {
+   "offset_m": [
+    1.255,
+    1.054
+   ],
+   "ncc": 0.613,
+   "ncc_fine": 0.594,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_187740_2026500",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202021/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.3,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775745w181845n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 187740.0,
+   "y0": 2026500.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "6e833244b7f48cd230945edc12ceebe2f32c93d7eedf8ff64273e839ea8bff75",
+    "ref40": "2325fb3b9fd3d47b1f9e752606581a9113d652bce3a6096ef6877346e5e22bc6",
+    "ref30": "6b71a4e5f75b8801df60c71690ff078f0e52bc991ec2654486f45f6f0691c09d",
+    "ref20": "ec6558373ce99cc555a2c57341a56b9537baf836b58a57db0d46593d988c610a"
+   }
+  },
+  {
+   "offset_m": [
+    -0.036,
+    1.144
+   ],
+   "ncc": 0.645,
+   "ncc_fine": 0.628,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_189240_2024460",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202023/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.2,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775700w181715n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 189240.0,
+   "y0": 2024460.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "30b9458be0e4f04971915fa1def9833534010b5439b8ab3f9b85cb9c198b56e4",
+    "ref40": "caf78d5d8a4c5550ddfaf325b243bee31287050ccabfc0440253771547932d4a",
+    "ref30": "40f37976b78afbcc23bd6805135dcf73dd18355887a90eefdc131e7c01eb4348",
+    "ref20": "c1f051176de7f7540e79be7b11111165b1ddcdec588ec0515f1bbcc71fdc9a14"
+   }
+  },
+  {
+   "offset_m": [
+    -1.871,
+    -1.378
+   ],
+   "ncc": 0.671,
+   "ncc_fine": 0.626,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_188340_2023260",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202023/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.2,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775700w181715n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 188340.0,
+   "y0": 2023260.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "9acd76c62c9f8394e351351f0d9edb7ecbc3fb5d4ef5bea2548b7eeb32efaa43",
+    "ref40": "77b176966db9fd03ebe3320a0784ad2c34658ec196add6778906de1e64770325",
+    "ref30": "8ceab7d2d7b4fa962f63a24eb1f12bf0eb166fd72f5a638531219880e89f14ba",
+    "ref20": "33239f9ae2f3c4b2c8c927c530a838214a84d41e2533663945f6238d525c64f3"
+   }
+  },
+  {
+   "offset_m": [
+    -1.171,
+    1.327
+   ],
+   "ncc": 0.638,
+   "ncc_fine": 0.603,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_187200_2021700",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202023/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.2,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775745w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 187200.0,
+   "y0": 2021700.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "6a114691ddbad1bf1a502f9090f57f4cdf274e7a896f03857b6d4add55e961b9",
+    "ref40": "cbeffbc089c7ea5f30a5fbe281460a5339564f8b9a89a62c8939bd5e77fcaac2",
+    "ref30": "06d62f50b866c2c854e8dabf1ae6da794a7f9ebe1aa928262fb4f3dcf70a0779",
+    "ref20": "decedb447b2e4826d3cb0e1edab01432a9e44c2d082be0a4a49da8b4ab7ddbb9"
+   }
+  },
+  {
+   "offset_m": [
+    -1.702,
+    2.085
+   ],
+   "ncc": 0.699,
+   "ncc_fine": 0.676,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193260_2027040",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202030/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.1,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251031a_RGB/20251031aC0775445w181845n.tif",
+   "aerial_date": "2025-10-31",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 3,
+   "epsg": 32618,
+   "x0": 193260.0,
+   "y0": 2027040.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "985b10893d59d0e17652d627b2172feef94498038971cf17689a699aa7879eb1",
+    "ref40": "6c659d883ff65e570df552a3cd599487564015ef8b2a24fcc007e1a54955ba4a",
+    "ref30": "981800e3cc69b3e21dc35aeb7107f269cd429ef817e52b204268e1c8f5ecfe2c",
+    "ref20": "bd2d22085f468560d659dab1c93bf423e445f961d2cec8c5c02222797d30416e"
+   }
+  },
+  {
+   "offset_m": [
+    1.132,
+    0.541
+   ],
+   "ncc": 0.671,
+   "ncc_fine": 0.638,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_194100_2021040",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775400w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 194100.0,
+   "y0": 2021040.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "ed9076f45b60b9ee49c1e4ee0fa9c56a8262306d6924efeba085f2a542ebf5b2",
+    "ref40": "0409901b64ba8497b36eb6db8a3d31c9a6c37e1ed665713640467e8d543b752c",
+    "ref30": "daef884bf25ec32d902b12459727377d691efe6a142b629d1bfa255d6823c571",
+    "ref20": "65eb2845994115875695b0c3f9d2ffa0d29e8e3b6cc4075033e0eefc641eda1c"
+   }
+  },
+  {
+   "offset_m": [
+    -0.104,
+    0.264
+   ],
+   "ncc": 0.679,
+   "ncc_fine": 0.661,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193560_2020680",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775400w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 193560.0,
+   "y0": 2020680.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "aa56b44e9b1a281d7293479a9ad697c8d85b4465fc158dda6cece5ec1c74bafb",
+    "ref40": "decc3e088fa43d82b3951c83afc930aa75c046e2431023a325502b6c82893db4",
+    "ref30": "4f396cf1efade4a3a58a9f502437e7ccfbfe72c85cdf38c2da3c2808cd42c14a",
+    "ref20": "b00d8702ab4b66204c2a3be1ef89af82fa35eebd2d34e00d9ced188d160bc703"
+   }
+  },
+  {
+   "offset_m": [
+    0.342,
+    0.445
+   ],
+   "ncc": 0.653,
+   "ncc_fine": 0.632,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193680_2020800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775400w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 193680.0,
+   "y0": 2020800.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "dba44391b30fa17a10655f0be3b9214d99ccf4aa4711cbee1b4a37616702b451",
+    "ref40": "bd66f2bbc055ec8fc7dc097ed88fd1d667220e4c292162f63f7b6849a8f962dd",
+    "ref30": "4884412e7f9c56bed0aa39575258189492e8808e476d2ea09ac870632a09e1d8",
+    "ref20": "13aade7c82dd79becab2455b882ebbd75bdf48608b19471eeb585f6b1f34999b"
+   }
+  },
+  {
+   "offset_m": [
+    0.123,
+    -0.02
+   ],
+   "ncc": 0.706,
+   "ncc_fine": 0.676,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193680_2020680",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775400w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 193680.0,
+   "y0": 2020680.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "e8d355f3435bf6e800ae74bcb29bd8455cdf2de6b5b68b5c6fd415c43f4033ff",
+    "ref40": "e40446ce624d6a7d8396f4209b6093ad4ba9bda1816781dafd0e0e2503524488",
+    "ref30": "a129f2728c73e029d1ad013a8036296fe31ebfb54f30f5183c4c85bf381617dc",
+    "ref20": "81f6dc1906a6b8c7e2d98d9b4bf26f54a3df1e577428378dc0183de35d805008"
+   }
+  },
+  {
+   "offset_m": [
+    -0.01,
+    0.341
+   ],
+   "ncc": 0.613,
+   "ncc_fine": 0.587,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193380_2020980",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775400w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 193380.0,
+   "y0": 2020980.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "1636836bacdceaa474b2428269ba0c92352d0dd1f0d3dfd2dc27aa79004f6a1e",
+    "ref40": "e5308e46bd5ee854e6d7cad9d0ef753facb24cd9a0c346658241c33c74a35a31",
+    "ref30": "1801aa29dd16a79618079ee19f9562a08da508c4fc2ec8fb4c59962413305f0d",
+    "ref20": "18ecf0d0e8c52adb3d25bf6a29fd1cde16d60fa199bce4018b2a64d63d7f8a89"
+   }
+  },
+  {
+   "offset_m": [
+    -0.129,
+    0.446
+   ],
+   "ncc": 0.8,
+   "ncc_fine": 0.786,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_192660_2020440",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775445w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 192660.0,
+   "y0": 2020440.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "9cd8adab05877b479a37969668349be5dd592986b02ed1719f0fb0ae6fd6335e",
+    "ref40": "18ba6a4058eec542ee02e254696b629f8e4318daac8ef0bf5874c34565680463",
+    "ref30": "5443415a5cc0d437de310a64bf10c410deb5394c1e7d7b6fab07488b5ec15fb0",
+    "ref20": "d07967db611a425e8ef33ff7d40780a7dff5abdccef18bb7c31a0c27a0f47b85"
+   }
+  },
+  {
+   "offset_m": [
+    -0.158,
+    -0.098
+   ],
+   "ncc": 0.666,
+   "ncc_fine": 0.64,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193260_2021520",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775445w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 193260.0,
+   "y0": 2021520.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "cac8c648de9a63668861154ab5f6c786c5cbbc341b178f4d07e64d1c28deda12",
+    "ref40": "16d0a541ba8699338cbbf53f8e2434c10b4c27ef5aa981e1921b1720af1565fc",
+    "ref30": "55e35e0d1814b99f33952f0eb5ad1c60c20ca873c45c018d2861c9651632aee0",
+    "ref20": "847facdaa31359c9d3e191e380b6df2d380c0960ee188e41c41eca361a5d4872"
+   }
+  },
+  {
+   "offset_m": [
+    0.336,
+    -0.101
+   ],
+   "ncc": 0.652,
+   "ncc_fine": 0.629,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_192420_2020680",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775445w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 192420.0,
+   "y0": 2020680.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "1a6c966d1498b0af2f13fd3adaa002b7df0ba843fe48d27bc69731b2ec932003",
+    "ref40": "3462505eee370ebdb82780051fbe89fe7b69256237cc6710722df270b3ee098c",
+    "ref30": "7d9837f9a3f8173af2e450f064eda0de5f1537a54719fb9ec3d686ff63926fbd",
+    "ref20": "8052bb350139f1b46ca1fd879b83e2340bd48bc4845ee640bb4997e4c728d645"
+   }
+  },
+  {
+   "offset_m": [
+    -0.121,
+    0.42
+   ],
+   "ncc": 0.636,
+   "ncc_fine": 0.606,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_193260_2021400",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775445w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 193260.0,
+   "y0": 2021400.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "3a526cb527b80ef679374025fdfb1a3af0f9337ba48340b56e3da7d16ef6cbae",
+    "ref40": "86549d1d1b09c588cd33a034474d0c1ca33e58a67c38a3ac09e328cb15fd0800",
+    "ref30": "5d52539f8090ef1dfd121a50b2692fd13402aab8b0b9c402b71de6c9a8bb11e7",
+    "ref20": "c6b6c5d2047233f3e0e4ca420179cdba8475ee6794b31e91efa68fc106242089"
+   }
+  },
+  {
+   "offset_m": [
+    -0.121,
+    0.451
+   ],
+   "ncc": 0.871,
+   "ncc_fine": 0.857,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_192660_2020560",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775445w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 192660.0,
+   "y0": 2020560.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "fe17dce670c05a198346ffa31b509bd43d44487e972a6a6b96d3a01b4742c44b",
+    "ref40": "3bcd2d0943bc23ba341e3a83480aa1312a5cb9f0b332409c7290a9d856b81b87",
+    "ref30": "6f70ca8660a044f1beb421005f5a6c68deb97a5f31a363573acc94ac91487167",
+    "ref20": "f4b6b728a4ad3081bd1e60b150997d87854218e4a3e4a699bdca00f5e071ee27"
+   }
+  },
+  {
+   "offset_m": [
+    0.017,
+    0.568
+   ],
+   "ncc": 0.634,
+   "ncc_fine": 0.6,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_192540_2020740",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202032/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 11.0,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251105b_RGB/20251105bC0775445w181545n.tif",
+   "aerial_date": "2025-11-05",
+   "aerial_gsd_m": 0.1517,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 192540.0,
+   "y0": 2020740.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "cc29086816ab20ebb6770f6b9881b322fa1b836b6c016d791126a3cb8c5ae84b",
+    "ref40": "342d9c03be89b7aa4204aa05754dc70df0f0a566d7050f721a43c56c93dc7355",
+    "ref30": "a72d1685da7592a4067118fdcaea69a37e880c5ea4dc309f350b3eed93cd20b6",
+    "ref20": "56ca572ed5f5e9d4919eed5d39729cc0579139f5db221ed7dfa4c5f2312ae5aa"
+   }
+  },
+  {
+   "offset_m": [
+    1.079,
+    -0.495
+   ],
+   "ncc": 0.738,
+   "ncc_fine": 0.713,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_201180_2026560",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201180.0,
+   "y0": 2026560.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "63cf8172f0a566ee466dc942b2e7e4b52db1b13e758d06452bac3792ff6f73ab",
+    "ref40": "be05963c1cbb5ff800843ab889b5193651a65fba6f4bbd5ac8b91d301f68af9c",
+    "ref30": "e2b4d1d5044f3882dae1e371fc4715165569999ff7c3f95a55d97be280490484",
+    "ref20": "392902af98fd0487ef20b4d5238193628486582d865964a682f9f2ecb6a97575"
+   }
+  },
+  {
+   "offset_m": [
+    -1.934,
+    0.23
+   ],
+   "ncc": 0.762,
+   "ncc_fine": 0.741,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_201120_2026080",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201120.0,
+   "y0": 2026080.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "9228797ba26bcee79050470c5a308736842dfec1a3989bd72f0190ffcc5fff75",
+    "ref40": "8226484c90a26524fdde8f8453f7297e5fec43fbfe3348dfd19549d0586812e4",
+    "ref30": "fef23ae998d47dc866d2f0fe7fc0a9d64a8f57febd2726dd519ddbfe70c2e0b4",
+    "ref20": "8179e2d7f7a9b78e416e24f97cb99a9c16fc1ba51b6db99d3bf5ec3c7842e4c8"
+   }
+  },
+  {
+   "offset_m": [
+    -1.731,
+    1.15
+   ],
+   "ncc": 0.607,
+   "ncc_fine": 0.576,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_201060_2025960",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201060.0,
+   "y0": 2025960.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "5b3f28e45c97cfeaa5639dcf64361868d2be84085829e69b9c3a87e36908e0b2",
+    "ref40": "615be85cff21e549e73db29995d5204e490dccfd5fe97fbd98d66815c470cbf6",
+    "ref30": "2e8fb87f40bfc1911ce790d81a1184d210b7b64dafe316e35b19a9ec999f72ce",
+    "ref20": "d0407fda644f4ec0850a72a23fa0cfecba2eeb27072b02b66ea1338ea669c9dc"
+   }
+  },
+  {
+   "offset_m": [
+    0.508,
+    -0.004
+   ],
+   "ncc": 0.712,
+   "ncc_fine": 0.68,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_200940_2026920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 200940.0,
+   "y0": 2026920.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "9dbc631cc6486ee6dabf1d67b033f5e86ce447d8d855fe5dd2f0b8bd2486f028",
+    "ref40": "0b2ce079c2d2a7660778ae94c92ff99751addfe3ba0bd27c264c765c8ef1bc22",
+    "ref30": "648680ca4a5ec9055ce54df143ebca2af020c5b7dfd9df2dd7ba41696aa94d46",
+    "ref20": "ad9c4121ea7cfe35c6ea58938e7db963dd6475527b737bf36616b59ad4545dfd"
+   }
+  },
+  {
+   "offset_m": [
+    -0.536,
+    -0.032
+   ],
+   "ncc": 0.612,
+   "ncc_fine": 0.587,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_201180_2026740",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201180.0,
+   "y0": 2026740.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "059e7815ca1a5f2262d1ea198b7a469930864392b73ff555853b9e13977f92bd",
+    "ref40": "cabbacdbebdaea9f6b6e43bc17e659f439c11c534fbdc539ab2791c73a5972b6",
+    "ref30": "f4db59afa9b4ea982feace02a4089caf525da8a9225d79df1bb91fd0217b3019",
+    "ref20": "817c87afb0a1924f345b8f2fb2a9ba9e6877f37d2e479c5110c86bf99d7ec238"
+   }
+  },
+  {
+   "offset_m": [
+    1.688,
+    -0.66
+   ],
+   "ncc": 0.673,
+   "ncc_fine": 0.652,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_201120_2026260",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201120.0,
+   "y0": 2026260.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "7d86d66486ba69cc30db8ffd05c1748e56b8036f8e047f9055e3bb90d8b0db2b",
+    "ref40": "f90cb434d2ca5b82d5ff608be31e19c82c679866a2926f00d9e0dbba1e56b972",
+    "ref30": "81b31f64294f1a2bbcf391343362b49fa87e12b11606a8642a4326e3fdf08dad",
+    "ref20": "fedbc3a8c7b2a5773a85897788469e299669d1777fc4372245557857962fe41e"
+   }
+  },
+  {
+   "offset_m": [
+    0.98,
+    -0.556
+   ],
+   "ncc": 0.846,
+   "ncc_fine": 0.829,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_1ED56500_201120_2026920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113202120/103001011ED56500",
+   "catalog_id": "103001011ED56500",
+   "platform": "WV02",
+   "gsd": 0.48,
+   "off_nadir": 10.6,
+   "satellite_date": "2025-11-03",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251103a_RGB/20251103aC0775015w181845n.tif",
+   "aerial_date": "2025-11-03",
+   "aerial_gsd_m": 0.1516,
+   "gap_days": 0,
+   "epsg": 32618,
+   "x0": 201120.0,
+   "y0": 2026920.0,
+   "edge_score": 3.0,
+   "sha256": {
+    "input": "e985b980e1d5fa6f08fa02d86e00d3a7d17cb28817372dffd12292cac68ab26c",
+    "ref40": "d6de9139d8f62a6225b48a236af98e334bec9a2da95a6267d8ef3689d01a8eec",
+    "ref30": "814b4a31a23d4ed826c4c5f7281008c04fdf6fdc4bf5608a89b6fae0e77d6044",
+    "ref20": "7f10277f336a8ea71a47c001c4955bc2e49a2dcd7bfd40391f7b972bd1b0a396"
+   }
+  },
+  {
+   "offset_m": [
+    -0.011,
+    -5.658
+   ],
+   "ncc": 0.776,
+   "ncc_fine": 0.746,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_348480_1983600",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762615w175615n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 348480.0,
+   "y0": 1983600.0,
+   "edge_score": 2.0,
+   "sha256": {
+    "input": "773148c6424763df0d80bcbf55f21af46cb6d7f950458103e383a181c184e280",
+    "ref40": "f8679ae7fd1f1a5a62a837d4f3b88115f88fd020c1afd4dd7974c972830cca5d",
+    "ref30": "0534074ef6b8ceb554f72fd9e0a5584cb8170ed57bf083f9e6e0441da8b6df1a",
+    "ref20": "a0437a7cd5723ce159d2220c6079ae738a696214e885742eaf0f6182e001165e"
+   }
+  },
+  {
+   "offset_m": [
+    -0.393,
+    -1.811
+   ],
+   "ncc": 0.849,
+   "ncc_fine": 0.828,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347040_1981740",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347040.0,
+   "y0": 1981740.0,
+   "edge_score": 12.0,
+   "sha256": {
+    "input": "e4a453242b0032534b40db90e9e520ef728e2540c1800da796e183c21f5e6efc",
+    "ref40": "f01557825ddba1ec9398ffd0f99a7279dc8c80100f8fe35c63cfec3685a0322c",
+    "ref30": "12f555648be549f284d3b3a81c0db73786c5042639d372fda5b72d9dac86ad1b",
+    "ref20": "b2b1b4e74378ba1f96955679047351e88fc9857ad0e6ff7b2261389e739bcc10"
+   }
+  },
+  {
+   "offset_m": [
+    -0.728,
+    -1.3
+   ],
+   "ncc": 0.778,
+   "ncc_fine": 0.763,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347280_1981680",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347280.0,
+   "y0": 1981680.0,
+   "edge_score": 11.0,
+   "sha256": {
+    "input": "8c5e243d9beb623e339737db6829b685d9300b4f72d10c7a5aa340330ef77e88",
+    "ref40": "809f238e4e31dcc048313e01550896d70996126397407f7f217ab8510c4e2fbf",
+    "ref30": "0fc8bf0570b08827013d6b1fd76b99fe1b1975379a28591247342061d22dee92",
+    "ref20": "0263932a5abedd58e4463c88c1b302931a358abfad1462ee754d7d581ff6a4bf"
+   }
+  },
+  {
+   "offset_m": [
+    -0.162,
+    -2.367
+   ],
+   "ncc": 0.845,
+   "ncc_fine": 0.829,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347160_1981680",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347160.0,
+   "y0": 1981680.0,
+   "edge_score": 8.0,
+   "sha256": {
+    "input": "1b798debf9723689edcda5fd708fadf71d9b6c38c314d7b276c17c5ee5cc1e4c",
+    "ref40": "2492b34b5faeccd8057b77a2cb72a0808ba032126d9b46c3d85c2a62a5ef3164",
+    "ref30": "33953928dfb698bca34f2fdff7bd814332d66c85809bede94c3fa0f2c370941d",
+    "ref20": "0628ba609d008c37a59a6c544989c0f0954b787dcb40f9ab0d415d35736d9416"
+   }
+  },
+  {
+   "offset_m": [
+    -0.375,
+    -1.444
+   ],
+   "ncc": 0.816,
+   "ncc_fine": 0.797,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347400_1981620",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347400.0,
+   "y0": 1981620.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "574be1f291f63873d742d038fc9a039f4a07026c6f511860fcc06fb7ab8e91de",
+    "ref40": "a1562e05cd92918f1438877d86acec83332696f0e033bee8e6b77b8498d3bee8",
+    "ref30": "b25699ff8e21ac1c84ea9777142398c691cc9b20e018c7f42b8f0b798a7b7a4a",
+    "ref20": "b36e724905e3b72fbbcaa6afd55fea585c5c413505fa156d9b1e5dd3190e76d7"
+   }
+  },
+  {
+   "offset_m": [
+    0.958,
+    -3.049
+   ],
+   "ncc": 0.782,
+   "ncc_fine": 0.759,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347520_1981680",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347520.0,
+   "y0": 1981680.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "411d20fa19d44d1be61113f91fe523a905c755a78ebf235f30fcd6989fc4e915",
+    "ref40": "458ae2f4fa3d8d17deb3d4a01a4f66134e134146e4d4f23b6315cf6174438572",
+    "ref30": "59975ff06fd0873d302b71b35fa905ed7155cb7db0d77707084223514fbc10c9",
+    "ref20": "994c003043696c2db808253e3e53a1be91120c004d4d76dd8fa07ba612d3d631"
+   }
+  },
+  {
+   "offset_m": [
+    -0.104,
+    -1.404
+   ],
+   "ncc": 0.879,
+   "ncc_fine": 0.859,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347160_1981920",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347160.0,
+   "y0": 1981920.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "be57c196214ec69d4e2de62d41a22afc9e532a7167f2e13133010e21b34ba7a6",
+    "ref40": "ff41f989b273aa6f5007523249e8dcd97f6cecf6b014a10824ed2b0e3a52ae44",
+    "ref30": "fa4a36b68cb5408d7eb89cab31292af0285350d7cae0a06f0992d1b121b2f727",
+    "ref20": "a7af71d06629c41d21bd44275b7aa8be4938a72c5a310c671006e3069ddd8e68"
+   }
+  },
+  {
+   "offset_m": [
+    -1.019,
+    -0.517
+   ],
+   "ncc": 0.79,
+   "ncc_fine": 0.766,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_346860_1982220",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 346860.0,
+   "y0": 1982220.0,
+   "edge_score": 6.0,
+   "sha256": {
+    "input": "6616c09808ae790884709097d35f561b57b0c888f3b122fdee3f617919213357",
+    "ref40": "7e1cc3f0a5e8f9aca3957521a502ebe6b0242f6876241a9a3458ee07ad222aa0",
+    "ref30": "e15c7cb14b385c1d8e7a371dbab3a19913dd6feabacbcf059e4d5b12e621e814",
+    "ref20": "982250a3aedeb177a41c6539d639e3170eb6686a380e7c79bd4c83e48e0f3eb7"
+   }
+  },
+  {
+   "offset_m": [
+    -0.173,
+    -1.326
+   ],
+   "ncc": 0.864,
+   "ncc_fine": 0.852,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347160_1981800",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347160.0,
+   "y0": 1981800.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "441029453569629edf29400d3db0a045ae1658fc91787e63c40153b00694d775",
+    "ref40": "418c878a45b9883739d2dbb1c0e7d16b3dd629a5f1c82fea81c0cda22dffd371",
+    "ref30": "5d56c62e91e739a96ae176e65b8f68dd69d5a863b7ddb63f00cde2377ebcfb91",
+    "ref20": "d35225aab99fa1a4a9420f74ed9104c1da00131b050f09e288d41de8e7875bd9"
+   }
+  },
+  {
+   "offset_m": [
+    -0.022,
+    -2.659
+   ],
+   "ncc": 0.811,
+   "ncc_fine": 0.794,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_347160_1981440",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 347160.0,
+   "y0": 1981440.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "7d26eaf513e339dbd2b183cbd1a19c4bc766c85b3f8755f672e6bc721202ec44",
+    "ref40": "55ceed26afd3d8b6cd7c2f653dc0f289c207f6352046e3db8760707f3e3a014c",
+    "ref30": "d4303f8509c270eff313fc71b446fdc2eae4d86d86532ca53b12218c0565a4c1",
+    "ref20": "8096894d54c75f43dce41c8766fcda1f56e2489da0b9f5b466159772aec4f30b"
+   }
+  },
+  {
+   "offset_m": [
+    -0.171,
+    -0.67
+   ],
+   "ncc": 0.858,
+   "ncc_fine": 0.843,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_346620_1982280",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175530n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 346620.0,
+   "y0": 1982280.0,
+   "edge_score": 4.0,
+   "sha256": {
+    "input": "08e7d654afef4eb6bc7164ffad80d2b9b6fc9adec11e3bb28f7674eb76a4cf84",
+    "ref40": "460e21ea3e25a67c47723b5b058b93fab2dad6e94a33cab552afd8351ce2ca91",
+    "ref30": "7e231c06c04865d6f71f781f05c3e7423bfc19bfe29761ea3af330a3f5e11a77",
+    "ref20": "7cf51a80e7fc191c169572f37f58280ec1d5db96a6b25ec1d3ad8548d7236179"
+   }
+  },
+  {
+   "offset_m": [
+    0.991,
+    2.934
+   ],
+   "ncc": 0.81,
+   "ncc_fine": 0.797,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_346500_1983240",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175615n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 346500.0,
+   "y0": 1983240.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "e9cd4ee01e907ec095e427904e490ee9fe9559d3d918f9976ad6910e2f8e5cbc",
+    "ref40": "a07a375fe3c69edc9c2dfa779fa145b2c1aa9f2e9fa1a305529fa4df2d23e03a",
+    "ref30": "c587489258be0c3819553002d82013692032b937229839d1a18a2144ef7f1e86",
+    "ref20": "bb5cc50ec2874648131ddc715c3b9d4e560d47064208807036e69bd774a96754"
+   }
+  },
+  {
+   "offset_m": [
+    1.91,
+    4.225
+   ],
+   "ncc": 0.811,
+   "ncc_fine": 0.802,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_346500_1983120",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320023/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 21.8,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762700w175615n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 346500.0,
+   "y0": 1983120.0,
+   "edge_score": 5.0,
+   "sha256": {
+    "input": "93e4a82df14fd77b8233c28238349026fb1855bb11ef4a3b9a0e99a31a0cd209",
+    "ref40": "02addc0949efa46eca13290e96e9d080c35720a5bec817ee5b788e8f3c6eca4f",
+    "ref30": "ed395d0004a4a7683a3358b5ab96a52b5ebe73d49e2e3323c944c1a40e8bb3c2",
+    "ref20": "1174193c378abf7307116f6656c793d51970b8537775bcfb184394c5081d37ef"
+   }
+  },
+  {
+   "offset_m": [
+    0.004,
+    -6.176
+   ],
+   "ncc": 0.661,
+   "ncc_fine": 0.646,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_349920_1978200",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320210/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 22.6,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762530w175315n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 349920.0,
+   "y0": 1978200.0,
+   "edge_score": 9.0,
+   "sha256": {
+    "input": "0f4ac328bea57ddd1c0cd362dc01b78eb39e4dadb7a1799690f6ab96e5f05313",
+    "ref40": "dc07d0d5cbbab63c9f473a713814703d31dfadb43ec21714ed36107da8f626db",
+    "ref30": "bd474929d4462546a9955e5963d8ba7e6efcdbd5de1a6cfdec88e59b014cac56",
+    "ref20": "d545176808e05f05b94e6b872d3b48b72bc3c437f3d22aebf82af9c825cd5d7e"
+   }
+  },
+  {
+   "offset_m": [
+    -0.431,
+    -1.925
+   ],
+   "ncc": 0.728,
+   "ncc_fine": 0.714,
+   "targets": [
+    0.4,
+    0.3,
+    0.2
+   ],
+   "file": "melissa_45133B00_349860_1977960",
+   "event": "melissa",
+   "split": "train",
+   "item_id": "18/033113320210/1050010045133B00",
+   "catalog_id": "1050010045133B00",
+   "platform": "GE01",
+   "gsd": 0.47,
+   "off_nadir": 22.6,
+   "satellite_date": "2025-11-02",
+   "aerial": "https://noaa-eri-pds.s3.amazonaws.com/2025_Hurricane_Melissa/20251104a_RGB/20251104aC0762530w175315n.tif",
+   "aerial_date": "2025-11-04",
+   "aerial_gsd_m": 0.1504,
+   "gap_days": 2,
+   "epsg": 32618,
+   "x0": 349860.0,
+   "y0": 1977960.0,
+   "edge_score": 7.0,
+   "sha256": {
+    "input": "c3f1093772608b5aa9041f1dc5b9c18dee9aecce1c88562e562e97dec3a95552",
+    "ref40": "fa75bee1da5711c17da18c84a9bf54a6d1e48bd0cc718cbcda738b20157f4e3d",
+    "ref30": "8e68a3d78a3009d0e57be7348e56f6b30577bb262bddb3b7500d503815ccacd9",
+    "ref20": "a4fb40ef1b61df7fa2800b6680591adfc0635cc9be8d138bbd3ee6f145c2d1dc"
    }
   }
  ]
