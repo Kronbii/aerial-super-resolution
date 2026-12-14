@@ -161,6 +161,12 @@ def shift_tolerant_l1(pred: torch.Tensor, target: torch.Tensor, reach: int) -> t
     return best.mean()
 
 
+def lowpass(t: torch.Tensor, sigma: float) -> torch.Tensor:
+    from torchvision.transforms.functional import gaussian_blur
+    k = 2 * math.ceil(3 * sigma) + 1
+    return gaussian_blur(t, [k, k], [sigma, sigma])
+
+
 class RealPatches(Dataset):
     """Patches of real pairs: input p x p at 0.5 m, target 2p x 2p at 0.25 m, same flips and turns."""
 
@@ -238,6 +244,12 @@ def main() -> None:
     ap.add_argument("--real-shift", type=int, default=3, help="real pairs: L1 under the best shift within +-N px at 0.25 m")
     ap.add_argument("--real-lpips", type=float, default=0.1,
                     help="real pairs: weight of an LPIPS-VGG term (the benchmark scores with LPIPS-Alex, a different network)")
+    ap.add_argument("--real-detail-only", action="store_true",
+                    help="real pairs teach only fine detail: their loss sees the aerial photo's high-pass, on our own "
+                    "low-pass, so its lighting (another sun, another camera) is not learned")
+    ap.add_argument("--consistency", type=float, default=0.0,
+                    help="weight of an input-consistency term on every patch: the output shrunk to 0.5 m, low-passed, "
+                    "must match the input low-passed (keeps brightness and shadows the input's)")
     ap.add_argument("--real-frac", type=float, default=0.0,
                     help="share of each batch taken from real satellite/aerial training pairs (realfine split 'train')")
     a = ap.parse_args()
@@ -327,11 +339,20 @@ def main() -> None:
         if real_iter is not None:
             # real pairs: the aerial photo only says what is true at 0.25 m and coarser
             pr, yr = F.avg_pool2d(pred[n_syn:], 2), yr.to(device, non_blocking=True)
-            loss_r = shift_tolerant_l1(pr, yr, a.real_shift) \
-                + 0.5 * shift_tolerant_l1(F.avg_pool2d(pr, 2), F.avg_pool2d(yr, 2), max(1, a.real_shift // 2))
+            if a.real_detail_only:
+                # the aerial photo's detail on our own tone: detail is taught, lighting is not
+                lp_pr = lowpass(pr, 2.0)
+                yr = yr - lowpass(yr, 2.0) + lp_pr.detach()
+                loss_r = shift_tolerant_l1(pr - lp_pr, yr - lp_pr.detach(), a.real_shift)
+            else:
+                loss_r = shift_tolerant_l1(pr, yr, a.real_shift) \
+                    + 0.5 * shift_tolerant_l1(F.avg_pool2d(pr, 2), F.avg_pool2d(yr, 2), max(1, a.real_shift // 2))
             if lpips_vgg is not None:
-                loss_r = loss_r + a.real_lpips * lpips_vgg(pr * 2 - 1, yr * 2 - 1).mean()
+                loss_r = loss_r + a.real_lpips * lpips_vgg((pr * 2 - 1).clamp(-1, 1), (yr * 2 - 1).clamp(-1, 1)).mean()
             loss = (n_syn * loss + n_real * loss_r) / a.batch
+        if a.consistency > 0:
+            # every patch: the output taken back to 0.5 m keeps the input's brightness and shadows
+            loss = loss + a.consistency * F.l1_loss(lowpass(F.avg_pool2d(pred, 4), 1.0), lowpass(x.float(), 1.0))
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)

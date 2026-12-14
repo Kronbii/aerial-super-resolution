@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T11:16:22Z",
+ "generated_utc": "2026-12-14T12:18:53Z",
  "split": "val",
  "protocol_version": "0.1",
  "protocol": {
@@ -91,6 +91,7 @@
  },
  "commits": [
   "33f772e4d7",
+  "660fbd6d9c+dirty",
   "7b040c77eb+dirty",
   "7b3eaaa307+dirty",
   "ac459179b8+dirty"
@@ -1089,6 +1090,116 @@
     }
    },
    "ms_per_tile": 6.277613996644504
+  },
+  {
+   "method": "imdn_p2c",
+   "target_gsd_m": 0.4,
+   "native": 4,
+   "n": 6,
+   "commit": "660fbd6d9c+dirty",
+   "mean": {
+    "psnr": 18.94197978048093,
+    "psnr_area": 17.97397509399436,
+    "ssim": 0.4637478987195666,
+    "lpips": 0.3805850346883138,
+    "sharpness": 0.7243550810842162,
+    "invented": 0.8255292714851953,
+    "lost": 11.14325134036296,
+    "consistency": 41.1301461419415
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.337666525476834,
+     "ssim": 0.4594961530773354,
+     "lpips": 0.4258071482181549,
+     "psnr_area": 18.253509703233338,
+     "sharpness": 0.7764955183747301,
+     "invented": 0.39777247414478917,
+     "lost": 7.040572792362768,
+     "consistency": 41.791727849468984
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.211132499285227,
+     "ssim": 0.56721882962326,
+     "lpips": 0.31122300028800964,
+     "psnr_area": 19.40091957673099,
+     "sharpness": 0.6867100972564364,
+     "invented": 0.33783783783783783,
+     "lost": 12.621621621621621,
+     "consistency": 41.413296567828525
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.574128549381165,
+     "ssim": 0.40204048144842774,
+     "lpips": 0.3762649595737457,
+     "psnr_area": 18.018293282660547,
+     "sharpness": 0.6908269208542718,
+     "invented": 0.07758811793393926,
+     "lost": 4.610951008645533,
+     "consistency": 38.83913380995793
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 21.102352069250504,
+     "ssim": 0.558512175626655,
+     "lpips": 0.25463634729385376,
+     "psnr_area": 19.934437861653144,
+     "sharpness": 0.7683980633295999,
+     "invented": 0.1480086114101184,
+     "lost": 5.193756727664155,
+     "consistency": 43.11887267316817
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.527667090099001,
+     "ssim": 0.3475102872076598,
+     "lpips": 0.4636271297931671,
+     "psnr_area": 13.846622698728147,
+     "sharpness": 0.6782609808866642,
+     "invented": 3.823075604320247,
+     "lost": 23.144179667409567,
+     "consistency": 42.69362873928013
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.89893194939285,
+     "ssim": 0.4477094653340619,
+     "lpips": 0.45195162296295166,
+     "psnr_area": 18.390067440959978,
+     "sharpness": 0.7454389058035944,
+     "invented": 0.16889298326424074,
+     "lost": 14.248426224474128,
+     "consistency": 38.924217211945226
+    }
+   ],
+   "info": {
+    "name": "imdn_p2c",
+    "label": "IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 4.872114004683681
   },
   {
    "method": "hat_p2",
@@ -3076,6 +3187,116 @@
    "ms_per_tile": 6.277613996644504
   },
   {
+   "method": "imdn_p2c",
+   "target_gsd_m": 0.3,
+   "native": 4,
+   "n": 6,
+   "commit": "660fbd6d9c+dirty",
+   "mean": {
+    "psnr": 18.720489225796534,
+    "psnr_area": 17.775350042808906,
+    "ssim": 0.44228658555298644,
+    "lpips": 0.450823242465655,
+    "sharpness": 0.6406136035720046,
+    "invented": 0.5005697277972342,
+    "lost": 23.10914360849408,
+    "consistency": 41.710631016654794
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.13150259088387,
+     "ssim": 0.4249186645160745,
+     "lpips": 0.4680434465408325,
+     "psnr_area": 18.06071608461449,
+     "sharpness": 0.6891328355392804,
+     "invented": 0.3512497957850024,
+     "lost": 18.983826172194085,
+     "consistency": 42.496488962144696
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.12668933563944,
+     "ssim": 0.5448395349507433,
+     "lpips": 0.3756968677043915,
+     "psnr_area": 19.207312204426202,
+     "sharpness": 0.6142210290187095,
+     "invented": 0.36665211697948497,
+     "lost": 26.50371017023134,
+     "consistency": 41.96156738484791
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.399640012710346,
+     "ssim": 0.38542359486797256,
+     "lpips": 0.44354498386383057,
+     "psnr_area": 17.770161624371987,
+     "sharpness": 0.6168805393953369,
+     "invented": 0.013261720045089848,
+     "lost": 11.113321397785294,
+     "consistency": 39.40287139177262
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.72996984937212,
+     "ssim": 0.5132488412695849,
+     "lpips": 0.3828245997428894,
+     "psnr_area": 19.683835726132738,
+     "sharpness": 0.6863127415762478,
+     "invented": 0.15566115025397345,
+     "lost": 16.565623463870228,
+     "consistency": 43.921963751371976
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.157887410033467,
+     "ssim": 0.3506149038576749,
+     "lpips": 0.54946368932724,
+     "psnr_area": 13.757728062133376,
+     "sharpness": 0.5832556785692498,
+     "invented": 1.861235626583512,
+     "lost": 38.52075618787761,
+     "consistency": 43.229412895431516
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.777246156139956,
+     "ssim": 0.43467397385586803,
+     "lpips": 0.4853658676147461,
+     "psnr_area": 18.17234655517463,
+     "sharpness": 0.6538787973332038,
+     "invented": 0.2553579571363429,
+     "lost": 26.967624259005927,
+     "consistency": 39.251481714360025
+    }
+   ],
+   "info": {
+    "name": "imdn_p2c",
+    "label": "IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 4.872114004683681
+  },
+  {
    "method": "hat_p2",
    "target_gsd_m": 0.3,
    "native": 4,
@@ -5059,6 +5280,116 @@
     }
    },
    "ms_per_tile": 6.277613996644504
+  },
+  {
+   "method": "imdn_p2c",
+   "target_gsd_m": 0.2,
+   "native": 4,
+   "n": 6,
+   "commit": "660fbd6d9c+dirty",
+   "mean": {
+    "psnr": 18.503211790602872,
+    "psnr_area": 17.582819536134917,
+    "ssim": 0.4295868162379107,
+    "lpips": 0.5161038736502329,
+    "sharpness": 0.5231236184559132,
+    "invented": 0.2780757896778429,
+    "lost": 48.85406664315442,
+    "consistency": 42.83894928072457
+   },
+   "per_tile": [
+    {
+     "file": "texas_flood_16430E00_477780_3330300",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.852046261094852,
+     "ssim": 0.40794960666820396,
+     "lpips": 0.523554801940918,
+     "psnr_area": 17.906696255118927,
+     "sharpness": 0.5611602086714765,
+     "invented": 0.16064936163016827,
+     "lost": 45.90344127843071,
+     "consistency": 43.685290553636634
+    },
+    {
+     "file": "texas_flood_16430E00_474960_3330180",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 19.980343176646546,
+     "ssim": 0.5403052495412063,
+     "lpips": 0.44891858100891113,
+     "psnr_area": 19.025803169732317,
+     "sharpness": 0.5175972802425759,
+     "invented": 0.4240179354712935,
+     "lost": 52.909640315820255,
+     "consistency": 43.05190945689724
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3326400",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.085427419784743,
+     "ssim": 0.35791327834853387,
+     "lpips": 0.49175596237182617,
+     "psnr_area": 17.507760640078065,
+     "sharpness": 0.5016600461704493,
+     "invented": 0.012951270843451514,
+     "lost": 31.892504451999354,
+     "consistency": 40.32074986072652
+    },
+    {
+     "file": "texas_flood_16430E00_469080_3328320",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 20.414388539833013,
+     "ssim": 0.47572763279346414,
+     "lpips": 0.46764129400253296,
+     "psnr_area": 19.439463863599844,
+     "sharpness": 0.553775814414906,
+     "invented": 0.06070908207867897,
+     "lost": 43.40699368625546,
+     "consistency": 45.39947139329452
+    },
+    {
+     "file": "texas_flood_16430E00_467820_3326280",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 14.251032953240143,
+     "ssim": 0.38151570349362607,
+     "lpips": 0.6306310892105103,
+     "psnr_area": 13.68618555421553,
+     "sharpness": 0.48318253022114444,
+     "invented": 0.8474968739869402,
+     "lost": 64.10873894317604,
+     "consistency": 44.41156334703959
+    },
+    {
+     "file": "texas_flood_16430E00_467520_3326460",
+     "place": "texas_flood",
+     "cluster": "1030010116430E00",
+     "psnr": 18.436032393017932,
+     "ssim": 0.41410942658243005,
+     "lpips": 0.5341215133666992,
+     "psnr_area": 17.93100773406482,
+     "sharpness": 0.5213658310149263,
+     "invented": 0.16263021405652497,
+     "lost": 54.903081183244694,
+     "consistency": 40.16471107275293
+    }
+   ],
+   "info": {
+    "name": "imdn_p2c",
+    "label": "IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input",
+    "family": "regression CNN",
+    "source": "satsr/train2.py",
+    "native_scales": [
+     4
+    ],
+    "params": {
+     "4": 715176
+    }
+   },
+   "ms_per_tile": 4.872114004683681
   },
   {
    "method": "hat_p2",

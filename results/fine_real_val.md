@@ -1,6 +1,6 @@
 # Phase 2 benchmark, real pairs: 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m
 
-`python -m satsr.finerun --data real --split val`, 2026-12-14T11:16:22Z, code 33f772e4d7, 7b040c77eb+dirty, 7b3eaaa307+dirty, ac459179b8+dirty.
+`python -m satsr.finerun --data real --split val`, 2026-12-14T12:18:53Z, code 33f772e4d7, 660fbd6d9c+dirty, 7b040c77eb+dirty, 7b3eaaa307+dirty, ac459179b8+dirty.
 
 **Data.** 6 tiles of 60 m from 1 satellite images in 1 events (texas_flood). Input: Maxar Open Data Program, 'visual' product (pan-sharpened RGB, 8-bit); only WorldView-2 and GeoEye-1, whose native resolution is 0.4-0.55 m, so the input is close to a true 0.5 m image, area-averaged to 0.5 m. Reference: NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB, area-averaged onto the input's grid at each target. A target is scored only where the aerial image is at least 1.3x finer than it.
 
@@ -23,6 +23,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | HAT-L, ImageNet-pretrained | x2 | 18.98 | 18.02 | 0.4627 | 0.3997 | 0.71 | 0.7 | 13.3 | 40.2 | +0.04 [+nan, +nan] | 1/1 |
 | Lanczos-4 (OpenCV) | target size | 18.96 | 18.00 | 0.4624 | 0.4077 | 0.72 | 0.7 | 13.0 | 41.0 | +0.02 [+nan, +nan] | 1/1 |
 | Bicubic (OpenCV) | target size | 18.95 | 17.98 | 0.4624 | 0.4154 | 0.72 | 0.7 | 14.0 | 41.3 | - | - |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 18.94 | 17.97 | 0.4637 | 0.3806 | 0.72 | 0.8 | 11.1 | 41.1 | -0.00 [+nan, +nan] | 0/1 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 18.93 | 17.97 | 0.4593 | 0.3799 | 0.73 | 0.8 | 9.4 | 42.1 | -0.02 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 18.85 | 17.89 | 0.4606 | 0.3769 | 0.73 | 0.9 | 10.1 | 39.3 | -0.09 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x2 | 18.82 | 17.86 | 0.4523 | 0.3620 | 0.78 | 1.0 | 5.7 | 45.3 | -0.13 [+nan, +nan] | 0/1 |
@@ -47,6 +48,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | Lanczos-4 (OpenCV) | target size | 18.76 | 17.82 | 0.4423 | 0.5158 | 0.62 | 0.4 | 36.7 | 40.8 | +0.02 [+nan, +nan] | 1/1 |
 | Bicubic (OpenCV) | target size | 18.74 | 17.80 | 0.4424 | 0.5137 | 0.62 | 0.4 | 37.2 | 41.1 | - | - |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 18.73 | 17.79 | 0.4389 | 0.4875 | 0.64 | 0.5 | 28.5 | 42.1 | -0.02 [+nan, +nan] | 0/1 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 18.72 | 17.78 | 0.4423 | 0.4508 | 0.64 | 0.5 | 23.1 | 41.7 | -0.02 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 18.64 | 17.69 | 0.4382 | 0.4625 | 0.65 | 0.5 | 24.9 | 39.7 | -0.10 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x2 | 18.60 | 17.67 | 0.4289 | 0.4629 | 0.71 | 0.6 | 17.2 | 46.6 | -0.14 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 18.57 | 17.64 | 0.4277 | 0.4453 | 0.71 | 0.7 | 16.3 | 45.6 | -0.17 [+nan, +nan] | 0/1 |
@@ -70,6 +72,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | HAT, ImageNet-pretrained | x4 | 18.54 | 17.62 | 0.4293 | 0.6125 | 0.50 | 0.1 | 73.7 | 42.2 | -0.00 [+nan, +nan] | 0/1 |
 | SwinIR-M, classical (DF2K) | x4 | 18.54 | 17.62 | 0.4293 | 0.6113 | 0.50 | 0.1 | 73.7 | 42.2 | -0.00 [+nan, +nan] | 0/1 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 18.53 | 17.61 | 0.4281 | 0.6108 | 0.51 | 0.1 | 72.1 | 42.8 | -0.01 [+nan, +nan] | 0/1 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 18.50 | 17.58 | 0.4296 | 0.5161 | 0.52 | 0.3 | 48.9 | 42.8 | -0.04 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 18.43 | 17.51 | 0.4256 | 0.5657 | 0.53 | 0.2 | 62.1 | 40.4 | -0.11 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 18.36 | 17.45 | 0.4143 | 0.5552 | 0.60 | 0.3 | 49.7 | 47.9 | -0.18 [+nan, +nan] | 0/1 |
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x4 | 18.35 | 17.44 | 0.4120 | 0.5685 | 0.61 | 0.3 | 50.2 | 53.8 | -0.19 [+nan, +nan] | 0/1 |
@@ -92,6 +95,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | LIIF, RDN encoder (DIV2K, continuous scale) | regression CNN, continuous scale | any | 22,320,835 | - | https://github.com/yinboc/liif |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | regression CNN | x4 | x4: 715,176 | 5 | satsr/train2.py |
 | IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | regression CNN | x4 | x4: 715,176 | 6 | satsr/train2.py |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | regression CNN | x4 | x4: 715,176 | 5 | satsr/train2.py |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | regression transformer | x4 | x4: 20,772,507 | 460 | satsr/train2.py |
 | SwinIR-M, classical (DF2K) | regression transformer | x2, x4, x8 | x2: 11,752,487, x4: 11,900,199 | 461 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | SwinIR-M, real-world degradations, PSNR loss | regression transformer | x4 | x4: 11,715,559 | 217 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |

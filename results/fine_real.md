@@ -1,6 +1,6 @@
 # Phase 2 benchmark, real pairs: 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m
 
-`python -m satsr.finerun --data real --split test`, 2026-12-14T11:16:48Z, code 33f772e4d7, 7b040c77eb+dirty, ac459179b8+dirty.
+`python -m satsr.finerun --data real --split test`, 2026-12-14T12:19:25Z, code 33f772e4d7, 660fbd6d9c+dirty, 7b040c77eb+dirty, ac459179b8+dirty.
 
 **Data.** 65 tiles of 60 m from 17 satellite images in 2 events (helene, la_fires). Input: Maxar Open Data Program, 'visual' product (pan-sharpened RGB, 8-bit); only WorldView-2 and GeoEye-1, whose native resolution is 0.4-0.55 m, so the input is close to a true 0.5 m image, area-averaged to 0.5 m. Reference: NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB, area-averaged onto the input's grid at each target. A target is scored only where the aerial image is at least 1.3x finer than it.
 
@@ -21,6 +21,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, DIV2K weights (off the shelf) | x2 | 18.86 | 17.75 | 0.4797 | 0.3527 | 0.81 | 1.3 | 5.5 | 37.0 | +0.05 [+0.04, +0.05] | 17/17 |
 | HAT, ImageNet-pretrained | x2 | 18.86 | 17.75 | 0.4797 | 0.3532 | 0.81 | 1.3 | 5.4 | 37.0 | +0.05 [+0.04, +0.05] | 17/17 |
 | HAT-L, ImageNet-pretrained | x2 | 18.86 | 17.75 | 0.4796 | 0.3527 | 0.81 | 1.3 | 5.3 | 37.1 | +0.05 [+0.04, +0.05] | 17/17 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 18.84 | 17.72 | 0.4821 | 0.3586 | 0.82 | 1.3 | 5.6 | 37.0 | +0.03 [+0.02, +0.05] | 16/17 |
 | Lanczos-4 (OpenCV) | target size | 18.83 | 17.72 | 0.4791 | 0.3662 | 0.82 | 1.3 | 5.3 | 37.7 | +0.02 [+0.02, +0.02] | 17/17 |
 | Bicubic (OpenCV) | target size | 18.81 | 17.70 | 0.4794 | 0.3780 | 0.83 | 1.2 | 5.8 | 38.0 | - | - |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 18.77 | 17.66 | 0.4739 | 0.3304 | 0.85 | 1.7 | 3.7 | 39.0 | -0.05 [-0.06, -0.03] | 0/17 |
@@ -46,6 +47,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, DIV2K weights (off the shelf) | x2 | 18.56 | 17.49 | 0.4471 | 0.4591 | 0.73 | 1.1 | 15.2 | 37.5 | +0.02 [+0.01, +0.02] | 16/17 |
 | HAT-L, ImageNet-pretrained | x2 | 18.56 | 17.49 | 0.4468 | 0.4589 | 0.73 | 1.1 | 14.7 | 37.6 | +0.02 [+0.01, +0.02] | 16/17 |
 | Bicubic (OpenCV) | target size | 18.54 | 17.47 | 0.4486 | 0.4861 | 0.73 | 0.9 | 17.6 | 37.7 | - | - |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 18.54 | 17.46 | 0.4501 | 0.4338 | 0.74 | 1.2 | 12.1 | 37.4 | +0.00 [-0.01, +0.01] | 10/17 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 18.50 | 17.44 | 0.4431 | 0.4466 | 0.76 | 1.4 | 12.2 | 38.9 | -0.04 [-0.05, -0.03] | 0/17 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 18.45 | 17.39 | 0.4422 | 0.4253 | 0.75 | 1.5 | 11.7 | 36.8 | -0.09 [-0.11, -0.07] | 0/17 |
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x2 | 18.30 | 17.23 | 0.4290 | 0.4183 | 0.86 | 2.4 | 6.7 | 43.7 | -0.25 [-0.30, -0.22] | 0/17 |
@@ -69,6 +71,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | HAT-L, ImageNet-pretrained | x4 | 18.25 | 17.22 | 0.4240 | 0.5811 | 0.61 | 0.5 | 44.7 | 38.9 | -0.01 [-0.02, -0.00] | 4/17 |
 | DAT (DF2K) | x4 | 18.24 | 17.22 | 0.4238 | 0.5792 | 0.61 | 0.5 | 44.8 | 39.0 | -0.01 [-0.02, -0.01] | 3/17 |
 | SwinIR-M, classical (DF2K) | x4 | 18.24 | 17.21 | 0.4239 | 0.5771 | 0.61 | 0.5 | 44.8 | 39.0 | -0.02 [-0.02, -0.01] | 3/17 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 18.23 | 17.20 | 0.4273 | 0.4896 | 0.61 | 0.8 | 28.8 | 38.3 | -0.02 [-0.03, -0.01] | 3/17 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 18.22 | 17.19 | 0.4221 | 0.5793 | 0.63 | 0.6 | 42.5 | 39.6 | -0.04 [-0.05, -0.02] | 1/17 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 18.15 | 17.13 | 0.4184 | 0.5330 | 0.63 | 0.8 | 36.7 | 37.6 | -0.10 [-0.13, -0.08] | 0/17 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 17.97 | 16.94 | 0.4013 | 0.5208 | 0.75 | 1.7 | 25.3 | 46.0 | -0.30 [-0.36, -0.25] | 0/17 |
@@ -92,6 +95,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 16.46 | 15.64 | 0.3652 | 0.6451 | 0.47 | 0.4 | 61.4 | 36.5 | -0.04 [-0.07, -0.02] | 3/12 |
 | SwinIR-M, classical (DF2K) | x4 | 16.46 | 15.63 | 0.3766 | 0.7288 | 0.43 | 0.1 | 88.9 | 37.8 | -0.04 [-0.06, -0.03] | 1/12 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 16.46 | 15.63 | 0.3770 | 0.7365 | 0.43 | 0.0 | 89.7 | 37.8 | -0.04 [-0.06, -0.03] | 1/12 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 16.46 | 15.62 | 0.3792 | 0.6042 | 0.44 | 0.2 | 61.0 | 36.5 | -0.04 [-0.07, -0.02] | 0/12 |
 | IMDN, DIV2K weights (off the shelf) | x4 | 16.46 | 15.63 | 0.3763 | 0.7241 | 0.43 | 0.1 | 88.6 | 37.8 | -0.04 [-0.06, -0.03] | 1/12 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 16.37 | 15.55 | 0.3694 | 0.6504 | 0.45 | 0.2 | 79.0 | 35.8 | -0.13 [-0.16, -0.10] | 0/12 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 16.14 | 15.31 | 0.3515 | 0.6393 | 0.55 | 0.5 | 66.0 | 46.7 | -0.36 [-0.44, -0.28] | 0/12 |
@@ -115,6 +119,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | LIIF, RDN encoder (DIV2K, continuous scale) | regression CNN, continuous scale | any | 22,320,835 | - | https://github.com/yinboc/liif |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | regression CNN | x4 | x4: 715,176 | 4 | satsr/train2.py |
 | IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | regression CNN | x4 | x4: 715,176 | 5 | satsr/train2.py |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | regression CNN | x4 | x4: 715,176 | 6 | satsr/train2.py |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | regression transformer | x4 | x4: 20,772,507 | 451 | satsr/train2.py |
 | SwinIR-M, classical (DF2K) | regression transformer | x2, x4, x8 | x2: 11,752,487, x4: 11,900,199 | 455 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | SwinIR-M, real-world degradations, PSNR loss | regression transformer | x4 | x4: 11,715,559 | 209 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |

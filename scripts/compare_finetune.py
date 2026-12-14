@@ -24,12 +24,13 @@ TILES = [
 
 
 def main():
-    cols = ["input", "bicubic", "imdn_p2", "imdn_p2r", "reference"]
-    labels = ["Satellite input, 50 cm", "Bicubic", "Before: imdn_p2", "After: fine-tuned on real pairs", "Aircraft photo"]
-    rows = [(lab, [crop(load("real_test", t, "20cm", n), 300, box) for n in cols]) for t, box, lab in TILES]
-    strip(rows, labels, "Before and after the real-pair fine-tune, 50 cm to 20 cm on real test tiles",
+    cols = ["input", "bicubic", "imdn_p2", "imdn_p2r", "imdn_p2c", "reference"]
+    labels = ["Satellite input, 50 cm", "Bicubic", "imdn_p2 (default)", "Real pairs, plain", "Real pairs, input-tied",
+              "Aircraft photo"]
+    rows = [(lab, [crop(load("real_test", t, "20cm", n), 260, box) for n in cols]) for t, box, lab in TILES]
+    strip(rows, labels, "imdn_p2 and two real-pair fine-tunes, 50 cm to 20 cm on real test tiles",
           "Real test pairs (Maxar Open Data CC BY-NC 4.0, NOAA public domain). Pixels enlarged without smoothing.",
-          OUT.parent / "finetune_compare.jpg", panel=300, hi=3)
+          OUT.parent / "finetune_compare.jpg", panel=260, hi=4)
 
 
 if __name__ == "__main__":

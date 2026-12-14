@@ -320,3 +320,11 @@ def test_shift_tolerant_l1_forgives_a_small_offset_but_not_blur():
     assert shift_tolerant_l1(moved, t, 3) < 1e-6                      # a shift within reach costs nothing
     assert shift_tolerant_l1(blurred, t, 3) > 0.05                    # blur still costs
     assert torch.nn.functional.l1_loss(moved, t) > shift_tolerant_l1(blurred, t, 3)   # plain L1 prefers the blur
+
+
+def test_lowpass_keeps_brightness_and_drops_detail():
+    from satsr.train2 import lowpass
+    t = torch.rand(1, 3, 32, 32)
+    lp = lowpass(t, 2.0)
+    assert abs(lp.mean().item() - t.mean().item()) < 0.02
+    assert (t - lp).abs().mean() > 3 * (lp - lp.mean()).abs().mean()

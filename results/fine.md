@@ -1,6 +1,6 @@
 # Phase 2 benchmark: 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m
 
-`python -m satsr.finerun --data sim --split test`, 2026-12-14T11:20:01Z, code 33f772e4d7, 53c7354a2d+dirty, 7b040c77eb+dirty, c67704feee.
+`python -m satsr.finerun --data sim --split test`, 2026-12-14T12:21:37Z, code 33f772e4d7, 53c7354a2d+dirty, 660fbd6d9c+dirty, 7b040c77eb+dirty, c67704feee.
 
 **Data.** 27 tiles of 120 m from 8 places (antakya, douma, goynuk, kahramanmaras, kanot, karakutuk, nahariya, rehovot), cut from OpenAerialMap drone and aerial mosaics (CC BY 4.0 (each item's own licence is recorded in the manifest)).
 
@@ -25,6 +25,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | Lanczos-4 (OpenCV) | target size | 37.87 | 30.88 | 0.9817 | 0.0440 | 0.93 | 0.0 | 0.0 | 36.4 | +0.79 [+0.76, +0.81] | 8/8 |
 | Real-SR, DF2K model (Tencent, NTIRE 2020) | x4 | 37.08 | 31.34 | 0.9794 | 0.0138 | 0.92 | 0.0 | 0.0 | 35.3 | +0.13 [-0.15, +0.45] | 5/8 |
 | Bicubic (OpenCV) | target size | 37.07 | 30.57 | 0.9783 | 0.0669 | 0.93 | 0.0 | 0.1 | 36.4 | - | - |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 36.08 | 34.19 | 0.9757 | 0.0360 | 1.06 | 0.0 | 0.0 | 41.1 | -0.64 [-1.72, +0.66] | 2/8 |
 | IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | x4 | 35.53 | 34.22 | 0.9743 | 0.0304 | 1.10 | 0.0 | 0.0 | 42.3 | -1.12 [-2.17, -0.01] | 2/8 |
 | IMDN, fine-tuned on real satellite pairs (this repo) | x4 | 35.28 | 30.62 | 0.9748 | 0.0231 | 0.94 | 0.0 | 0.0 | 34.6 | -1.70 [-1.99, -1.44] | 0/8 |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 35.21 | 35.11 | 0.9731 | 0.0364 | 1.11 | 0.0 | 0.0 | 42.8 | -1.47 [-2.22, -0.64] | 1/8 |
@@ -42,6 +43,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 35.94 | 31.43 | 0.9672 | 0.0379 | 0.99 | 0.0 | 0.2 | 41.0 | +3.45 [+2.94, +3.96] | 8/8 |
 | HAT-L, ImageNet-pretrained | x2 | 34.67 | 29.92 | 0.9573 | 0.0808 | 0.84 | 0.0 | 0.8 | 36.5 | +2.17 [+1.89, +2.46] | 8/8 |
 | HAT, ImageNet-pretrained | x2 | 34.65 | 29.91 | 0.9571 | 0.0808 | 0.84 | 0.0 | 0.8 | 36.5 | +2.15 [+1.87, +2.44] | 8/8 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 34.65 | 31.74 | 0.9605 | 0.0337 | 1.03 | 0.0 | 0.1 | 42.6 | +2.28 [+1.75, +2.87] | 8/8 |
 | DAT (DF2K) | x2 | 34.63 | 29.89 | 0.9568 | 0.0816 | 0.84 | 0.0 | 0.8 | 36.5 | +2.13 [+1.85, +2.40] | 8/8 |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 34.59 | 32.53 | 0.9629 | 0.0333 | 1.09 | 0.0 | 0.0 | 44.7 | +2.35 [+1.82, +2.98] | 8/8 |
 | SwinIR-M, classical (DF2K) | x2 | 34.58 | 29.86 | 0.9564 | 0.0825 | 0.84 | 0.0 | 0.8 | 36.5 | +2.07 [+1.80, +2.35] | 8/8 |
@@ -63,6 +65,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x4 | 32.76 | 29.93 | 0.9203 | 0.1330 | 0.94 | 0.0 | 3.2 | 49.9 | +3.67 [+3.06, +4.32] | 8/8 |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 32.34 | 30.07 | 0.9198 | 0.1229 | 0.99 | 0.1 | 2.0 | 48.0 | +3.39 [+2.93, +3.93] | 8/8 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 32.17 | 29.23 | 0.9096 | 0.1573 | 0.86 | 0.0 | 5.0 | 43.3 | +3.07 [+2.56, +3.57] | 8/8 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 31.85 | 29.42 | 0.9083 | 0.1324 | 0.94 | 0.1 | 2.8 | 45.2 | +2.81 [+2.44, +3.21] | 8/8 |
 | IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | x4 | 31.80 | 29.42 | 0.9094 | 0.1336 | 0.96 | 0.1 | 2.9 | 46.5 | +2.80 [+2.39, +3.23] | 8/8 |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 31.78 | 29.48 | 0.9113 | 0.1329 | 0.97 | 0.1 | 2.8 | 48.1 | +2.79 [+2.38, +3.22] | 8/8 |
 | LIIF, RDN encoder (DIV2K, continuous scale) | target size | 31.37 | 28.51 | 0.8941 | 0.1908 | 0.73 | 0.0 | 9.9 | 38.5 | +2.29 [+1.95, +2.63] | 8/8 |
@@ -87,6 +90,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 28.96 | 27.75 | 0.7919 | 0.3136 | 0.78 | 2.4 | 32.7 | 48.7 | +2.66 [+2.20, +3.19] | 8/8 |
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 28.59 | 27.30 | 0.7693 | 0.3643 | 0.63 | 0.0 | 47.1 | 45.9 | +2.20 [+1.75, +2.65] | 8/8 |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 28.46 | 27.29 | 0.7761 | 0.3369 | 0.75 | 3.0 | 36.4 | 48.7 | +2.14 [+1.76, +2.55] | 8/8 |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | x4 | 28.46 | 27.27 | 0.7714 | 0.3286 | 0.73 | 2.9 | 36.0 | 47.0 | +2.11 [+1.73, +2.51] | 8/8 |
 | IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | x4 | 28.46 | 27.27 | 0.7729 | 0.3357 | 0.74 | 2.6 | 36.8 | 47.2 | +2.13 [+1.75, +2.54] | 8/8 |
 | HAT-L, ImageNet-pretrained | x4 | 27.99 | 26.77 | 0.7529 | 0.4039 | 0.51 | 0.0 | 65.8 | 39.2 | +1.63 [+1.32, +1.94] | 8/8 |
 | HAT, ImageNet-pretrained | x4 | 27.97 | 26.75 | 0.7522 | 0.4049 | 0.51 | 0.0 | 66.0 | 39.2 | +1.61 [+1.31, +1.92] | 8/8 |
@@ -115,6 +119,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | LIIF, RDN encoder (DIV2K, continuous scale) | regression CNN, continuous scale | any | 22,320,835 | - | https://github.com/yinboc/liif |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | regression CNN | x4 | x4: 715,176 | 15 | satsr/train2.py |
 | IMDN, phase 2 fine-tuned on real satellite/aerial pairs (Hurricane Melissa, Jamaica) | regression CNN | x4 | x4: 715,176 | 16 | satsr/train2.py |
+| IMDN, phase 2 fine-tuned on real pairs, detail only, brightness tied to the input | regression CNN | x4 | x4: 715,176 | 16 | satsr/train2.py |
 | HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | regression transformer | x4 | x4: 20,772,507 | 2840 | satsr/train2.py |
 | SwinIR-M, classical (DF2K) | regression transformer | x2, x4, x8 | x2: 11,752,487, x4: 11,900,199 | 2402 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | SwinIR-M, real-world degradations, PSNR loss | regression transformer | x4 | x4: 11,715,559 | 1239 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |

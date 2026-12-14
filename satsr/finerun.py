@@ -41,7 +41,7 @@ F = protocol.FINE
 TRUTH = F["truth_gsd_m"]
 TARGETS = F["targets_gsd_m"]
 DEFAULT_METHODS = ["bicubic", "lanczos", "imdn_div2k", "imdn_sat", "imdn_real", "imdn_mix", "swinir", "swinir_real",
-                   "hat", "hat_l", "dat", "liif", "realesrnet", "realesrgan", "realsr_df2k", "imdn_p2", "imdn_p2r", "hat_p2"]
+                   "hat", "hat_l", "dat", "liif", "realesrnet", "realesrgan", "realsr_df2k", "imdn_p2", "imdn_p2r", "imdn_p2c", "hat_p2"]
 SAMPLE_TILES = 6
 ALIGN_PATCH_M, ALIGN_REACH_M = 8.0, 4.0     # real pairs: local alignment patches and search (fidelity.displacement)
 KEYS = ("psnr", "psnr_area", "ssim", "lpips", "sharpness", "invented", "lost", "consistency")
