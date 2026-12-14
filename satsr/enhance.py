@@ -6,8 +6,11 @@
     python -m satsr.enhance 0 --scale 2 --out live.mp4            # camera 0, live
     python -m satsr.enhance photo.jpg --model hat_p2              # any model in satsr/methods.py
 
-The default model is imdn_p2: IMDN (0.7 M parameters) trained on 10 cm aerial orthophotos turned
-into 50 cm inputs with the blur measured on real satellite images (satsr/train2.py). It runs at x4
+The default model is imdn_p2c: IMDN (0.7 M parameters) trained on 10 cm aerial orthophotos turned
+into 50 cm inputs with the blur measured on real satellite images, then fine-tuned with real
+satellite/aerial pairs that teach fine detail only, with the output's brightness tied to the input
+(satsr/train2.py). Its weights inherit CC BY-NC 4.0 from the Maxar satellite images in those pairs;
+imdn_p2 (--model imdn_p2, trained on CC BY 4.0 imagery only) is the choice for commercial use. It runs at x4
 and the result is area-averaged to the scale asked for, which is how the benchmark scores it; any
 scale from 1 to 4 works (40 cm from 50 cm is --scale 1.25, 10 cm is --scale 5 and is not offered:
 from one image it cannot be faithful). If its weights are missing they are downloaded from the
@@ -33,8 +36,9 @@ import torch.nn.functional as F
 from . import protocol
 from .methods import REGISTRY, NetSR, build
 
-RELEASE = "https://github.com/Kronbii/aerial-super-resolution/releases/download/v1.0"
-DOWNLOADABLE = {"imdn_p2": "imdn_p2.pth"}
+RELEASES = "https://github.com/Kronbii/aerial-super-resolution/releases/download"
+DOWNLOADABLE = {"imdn_p2c": ("v1.1", "imdn_p2c.pth"), "imdn_p2": ("v1.0", "imdn_p2.pth")}
+DEFAULT_MODEL = "imdn_p2c"
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".webp"}
 GEO_EXT = {".tif", ".tiff"}
 
@@ -42,12 +46,13 @@ GEO_EXT = {".tif", ".tiff"}
 def ensure_weights(model: str) -> None:
     if model not in DOWNLOADABLE:
         return
-    path = protocol.WEIGHTS_DIR / "phase2" / DOWNLOADABLE[model]
+    tag, fname = DOWNLOADABLE[model]
+    path = protocol.WEIGHTS_DIR / "phase2" / fname
     if path.exists():
         return
     import requests
     path.parent.mkdir(parents=True, exist_ok=True)
-    url = f"{RELEASE}/{DOWNLOADABLE[model]}"
+    url = f"{RELEASES}/{tag}/{fname}"
     print(f"downloading {model} weights from {url}", file=sys.stderr)
     r = requests.get(url, timeout=120)
     r.raise_for_status()
@@ -59,7 +64,7 @@ def ensure_weights(model: str) -> None:
 class Enhancer:
     """uint8 RGB in, uint8 RGB out at `scale`. Keeps the network on the GPU between calls."""
 
-    def __init__(self, model: str = "imdn_p2", scale: float = 2.0, device: str | None = None,
+    def __init__(self, model: str = DEFAULT_MODEL, scale: float = 2.0, device: str | None = None,
                  half: bool = True, tile: int = 768):
         if not 1.0 < scale <= 4.0:
             raise SystemExit("--scale must be above 1 and at most 4")
@@ -202,7 +207,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inputs", nargs="+", help="images, GeoTIFFs, videos, or a camera number")
     ap.add_argument("--scale", type=float, default=2.0, help="enlargement, above 1 and at most 4 (default 2)")
-    ap.add_argument("--model", default="imdn_p2", choices=sorted(n for n in REGISTRY if n not in ("bicubic", "lanczos")))
+    ap.add_argument("--model", default=DEFAULT_MODEL, choices=sorted(n for n in REGISTRY if n not in ("bicubic", "lanczos")))
     ap.add_argument("--out", default=None, help="output path (one input) or folder (several)")
     ap.add_argument("--device", default=None)
     ap.add_argument("--fp32", action="store_true", help="full precision on the GPU (default: half precision)")

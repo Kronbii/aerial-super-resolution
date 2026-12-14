@@ -52,7 +52,12 @@ terms apply to the training data.
 
 ## This project's weights
 
-`imdn_p2` (published as a release asset) was trained only on ICGC orthophotos (CC BY 4.0,
-Institut Cartogràfic i Geològic de Catalunya), starting from the IMDN authors' DIV2K weights.
-Credit the ICGC when you use it. The phase-1 models (`imdn_real`, `imdn_mix`, `imdn_sat`) were
-trained on Maxar Open Data (CC BY-NC 4.0) and are not published.
+- `imdn_p2c` (release v1.1, the default) is `imdn_p2` fine-tuned with real pairs: Maxar Open Data
+  satellite images (CC BY-NC 4.0) of Hurricane Melissa against NOAA aerial photos (public domain).
+  Its weights inherit CC BY-NC 4.0: non-commercial use, with credit to Maxar Technologies (Maxar
+  Open Data Program), the ICGC and NOAA.
+- `imdn_p2` (release v1.0) was trained only on ICGC orthophotos (CC BY 4.0, Institut Cartogràfic i
+  Geològic de Catalunya), starting from the IMDN authors' DIV2K weights. Credit the ICGC. It is the
+  one to use commercially.
+- The phase-1 models (`imdn_real`, `imdn_mix`, `imdn_sat`) were trained on Maxar Open Data
+  (CC BY-NC 4.0) and are not published.

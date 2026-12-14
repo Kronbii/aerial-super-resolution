@@ -72,8 +72,8 @@ def strip(rows, labels, title, note, path, panel=340, hi=None):
 
 
 def real_figure():
-    size, cols = "20cm", ["input", "bicubic", "hat", "imdn_p2", "reference"]
-    labels = ["Satellite input, 50 cm", "Bicubic", "HAT, pretrained", "This project (imdn_p2)", "Aircraft photo, the truth"]
+    size, cols = "20cm", ["input", "bicubic", "hat", "imdn_p2c", "reference"]
+    labels = ["Satellite input, 50 cm", "Bicubic", "HAT, pretrained", "This project (imdn_p2c)", "Aircraft photo, the truth"]
     rows = []
     for tile, box, lab in (("helene_06715D00_278100_3923760", (0.12, 0.08, 0.66), "North Carolina after Hurricane Helene, Oct 2024: WorldView-2 against a NOAA aircraft photo at 15 cm"),
                            ("la_fires_0C12B000_349260_3768060", (0.0, 0.0, 0.66), "Los Angeles after the January 2025 fires: WorldView-2 against a NOAA aircraft photo at 7.5 cm")):
@@ -84,8 +84,8 @@ def real_figure():
 
 
 def drone_figure():
-    size, cols = "10cm", ["input", "bicubic", "hat", "imdn_p2", "reference"]
-    labels = ["Input, 50 cm", "Bicubic", "HAT, pretrained", "This project (imdn_p2)", "Drone photo, the truth"]
+    size, cols = "10cm", ["input", "bicubic", "hat", "imdn_p2c", "reference"]
+    labels = ["Input, 50 cm", "Bicubic", "HAT, pretrained", "This project (imdn_p2c)", "Drone photo, the truth"]
     rows = []
     for tile, box, lab in (("rehovot_5c3fb2_670920_3531840", (0.3, 0.3, 0.33), "Rehovot, drone mosaic 5 cm"),
                            ("goynuk_9920d0_281280_4058880", (0.35, 0.25, 0.33), "Göynük, drone mosaic 5 cm")):
@@ -98,7 +98,7 @@ def drone_figure():
 def swipe_gif():
     tile, box, size = "helene_06715D00_278100_3923760", (0.0, 0.0, 1.0), "20cm"
     a = crop(load("real_test", tile, size, "bicubic"), 480, box)
-    b = crop(load("real_test", tile, size, "imdn_p2"), 480, box)
+    b = crop(load("real_test", tile, size, "imdn_p2c"), 480, box)
     frames = []
     xs = list(np.linspace(0.12, 0.88, 22)) + [0.88] * 6 + list(np.linspace(0.88, 0.12, 22)) + [0.12] * 6
     for f in xs:
@@ -107,7 +107,7 @@ def swipe_gif():
         c[:, max(0, x - 1):x + 1] = 255
         im = Image.fromarray(c)
         d = ImageDraw.Draw(im)
-        for txt, tx in (("Bicubic", 10), ("imdn_p2", 480 - 10 - d.textlength("imdn_p2", font=font(16, True)))):
+        for txt, tx in (("Bicubic", 10), ("This project", 480 - 10 - d.textlength("This project", font=font(16, True)))):
             d.rectangle([tx - 6, 8, tx + d.textlength(txt, font=font(16, True)) + 6, 34], fill=(0, 0, 0))
             d.text((tx, 10), txt, font=font(16, True), fill=INK)
         frames.append(im.convert("P", palette=Image.ADAPTIVE, colors=128))
@@ -116,17 +116,12 @@ def swipe_gif():
     print(f"wrote {p} ({p.stat().st_size // 1024} KB)")
 
 
-if __name__ == "__main__":
-    real_figure()
-    drone_figure()
-    swipe_gif()
-    website_plates()
 
 
 def website_plates(tile="helene_06715D00_278100_3923760"):
-    """Text-free split plates for the website: left the 50 cm input, right imdn_p2 at 20 cm, same ground,
+    """Text-free split plates for the website: left the 50 cm input, right imdn_p2c at 20 cm, same ground,
     nearest-neighbour enlargement, a 4 px dark seam down the middle."""
-    inp, out = load("real_test", tile, None, "input"), load("real_test", tile, "20cm", "imdn_p2")
+    inp, out = load("real_test", tile, None, "input"), load("real_test", tile, "20cm", "imdn_p2c")
     n_in, n_out = inp.shape[0], out.shape[0]          # 120 px at 0.5 m, 300 px at 0.2 m: the same 60 m
     for W, H, name in ((800, 800, "aerial_header_800.png"), (1600, 1000, "aerial_card_1600x1000.png")):
         # ground window: the whole 60 m tile wide, cropped to the plate's aspect, centred
@@ -142,3 +137,10 @@ def website_plates(tile="helene_06715D00_278100_3923760"):
         p.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(plate).save(p, optimize=True)
         print(f"wrote {p} ({p.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    real_figure()
+    drone_figure()
+    swipe_gif()
+    website_plates()

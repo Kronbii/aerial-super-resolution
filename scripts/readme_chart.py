@@ -14,7 +14,8 @@ from matplotlib import font_manager  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SURFACE, INK, MUTE, GRID = "#191919", "#efefef", "#9c9c9c", "#2c2c2c"
 OURS, GAN, OTHER = "#338ced", "#e76624", "#7a7a7a"     # validated on the dark surface (dataviz palette)
-NAMES = {"imdn_p2": "This project, phase 2", "imdn_mix": "This project, phase 1", "bicubic": "Bicubic",
+NAMES = {"imdn_p2c": "This project (default)", "imdn_p2": "Synthetic training only", "imdn_mix": "Phase 1",
+         "bicubic": "Bicubic",
          "hat": "HAT", "hat_l": "HAT-L", "liif": "LIIF", "realesrgan": "Real-ESRGAN (GAN)", "swinir": "SwinIR",
          "realsr_df2k": "Real-SR", "hat_p2": "HAT retrained here"}
 
@@ -30,14 +31,19 @@ def main(target=0.2):
     ax.set_facecolor(SURFACE)
     for x in rows:
         n, m = x["method"], x["mean"]
-        col = OURS if n in ("imdn_p2", "imdn_mix", "imdn_sat", "imdn_real", "hat_p2") else GAN if n == "realesrgan" else OTHER
-        ax.scatter(m["lost"], m["invented"], s=90 if col != OTHER else 55, color=col, edgecolor=SURFACE, linewidth=2, zorder=3)
+        if n == "imdn_p2r":
+            continue          # the shadow-lifting experiment: in the results tables, not worth a dot here
+        col = OURS if n in ("imdn_p2c", "imdn_p2", "imdn_mix", "imdn_sat", "imdn_real", "hat_p2") else GAN if n == "realesrgan" else OTHER
+        big = n == "imdn_p2c"
+        ax.scatter(m["lost"], m["invented"], s=170 if big else 90 if col != OTHER else 55, color=col,
+                   edgecolor=INK if big else SURFACE, linewidth=2, zorder=3)
         if n in NAMES:
-            dx, ha = (-1.2, "right") if n == "realsr_df2k" else (1.2, "left")
+            dx, ha = (1.2, "left")
             if n in ("hat", "swinir", "hat_l"):
                 continue          # these sit on top of each other next to bicubic; one label covers them
             label = NAMES[n] + (", SwinIR, DAT, HAT-L" if n == "liif" and False else "")
-            ax.annotate(label, (m["lost"], m["invented"]), xytext=(m["lost"] + dx, m["invented"] + 0.07), ha=ha,
+            dy = -0.2 if n == "realsr_df2k" else 0.07
+            ax.annotate(label, (m["lost"], m["invented"]), xytext=(m["lost"] + dx, m["invented"] + dy), ha=ha,
                         color=INK if col != OTHER else MUTE, fontsize=10, zorder=4)
     hat = next(x for x in rows if x["method"] == "hat")["mean"]
     ax.annotate("HAT, SwinIR, DAT, HAT-L (pretrained)", (hat["lost"], hat["invented"]), xytext=(hat["lost"] - 2, 0.12),
@@ -51,7 +57,7 @@ def main(target=0.2):
     for s in ax.spines.values():
         s.set_visible(False)
     ax.tick_params(colors=MUTE, labelsize=9, length=0)
-    ax.text(0.01, 1.07, "Half the lost detail back: 50 cm satellite to 20 cm, 65 real test tiles", transform=ax.transAxes,
+    ax.text(0.01, 1.07, "Real detail back, little invented: 50 cm satellite to 20 cm, 65 real test tiles", transform=ax.transAxes,
             color=INK, fontsize=12.5, fontweight="normal")
     ax.text(0.01, 1.02, "One dot per method; bottom left is best. The big pretrained models barely move from bicubic.", transform=ax.transAxes,
             color=MUTE, fontsize=10)
