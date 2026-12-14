@@ -1,6 +1,6 @@
 # Phase 2 benchmark, real pairs: 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m
 
-`python -m satsr.finerun --data real --split test`, 2026-12-13T00:09:21Z, code 33f772e4d7.
+`python -m satsr.finerun --data real --split test`, 2026-12-13T10:38:33Z, code 33f772e4d7, ac459179b8+dirty.
 
 **Data.** 65 tiles of 60 m from 17 satellite images in 2 events (helene, la_fires). Input: Maxar Open Data Program, 'visual' product (pan-sharpened RGB, 8-bit); only WorldView-2 and GeoEye-1, whose native resolution is 0.4-0.55 m, so the input is close to a true 0.5 m image, area-averaged to 0.5 m. Reference: NOAA Emergency Response Imagery (public domain), 15 cm or 7.5 cm, 8-bit RGB, area-averaged onto the input's grid at each target. A target is scored only where the aerial image is at least 1.3x finer than it.
 
@@ -28,6 +28,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 18.57 | 17.47 | 0.4626 | 0.3129 | 0.92 | 2.4 | 2.3 | 42.3 | -0.25 [-0.30, -0.21] | 0/17 |
 | Real-ESRGAN x2plus / x4plus | x2 | 18.53 | 17.46 | 0.4726 | 0.2840 | 0.83 | 1.4 | 7.9 | 32.5 | -0.30 [-0.36, -0.23] | 0/17 |
 | Real-ESRNet x4plus (no GAN loss) | x4 | 18.41 | 17.30 | 0.4745 | 0.2909 | 0.94 | 1.6 | 8.0 | 37.6 | -0.42 [-0.50, -0.36] | 0/17 |
+| HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 18.37 | 17.26 | 0.4671 | 0.2890 | 0.96 | 2.2 | 6.0 | 38.3 | -0.45 [-0.49, -0.40] | 0/17 |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 18.36 | 17.26 | 0.4597 | 0.2888 | 0.99 | 2.5 | 3.0 | 41.6 | -0.46 [-0.52, -0.40] | 0/17 |
 | SwinIR-M, real-world degradations, PSNR loss | x4 | 18.34 | 17.23 | 0.4722 | 0.2998 | 0.95 | 1.8 | 8.4 | 37.1 | -0.48 [-0.54, -0.43] | 0/17 |
 
@@ -49,6 +50,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 18.27 | 17.20 | 0.4273 | 0.4019 | 0.87 | 2.6 | 6.7 | 43.4 | -0.28 [-0.34, -0.24] | 0/17 |
 | Real-ESRGAN x2plus / x4plus | x2 | 18.23 | 17.20 | 0.4404 | 0.3470 | 0.78 | 1.8 | 13.4 | 32.6 | -0.33 [-0.39, -0.27] | 0/17 |
 | Real-ESRNet x4plus (no GAN loss) | x4 | 18.11 | 17.04 | 0.4439 | 0.3739 | 0.86 | 1.9 | 16.1 | 37.8 | -0.45 [-0.52, -0.39] | 0/17 |
+| HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 18.06 | 16.99 | 0.4365 | 0.3693 | 0.89 | 2.5 | 14.0 | 38.4 | -0.48 [-0.53, -0.43] | 0/17 |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 18.06 | 16.99 | 0.4266 | 0.3645 | 0.93 | 2.8 | 8.3 | 42.0 | -0.49 [-0.55, -0.43] | 0/17 |
 | SwinIR-M, real-world degradations, PSNR loss | x4 | 18.04 | 16.97 | 0.4416 | 0.3829 | 0.87 | 2.1 | 16.7 | 37.2 | -0.51 [-0.56, -0.46] | 0/17 |
 
@@ -70,6 +72,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x4 | 17.91 | 16.89 | 0.3973 | 0.5312 | 0.78 | 1.9 | 24.6 | 51.2 | -0.36 [-0.43, -0.30] | 0/17 |
 | Real-ESRNet x4plus (no GAN loss) | x4 | 17.82 | 16.78 | 0.4233 | 0.4751 | 0.72 | 1.8 | 36.6 | 37.8 | -0.45 [-0.52, -0.40] | 0/17 |
 | Real-ESRGAN x2plus / x4plus | x4 | 17.77 | 16.79 | 0.4093 | 0.3937 | 0.70 | 2.7 | 20.8 | 31.6 | -0.51 [-0.58, -0.44] | 0/17 |
+| HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 17.76 | 16.72 | 0.4167 | 0.4624 | 0.74 | 2.3 | 35.2 | 38.3 | -0.49 [-0.54, -0.45] | 0/17 |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 17.76 | 16.73 | 0.4041 | 0.4744 | 0.79 | 2.4 | 26.9 | 42.0 | -0.50 [-0.56, -0.45] | 0/17 |
 | SwinIR-M, real-world degradations, PSNR loss | x4 | 17.75 | 16.71 | 0.4210 | 0.4797 | 0.73 | 1.9 | 37.7 | 37.1 | -0.51 [-0.57, -0.46] | 0/17 |
 
@@ -90,6 +93,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | x4 | 16.14 | 15.31 | 0.3515 | 0.6393 | 0.55 | 0.5 | 66.0 | 46.7 | -0.36 [-0.44, -0.28] | 0/12 |
 | IMDN, fine-tuned on satellite tiles, simulated sensor blur (this repo) | x4 | 16.07 | 15.24 | 0.3471 | 0.6638 | 0.57 | 0.6 | 68.1 | 58.4 | -0.42 [-0.52, -0.34] | 0/12 |
 | Real-ESRNet x4plus (no GAN loss) | x4 | 15.98 | 15.13 | 0.3780 | 0.5977 | 0.51 | 1.0 | 68.2 | 35.7 | -0.52 [-0.59, -0.45] | 0/12 |
+| HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | x4 | 15.97 | 15.11 | 0.3785 | 0.5955 | 0.50 | 1.4 | 65.9 | 36.6 | -0.53 [-0.61, -0.46] | 0/12 |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | x4 | 15.96 | 15.11 | 0.3660 | 0.6025 | 0.55 | 0.9 | 64.2 | 39.8 | -0.54 [-0.62, -0.46] | 0/12 |
 | SwinIR-M, real-world degradations, PSNR loss | x4 | 15.94 | 15.09 | 0.3782 | 0.6062 | 0.50 | 1.1 | 69.5 | 35.1 | -0.56 [-0.64, -0.48] | 0/12 |
 | Real-ESRGAN x2plus / x4plus | x4 | 15.85 | 15.06 | 0.3489 | 0.4664 | 0.61 | 3.4 | 32.2 | 30.5 | -0.65 [-0.73, -0.57] | 0/12 |
@@ -106,6 +110,7 @@ None of these replaces looking at the images: see the review pack (AUDIT.md, par
 | IMDN, fine-tuned on real pairs + random blur and noise (this repo) | regression CNN | x4, x10 | x4: 715,176 | 4 | satsr/train.py |
 | LIIF, RDN encoder (DIV2K, continuous scale) | regression CNN, continuous scale | any | 22,320,835 | - | https://github.com/yinboc/liif |
 | IMDN, phase-2 training (Catalan 10 cm, measured blur) | regression CNN | x4 | x4: 715,176 | 4 | satsr/train2.py |
+| HAT, phase-2 training (same data and recipe; stopped at 6,000 of 30,000 iterations, curve flat from 2,000) | regression transformer | x4 | x4: 20,772,507 | 451 | satsr/train2.py |
 | SwinIR-M, classical (DF2K) | regression transformer | x2, x4, x8 | x2: 11,752,487, x4: 11,900,199 | 455 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | SwinIR-M, real-world degradations, PSNR loss | regression transformer | x4 | x4: 11,715,559 | 209 | https://github.com/JingyunLiang/SwinIR (v0.0 release) |
 | HAT, ImageNet-pretrained | regression transformer | x2, x4 | x2: 20,624,795, x4: 20,772,507 | 1147 | https://github.com/XPixelGroup/HAT |

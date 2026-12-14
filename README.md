@@ -47,6 +47,7 @@ Sharper is easy; sharper *and true* is the job. Each dot is a method. The large 
 |:---|---:|---:|---:|
 | Bicubic | 50.6 | 0.3 | 0.606 |
 | HAT, pretrained (20.8 M parameters) | 44.8 | 0.5 | 0.581 |
+| HAT, retrained here like imdn_p2 | 35.2 | 2.3 | 0.462 |
 | Real-ESRGAN (GAN) | 20.8 | 2.7 | 0.394 |
 | **imdn_p2, this project (0.7 M)** | **26.9** | 2.4 | **0.474** |
 
@@ -109,7 +110,7 @@ The benchmark is the project. Things it does that most super-resolution results 
 
 ### What the benchmark found
 
-- **Training data beats architecture.** The same small IMDN goes from no better than bicubic to recovering half the lost detail when trained on aerial imagery with the measured blur. HAT, retrained the same way, came out softer than IMDN and was stopped at 6,000 iterations once its validation curve had been flat since 2,000.
+- **Training data beats architecture.** The same small IMDN goes from no better than bicubic to recovering half the lost detail when trained on aerial imagery with the measured blur. HAT, retrained the same way (stopped at 6,000 iterations once its validation curve had been flat since 2,000), improves a lot on its pretrained self but still loses more real detail than IMDN on the real test (35.2 against 26.9 per 100 at 20 cm), invents about as much, and is about 150× slower.
 - **Big pretrained models do not transfer to real satellite input.** HAT, HAT-L, SwinIR and DAT land within 0.05 dB of each other and of bicubic.
 - **Simulated scores flatter the models trained on the same simulation.** A phase-1 model scored +2.15 dB on simulated inputs and +0.73 dB on real ones. That gap is why the real pairs exist.
 - **The best checkpoint by validation PSNR was the untrained one.** On real pairs PSNR rewards blur, so the trainer ships the last checkpoint and logs sharpness and invented detail at every validation instead.
