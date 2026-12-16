@@ -209,6 +209,8 @@ const SLOT = ["A", "B", "C", "D", "E", "F"];
 const COL = n => `var(--${SLOT[n]})`;
 const FLAGS = [["inv", "invented detail"], ["dist", "distorted"], ["blur", "too blurry"], ["art", "artefacts"]];
 const PRESETS = [
+  ["Shortlist for production", ["bicubic", "realsr_df2k", "imdn_p2c", "imdn_mix", "realesrgan", "reference"]],
+  ["Shortlist, HAT-L as the baseline", ["hat_l", "realsr_df2k", "imdn_p2c", "imdn_mix", "realesrgan", "reference"]],
   ["Ours against the best pretrained", ["imdn_p2c", "hat_p2", "hat", "reference"]],
   ["Real-pair fine-tunes against imdn_p2", ["imdn_p2", "imdn_p2c", "imdn_p2r", "reference"]],
   ["Faithful against GAN", ["imdn_p2c", "imdn_mix", "realesrgan", "realsr_df2k", "reference"]],
