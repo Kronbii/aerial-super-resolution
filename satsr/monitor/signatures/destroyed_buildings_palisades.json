@@ -1,0 +1,17 @@
+{
+ "label": "a house lost to fire (learned in Palisades)",
+ "note": "5774 buildings destroyed by the Palisades fire, first clear images after 2025-01-07, read over 30 m",
+ "where": "buildings",
+ "change": {
+  "blue": 0.00854,
+  "green": 0.01051,
+  "red": 0.02452,
+  "nir": -0.04044,
+  "rededge1": 0.01093,
+  "rededge2": -0.02724,
+  "rededge3": -0.03889,
+  "nir08": -0.04038,
+  "swir16": 0.02455,
+  "swir22": 0.03912
+ }
+}

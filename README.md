@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4%2B-red.svg)](https://pytorch.org/)
-[![Tests](https://img.shields.io/badge/tests-42%20passing-brightgreen.svg)](tests/test_core.py)
+[![Tests](https://img.shields.io/badge/tests-62%20passing-brightgreen.svg)](tests/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p align="center"><img src="results/figures/readme/swipe.gif" width="480" alt="A swipe between bicubic and this project's model on a real 50 cm WorldView-2 image of mobile homes and a road in North Carolina, enlarged to 20 cm"></p>
@@ -12,7 +12,7 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><b>43% less</b><br><sub>real detail lost than bicubic at 20 cm, inventing a third as much as before, on 65 real satellite tiles</sub></td>
+<td align="center" width="25%"><b>Real detail</b><br><sub>agreement with the aircraft photo at the finest scales up from 0.116 to 0.128 at 20 cm, on 65 real satellite tiles; plain sharpening adds nothing</sub></td>
 <td align="center" width="25%"><b>18 fps</b><br><sub>live video, 640×360 to 1280×720, on an entry-level laptop GPU (RTX 5050)</sub></td>
 <td align="center" width="25%"><b>0.7 M</b><br><sub>parameters, 29× fewer than HAT</sub></td>
 <td align="center" width="25%"><b>16 methods</b><br><sub>benchmarked on 4 test sets, with a blind human review</sub></td>
@@ -37,20 +37,26 @@ The part that took the most work is knowing whether it is right. Most super-reso
 
 The drone tests start from 5 cm drone mosaics (OpenAerialMap), shrunk to 50 cm by a model of the satellite sensor, in places never used for training. The cars, kerbs and rooftop units come back; bicubic and the large pretrained models stay soft.
 
-### Recovered versus invented
+### True detail versus invented detail
 
-![Detail lost against detail invented for every method on the real test set at 20 cm](results/figures/readme/fidelity_20cm.png)
+![True detail against invented detail for every method on the real test set at 20 cm, with sharpened bicubic as a control](results/figures/readme/fidelity_20cm.png)
 
-Sharper is easy; sharper *and true* is the job. Each dot is a method. The large pretrained transformers (HAT, SwinIR, DAT) sit next to bicubic: on real satellite input they barely change it. The GAN (Real-ESRGAN) recovers the most detail but invents the most. The default model recovers 43% of what bicubic loses and invents little more than the pretrained ones. It got there in two steps: training on aerial imagery with the measured sensor blur recovered the detail (the "synthetic training only" dot), then fine-tuning on real satellite/aircraft pairs cut what it invents to a third while keeping the detail.
+Sharper is easy; sharper *and true* is the job. **True detail** is how well the output's finest structure agrees with the aircraft photo (Fourier ring correlation at 0.3 to 0.5 cycles per input pixel, just below what the input can hold). Sharpening cannot raise it: a sharpening filter scales each frequency, and the correlation ignores scale. The sharpened-bicubic controls prove the point. They "lose" as little contrast as the best models and recover no detail at all.
 
-| 20 cm from 50 cm, 65 real test tiles | Detail lost ↓ | Invented ↓ | LPIPS ↓ |
-|:---|---:|---:|---:|
-| Bicubic | 50.6 | 0.3 | 0.606 |
-| HAT, pretrained (20.8 M parameters) | 44.8 | 0.5 | 0.581 |
-| HAT, retrained here like imdn_p2 | 35.2 | 2.3 | 0.462 |
-| Real-ESRGAN (GAN) | 20.8 | 2.7 | 0.394 |
-| imdn_p2, synthetic training only | 26.9 | 2.4 | 0.474 |
-| **imdn_p2c, this project's default (0.7 M)** | **28.8** | **0.8** | 0.490 |
+| 20 cm from 50 cm, 65 real test tiles | True detail ↑ | Gain over bicubic, ×1000 (95% interval, by satellite image) | Invented ↓ | LPIPS ↓ |
+|:---|---:|---:|---:|---:|
+| Bicubic | 0.116 | | 0.3 | 0.606 |
+| Bicubic, sharpened (control) | 0.116 | 0.0 [−0.8, +0.8] | 1.5 | 0.532 |
+| HAT, pretrained (20.8 M parameters) | 0.120 | +3.5 [+1.9, +5.2] | 0.5 | 0.581 |
+| SwinIR, pretrained for messy inputs | 0.136 | +22.0 [+10.5, +33.5] | 1.9 | 0.480 |
+| Real-ESRGAN (GAN), pretrained for messy inputs | 0.135 | +21.5 [+10.2, +32.9] | 2.7 | 0.394 |
+| HAT, retrained here like imdn_p2 | **0.139** | **+24.5** [+15.3, +33.7] | 2.3 | 0.462 |
+| imdn_p2, synthetic training only (0.7 M) | 0.127 | +12.2 [+7.0, +17.3] | 2.4 | 0.474 |
+| **imdn_p2c, this project's default (0.7 M)** | 0.128 | +13.3 [+7.4, +19.3] | **0.8** | 0.490 |
+
+So the default recovers real detail, almost four times what the pretrained HAT adds, with little invented. The gain is small in absolute terms: most of what looks crisper is contrast. Two routes recover more, and both invent two to three times as much: HAT retrained here, at 29 times the size and about 150 times the run time, and public models that were trained on random blur, noise and compression (SwinIR's and Real-ESRGAN's real-world versions).
+
+> **Corrected 22 December 2026.** This page used to lead with "43% less real detail lost". That measure counts contrast, and sharpening bicubic scores just as well on it ([AUDIT.md](AUDIT.md), F1).
 
 | Drone test, gain over bicubic (95% interval, by place) | 30 cm | 20 cm | 10 cm |
 |:---|---:|---:|---:|
@@ -96,13 +102,26 @@ The default model's weights (2.9 MB) download from the [release](https://github.
 
 ---
 
+## Watch an area change over time
+
+One sharp image does not say what happened to a place. `satsr.monitor` follows an area through years of free 10 m Sentinel-2 images and reports what changed, where, and between which two dates: each pixel is compared with its own normal year, and a few labelled examples are enough to look for one kind of change in particular.
+
+```bash
+python -m satsr.monitor areas/eaton.json     # a web report, a GeoTIFF of changes, a GeoJSON of dated patches
+```
+
+Tested on houses that inspectors visited one by one after the January 2025 Los Angeles fires, with every choice made on one fire and the other scored once: a destroyed house outranks an undamaged one 97% of the time from the first image after the fire. It has only been tested on fire so far. Enlarging the images before looking for change helps little, so the pipeline detects at 10 m and uses super-resolution to show what it found. Results, limits and how to rerun them: [MONITORING.md](MONITORING.md).
+
+---
+
 ## How it is evaluated
 
 The benchmark is the project. Things it does that most super-resolution results do not:
 
 - **Real pairs as the exam.** 65 test tiles from 17 satellite images (WorldView-2 and GeoEye-1 over North Carolina after Hurricane Helene and Los Angeles after the January 2025 fires), each matched to a NOAA aircraft photo at 7.5 to 15 cm. Tiles are chosen where Microsoft's building footprints say there are buildings, located by cross-correlation, colour-matched, and the reference is warped onto the satellite's own geometry in 8 m patches, because roofs lean differently from different viewing angles. The warp is computed from the plain bicubic enlargement, so no model's output steers it ([satsr/realfine.py](satsr/realfine.py), [satsr/fidelity.py](satsr/fidelity.py)).
-- **Measures beyond PSNR.** Sharpness against the reference, real detail lost, detail invented, and whether the output still agrees with its input. On real pairs PSNR barely separates methods and even favours blur, because light and shadows differ between two photographs; these measures and the eyes decide.
-- **Intervals that count images, not tiles.** Tiles cut from one satellite image are not independent, so confidence intervals resample whole images (or places).
+- **Measures beyond PSNR.** True detail (above), sharpness against the reference, contrast lost, detail invented, and whether the output still agrees with its input. On real pairs PSNR barely separates methods and even favours blur, because light and shadows differ between two photographs; these measures and the eyes decide.
+- **Sharpening as a control.** Bicubic followed by an unsharp mask runs through the whole benchmark. A measure it can win is a measure of contrast.
+- **Intervals that count images, not tiles.** Tiles cut from one satellite image are not independent, so each interval is a Student-t interval over whole images (or places).
 - **The sensor blur is measured, not assumed.** Fitting the power spectrum of real 50 cm images against their aircraft references gives a blur of 0.40 to 0.65 input pixels, against the 0.39 usually assumed. A pixel-matching fit was tried first and is wrong for real pairs: leftover misplacement pushes it to the largest blur tried ([satsr/calibrate.py](satsr/calibrate.py)).
 - **A blind visual review.** A self-contained review pack shows each scene's outputs shuffled behind letters, with bicubic, a GAN and the true reference hidden among them as controls ([satsr/review.py](satsr/review.py)).
 - **A light table for looking closely.** Up to six methods side by side with synced zoom and a shared cursor, a swipe, a blink comparator that catches invented detail, every output size at once, and per-panel ratings and notes ([satsr/dashboard.py](satsr/dashboard.py)):
@@ -111,9 +130,9 @@ The benchmark is the project. Things it does that most super-resolution results 
 
 ### What the benchmark found
 
-- **Real pairs teach restraint, if their lighting is kept out.** Fine-tuning on 122 real satellite/aircraft pairs (Hurricane Melissa, Jamaica, 15 cm photos) with a plain pixel loss made the model blur (the photos are a different moment and angle, so blur is the safe bet). A loss that forgives a few pixels of misplacement fixed that, but the model then learned the aircraft photos' lighting and lifted shadows by 20 grey levels. Teaching only fine detail from the photos, and tying the output's brightness to the input, gave the default: nearly the same real detail as before, a third of the invented detail, shadows unchanged.
-- **Training data beats architecture.** The same small IMDN goes from no better than bicubic to recovering half the lost detail when trained on aerial imagery with the measured blur. HAT, retrained the same way (stopped at 6,000 iterations once its validation curve had been flat since 2,000), improves a lot on its pretrained self but still loses more real detail than IMDN on the real test (35.2 against 26.9 per 100 at 20 cm), invents about as much, and is about 150× slower.
-- **Big pretrained models do not transfer to real satellite input.** HAT, HAT-L, SwinIR and DAT land within 0.05 dB of each other and of bicubic.
+- **Real pairs teach restraint, if their lighting is kept out.** Fine-tuning on 122 real satellite/aircraft pairs (Hurricane Melissa, Jamaica, 15 cm photos) with a plain pixel loss made the model blur (the photos are a different moment and angle, so blur is the safe bet). A loss that forgives a few pixels of misplacement fixed that, but the model then learned the aircraft photos' lighting and lifted shadows by 20 grey levels. Teaching only fine detail from the photos, and tying the output's brightness to the input, gave the default: the same true detail as before, a third of the invented detail, shadows unchanged.
+- **Training data first, then size.** Trained on aerial imagery with the measured blur, the 0.7 M IMDN recovers more true detail on real satellite images than the 20.8 M HAT does as published (+8.6 [+4.2, +13.0], ×1000 at 20 cm). Given the same training, HAT recovers about twice as much as IMDN again (+12.3 [+6.9, +17.8] over it), though its training stopped at 6,000 iterations. An earlier version of this page said the opposite; it relied on the contrast measure.
+- **What a pretrained model was trained on decides whether it transfers.** HAT, HAT-L, SwinIR and DAT, trained on cleanly shrunk photos, all land within 0.05 dB of bicubic and add little true detail (+3.5, ×1000 at 20 cm). The versions of SwinIR and Real-ESRNet trained on random blur, noise and compression add +22, without any training on aerial images here.
 - **Simulated scores flatter the models trained on the same simulation.** A phase-1 model scored +2.15 dB on simulated inputs and +0.73 dB on real ones. That gap is why the real pairs exist.
 - **The best checkpoint by validation PSNR was the untrained one.** On real pairs PSNR rewards blur, so the trainer ships the last checkpoint and logs sharpness and invented detail at every validation instead.
 
@@ -146,9 +165,11 @@ satsr/
   review.py       the blind review pack
   dashboard.py    the light table
   methods.py      every method behind one interface
+  monitor/        change monitoring over a Sentinel-2 series
+areas/            areas to monitor, one small file each
 results/          benchmark tables (Markdown and JSON), speed, figures
 scripts/          phase scripts, figures, speed
-tests/            42 tests
+tests/            62 tests
 ```
 
 Reproduce: `python -m satsr.weights` (third-party weights, hash-checked), `python -m satsr.realfine build --event helene` and the other events, `python -m satsr.finerun --data real`, `python -m satsr.dashboard`. Heavy jobs on a shared machine go through `tools/heavy.sh`.
