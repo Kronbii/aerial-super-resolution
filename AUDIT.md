@@ -70,10 +70,25 @@ rest are the reviewer's findings, marked as it marked them.
 | E8 | **Statements in reports and images that the code does not back.** (a) Comparison images made for a client said "Every column gets the same input"; the Sentinel-2 models got four-band reflectance and the others 8-bit colour, and at ×10 only ours is native. (b) The "consistency" column in the real-input tables is measured against the simulated sensor and has no caveat. (c) The reports are stamped "commit None" and were assembled from results cached across several versions of the code. (d) The protocol says 630 training and 60 test tiles; the real counts are 467 and 44. | Wording and traceability. (a) matters most because that image was already shared. | (b) and a wrong sentence in `NOTICE.md` are fixed. (a), (c), (d) open. |
 | E9 | **Phase-2 scenes overlap in kind with phase-1 training.** 12 of the 31 phase-2 tiles are drone images of the 2023 Turkey earthquake, the same event and week as 70 satellite training tiles of our phase-1 models (18–31 km apart, no shared ground). | A mild advantage for our phase-1 models in phase 2. | Verified by the reviewer. Open. |
 
+### F. Second audit, 22 December 2026
+
+A pass over all of the code and the public claims, before the project moved on to change monitoring. Checks are in `tests/test_core.py` and `scripts/audit/`.
+
+| # | Problem | What it affects | Status |
+|:-:|:---|:---|:---|
+| F1 | **"Real detail lost" measures contrast, not detail.** Bicubic followed by an unsharp mask (no model at all) scores 20.1 lost and 1.5 invented at 20 cm on the real pairs, as good as the best models (`imdn_p2c`: 28.8 and 0.8). | The headline "43% less real detail lost", the README chart, and "training data beats architecture". | **Fixed.** New measure `true_detail` (Fourier ring correlation with the reference), which sharpening cannot raise: the control gains 0.0 [−0.8, +0.8] ×1000. Our models do gain: `imdn_p2c` +13.3 [+7.4, +19.3], pretrained HAT +3.5 [+1.9, +5.2]. HAT retrained here gains most, +24.5 [+15.3, +33.7], so the earlier choice of the small model over it rests on speed and invented detail, not on recovered detail. Two sharpened controls are now part of every run. |
+| F2 | **Tiled output had seams.** IMDN's channel attention uses the mean and spread of its whole input, so each window of a large image got its own correction. Against a single pass the output differed by up to 77 grey levels, with steps of 14 to 21 at window borders. The earlier line "tiled inference is exact" was wrong. | Large images and GeoTIFFs from `satsr.enhance`; not the benchmark, whose tiles run whole. | **Fixed.** Attention is measured per window first and applied as a smooth field, so windows meet without a step. |
+| F3 | **Intervals were too narrow.** A percentile bootstrap over 5 to 17 images covers the truth 84 to 93% of the time, not 95%. | Every interval in the phase-2 reports. | **Fixed.** Student-t intervals over images; 95% coverage in simulation. |
+| F4 | **The tool did not produce what the benchmark scored** at ×1.25, ×1.67 and ×2.5: it resized with a different filter (up to 16 grey levels apart). | `satsr.enhance` at fractional factors. | **Fixed.** Same area weights in both, tested. |
+| F5 | **GeoTIFF handling.** No-data pixels were enlarged as black and bled into the image; the first three bands were taken as red, green, blue whatever the file said. | `satsr.enhance` on real scenes. | **Fixed.** Mask kept, bands read from the file or given with `--bands`. |
+| F6 | **Benchmark results could outlive the weights that made them.** Resuming matched on the method's name only. | Any re-run after retraining under the same name. | **Fixed.** Results carry a fingerprint of the weights and the version of the measures. |
+| F7 | **Training noise was not seeded,** so a training run could not be repeated exactly. | Phase-2 training. | **Fixed** for future runs. |
+| F8 | **`--consistency` in `train2` ignores the sensor's blur.** It compares a box-shrunk output with an input that was blurred first, which pushes the model towards soft output. | Probably part of why `imdn_p2c` is softer than `imdn_p2` (sharpness 0.61 against 0.79 at 20 cm). Not tested. | Open. |
+
 **Checked and found correct by the reviewer:** no shared image, place or pixel between
 training, validation and test; the stored scores reproduce with the current code; the
 resampling steps are aligned to within 0.02 pixel (so E1 is in the data, not the resizing);
-tiled inference is exact; colour and band order are right everywhere, including the
+colour and band order are right everywhere, including the
 Sentinel-2 bands fed to SEN2SR and LDSR-S2; the metric formulas match their definitions.
 
 ---
@@ -102,7 +117,8 @@ Sentinel-2 bands fed to SEN2SR and LDSR-S2; the metric formulas match their defi
 - "Ours beats HAT" or "ours beats SwinIR" on real inputs. After alignment the lead is +0.17 dB, a tie in one of two towns (E2), with HAT untuned (A4).
 - "Only ours beats bicubic at ×10" (E5).
 - Anything from the building-detection tables as a ranking. On them, ours is behind SwinIR and HAT (E7).
-- Any ± value as stated. They are all too narrow (E3).
+- Any ± value in the phase-1 tables. They are too narrow (E3). Phase-2 intervals count images since 22 December (F3).
+- "43% less real detail lost", or any ranking by detail lost (F1).
 - Any simulated-input score of `imdn_sat` or `imdn_mix`, including the Beirut split (A1, E4).
 - The phase-2 lead of the tuned model (A1).
 - "LIIF wins at 40 cm" (A3).

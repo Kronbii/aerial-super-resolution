@@ -30,7 +30,7 @@ def main() -> None:
     rng = np.random.default_rng(0)
     for model, half in CASES:
         for scale in SCALES:
-            enh = Enhancer(model, scale, "cuda", half=half, tile=4096)
+            enh = Enhancer(model, scale, "cuda", half=half)
             for w, h in FRAMES:
                 if model == "hat_p2" and w > 640:
                     continue      # minutes per frame; one size shows the gap

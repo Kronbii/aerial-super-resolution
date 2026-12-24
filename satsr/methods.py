@@ -44,14 +44,29 @@ class Method:
     def info(self) -> dict:
         return {"name": self.name, "label": self.label, "family": self.family}
 
+    def fingerprint(self) -> str:
+        """Changes when the method would give different output: stored scores are kept only while it matches."""
+        return self.label
+
 
 class Interp(Method):
-    def __init__(self, name: str, label: str, flag: int):
-        self.name, self.label, self.family, self.flag = name, label, "interpolation", flag
+    """Interpolation, optionally sharpened (unsharp mask, sigma 0.4 input pixels). The sharpened versions
+    are controls: they add contrast and no information, so a score they do well on is not a score of
+    recovered detail."""
+
+    def __init__(self, name: str, label: str, flag: int, sharpen: float = 0.0):
+        self.name, self.label, self.family, self.flag, self.sharpen = name, label, "interpolation", flag, sharpen
+
+    def upscale_to(self, lr: np.ndarray, h: int, w: int) -> np.ndarray:
+        x = cv2.resize(lr, (w, h), interpolation=self.flag)
+        if not self.sharpen:
+            return x
+        f = x.astype(np.float32)
+        f += self.sharpen * (f - cv2.GaussianBlur(f, (0, 0), 0.4 * h / lr.shape[0]))
+        return np.clip(np.rint(f), 0, 255).astype(np.uint8)
 
     def upscale(self, lr, scale):
-        h, w = lr.shape[:2]
-        return cv2.resize(lr, (w * scale, h * scale), interpolation=self.flag)
+        return self.upscale_to(lr, lr.shape[0] * scale, lr.shape[1] * scale)
 
 
 @dataclass
@@ -124,6 +139,10 @@ class NetSR(Method):
             x = resize_bicubic(x, w * scale, h * scale)
         return x
 
+    def fingerprint(self):
+        """SHA-256 of the x2 and x4 weights (the ones finerun uses)."""
+        return "+".join(f"x{s}:{state_sha256(self.model(s))[:16]}" for s in self.native_scales if s <= 4)
+
     def info(self):
         out = super().info()
         out["source"] = self.source
@@ -162,6 +181,9 @@ class ArbSR(Method):
 
     def upscale(self, lr, scale):
         return self.upscale_to(lr, lr.shape[0] * scale, lr.shape[1] * scale)
+
+    def fingerprint(self):
+        return "any:" + state_sha256(self.model())[:16]
 
     def info(self):
         out = super().info()
@@ -295,6 +317,8 @@ def _spandrel_method(name, label, family, natives: dict[int, str], plans=None, s
 REGISTRY: dict[str, Callable[..., Method]] = {
     "bicubic": lambda device, fp16: Interp("bicubic", "Bicubic (OpenCV)", cv2.INTER_CUBIC),
     "lanczos": lambda device, fp16: Interp("lanczos", "Lanczos-4 (OpenCV)", cv2.INTER_LANCZOS4),
+    "bicubic_sharp1": lambda device, fp16: Interp("bicubic_sharp1", "Bicubic + sharpening, mild (control)", cv2.INTER_CUBIC, 1.0),
+    "bicubic_sharp2": lambda device, fp16: Interp("bicubic_sharp2", "Bicubic + sharpening, strong (control)", cv2.INTER_CUBIC, 2.0),
     "imdn_div2k": lambda device, fp16: _imdn_div2k(device, fp16),
     "imdn_div2k_cascade": lambda device, fp16: _imdn_div2k(device, fp16, cascade=True),
     "imdn_sat": _imdn_sat,

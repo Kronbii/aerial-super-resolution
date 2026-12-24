@@ -35,7 +35,18 @@ class CCALayer(nn.Module):
         )
 
     def forward(self, x):
-        return x * self.conv_du(_stdv_channels(x) + self.avg_pool(x))
+        # The weights come from statistics of the whole input, so a window of a large scene gets
+        # different weights from its neighbour and the two do not join (AUDIT.md, F2). For large scenes
+        # satsr/enhance.py first records each window's weights, then sets `field`: a function that
+        # returns the weights to use at every pixel of this input, (1, C, H, W).
+        field = getattr(self, "field", None)
+        if field is not None:
+            return x * field(x)
+        w = self.conv_du(_stdv_channels(x) + self.avg_pool(x))
+        record = getattr(self, "record", None)
+        if record is not None:
+            record.append(w.detach())
+        return x * w
 
 
 class IMDModule(nn.Module):

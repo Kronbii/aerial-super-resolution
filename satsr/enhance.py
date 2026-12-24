@@ -17,13 +17,15 @@ from one image it cannot be faithful). If its weights are missing they are downl
 project's GitHub release.
 
 GeoTIFFs are processed in windows, so the size of the scene does not matter; the output keeps the
-input's coordinate system and footprint, with pixels `scale` times smaller. Inputs that are not
-8-bit are stretched to 8 bits (2nd to 98th percentile per band) first, and the stretch is written
-into the output's metadata.
+input's coordinate system and footprint, with pixels `scale` times smaller. Windows join without
+seams: each overlaps its neighbours by more than the network can see, and the network's attention
+weights, which depend on everything in its input, are measured first and then varied smoothly over
+the whole scene (AUDIT.md, F2). Red, green and blue are found from the file's band descriptions
+(--bands overrides). No-data areas stay no-data. Inputs that are not 8-bit are stretched to 8 bits
+(2nd to 98th percentile per band) first, and the stretch is written into the output's metadata.
 """
 
 import argparse
-import math
 import sys
 import time
 from pathlib import Path
@@ -31,10 +33,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-import torch.nn.functional as F
 
 from . import protocol
 from .methods import REGISTRY, NetSR, build
+from .models.imdn_arch import CCALayer
 
 RELEASES = "https://github.com/Kronbii/aerial-super-resolution/releases/download"
 DOWNLOADABLE = {"imdn_p2c": ("v1.1", "imdn_p2c.pth"), "imdn_p2": ("v1.0", "imdn_p2.pth")}
@@ -61,11 +63,37 @@ def ensure_weights(model: str) -> None:
     tmp.replace(path)
 
 
+PAD = 32                     # window overlap; IMDN sees 27 pixels in every direction
+WHOLE_PX = 1_000_000         # inputs up to this many pixels (a 1280 x 720 frame) go through in one pass
+
+
+def area_weights(start: int, stop: int, ratio: float, offset: float, n: int) -> torch.Tensor:
+    """(stop - start, n) matrix: output pixels start..stop-1 as exact area averages of n source pixels,
+    where an output pixel covers `ratio` source pixels and the source begins at `offset`. This is what
+    cv2.INTER_AREA does and the benchmark scores; torch's "area" mode rounds the bins to whole pixels."""
+    lo = torch.arange(start, stop, dtype=torch.float64)[:, None] * ratio - offset
+    px = torch.arange(n, dtype=torch.float64)[None]
+    w = (torch.minimum(lo + ratio, px + 1) - torch.maximum(lo, px)).clamp_min(0)
+    return (w / w.sum(1, keepdim=True)).float()
+
+
+def lerp_weights(start: int, stop: int, step: int, n: int) -> torch.Tensor:
+    """(stop - start, n) matrix interpolating linearly between values held at the centres of n windows."""
+    g = ((torch.arange(start, stop, dtype=torch.float32) + 0.5) / step - 0.5).clamp(0, n - 1)
+    i = g.floor().long().clamp(max=max(n - 2, 0))
+    out = torch.zeros(stop - start, n)
+    rows = torch.arange(stop - start)
+    out[rows, i] = 1 - (g - i)
+    if n > 1:
+        out[rows, i + 1] += g - i
+    return out
+
+
 class Enhancer:
     """uint8 RGB in, uint8 RGB out at `scale`. Keeps the network on the GPU between calls."""
 
     def __init__(self, model: str = DEFAULT_MODEL, scale: float = 2.0, device: str | None = None,
-                 half: bool = True, tile: int = 768):
+                 half: bool = True, tile: int = 512, whole_px: int = WHOLE_PX):
         if not 1.0 < scale <= 4.0:
             raise SystemExit("--scale must be above 1 and at most 4")
         ensure_weights(model)
@@ -73,103 +101,211 @@ class Enhancer:
         self.net = build(model, self.device, fp16=half and self.device.startswith("cuda"))
         if not isinstance(self.net, NetSR) or not self.net.native_scales:
             raise SystemExit(f"{model}: not a network with weights on this machine")
-        self.native = min([s for s in self.net.native_scales if s >= scale] or [max(self.net.native_scales)])
-        self.scale, self.tile = scale, tile
+        fits = [s for s in self.net.native_scales if s >= scale]
+        if not fits:
+            raise SystemExit(f"{model} enlarges at most x{max(self.net.native_scales)}")
+        self.native, self.scale, self.tile, self.whole_px = min(fits), scale, tile, whole_px
         # Fast path for convolutional networks on the GPU: weights and activations in float16 and
         # channels-last layout, about 25% faster than autocast on a laptop RTX 5050.
         self.fast = None
         if half and self.device.startswith("cuda") and self.net.family.startswith("regression CNN") and not self.net.max_tile:
             torch.backends.cudnn.benchmark = True
             self.fast = self.net.model(self.native).half().to(memory_format=torch.channels_last)
+        self.attention = [m for m in self.net.model(self.native).modules() if isinstance(m, CCALayer)]
+        self._cache: dict = {}
 
     def out_size(self, h: int, w: int) -> tuple[int, int]:
         return round(h * self.scale), round(w * self.scale)
 
     @torch.inference_mode()
-    def tensor(self, x: torch.Tensor) -> torch.Tensor:
-        """(1, 3, h, w) float in [0, 1] on the device -> (1, 3, H, W) at `scale`."""
-        h, w = x.shape[-2:]
+    def _native(self, img: np.ndarray) -> torch.Tensor:
+        """The network's own output, (1, 3, native h, native w) in [0, 1]."""
+        x = torch.from_numpy(np.ascontiguousarray(img)).to(self.device).permute(2, 0, 1)[None].float().div_(255)
         if self.fast is not None:
-            y = self.fast(x.half().contiguous(memory_format=torch.channels_last)).float()
-        else:
-            y = self.net.forward_tensor(x, self.native)
-        H, W = self.out_size(h, w)
-        if y.shape[-2:] != (H, W):
-            y = F.interpolate(y, size=(H, W), mode="area" if self.native > self.scale else "bicubic")
-        return y.clamp_(0, 1)
+            return self.fast(x.half().contiguous(memory_format=torch.channels_last)).float().clamp_(0, 1)
+        return self.net.forward_tensor(x, self.native).clamp_(0, 1)
 
+    def _area(self, *key) -> torch.Tensor:
+        if key not in self._cache:
+            if len(self._cache) > 64:
+                self._cache.clear()
+            self._cache[key] = area_weights(*key).to(self.device)
+        return self._cache[key]
+
+    def _to_uint8(self, y: torch.Tensor) -> np.ndarray:
+        return y.mul(255).round_().clamp_(0, 255).to(torch.uint8)[0].permute(1, 2, 0).contiguous().cpu().numpy()
+
+    @torch.inference_mode()
     def __call__(self, img: np.ndarray) -> np.ndarray:
         h, w = img.shape[:2]
-        if max(h, w) <= self.tile:
-            return self._run(img)
-        # large image: overlapping tiles, each cropped back to its own area before it is placed
         H, W = self.out_size(h, w)
+        if h * w <= self.whole_px:
+            y, n = self._native(img), self.native
+            if (H, W) != (h * n, w * n):
+                y = self._area(0, H, h * n / H, 0.0, h * n) @ y @ self._area(0, W, w * n / W, 0.0, w * n).T
+            return self._to_uint8(y)
         out = np.zeros((H, W, 3), np.uint8)
-        pad = 16
-        for y0 in range(0, h, self.tile):
-            for x0 in range(0, w, self.tile):
-                y1, x1 = min(h, y0 + self.tile), min(w, x0 + self.tile)
-                a, b = max(0, y0 - pad), max(0, x0 - pad)
-                c, d = min(h, y1 + pad), min(w, x1 + pad)
-                sr = self._run(img[a:c, b:d])
-                s = self.scale
-                oy, ox = round((y0 - a) * s), round((x0 - b) * s)
-                Y0, X0, Y1, X1 = round(y0 * s), round(x0 * s), round(y1 * s), round(x1 * s)
-                out[Y0:Y1, X0:X1] = sr[oy:oy + (Y1 - Y0), ox:ox + (X1 - X0)]
+
+        def put(Y0, X0, part):
+            out[Y0:Y0 + part.shape[0], X0:X0 + part.shape[1]] = part
+        self.scene(lambda y0, y1, x0, x1: img[y0:y1, x0:x1], h, w, put)
         return out
 
     @torch.inference_mode()
-    def _run(self, img: np.ndarray) -> np.ndarray:
-        x = torch.from_numpy(np.ascontiguousarray(img)).to(self.device).permute(2, 0, 1)[None].float().div_(255)
-        y = self.tensor(x).mul_(255).round_().to(torch.uint8)
-        return y[0].permute(1, 2, 0).cpu().numpy()
+    def scene(self, read, h: int, w: int, put, progress=None) -> None:
+        """Enhance an h x w scene window by window. read(y0, y1, x0, x1) returns uint8 RGB pixels, or None
+        where there is nothing to enhance; put(Y0, X0, part) receives each finished piece of the output."""
+        T, n = self.tile, self.native
+        H, W = self.out_size(h, w)
+        ny, nx = -(-h // T), -(-w // T)
+        total = ny * nx * (2 if self.attention else 1)
+        done = 0
+
+        def tick():
+            nonlocal done
+            done += 1
+            if progress:
+                progress(done, total)
+
+        table = None
+        if self.attention:      # pass 1: each window's attention weights, windows, layers, channels
+            rows: dict[tuple[int, int], list] = {}
+            for j in range(ny):
+                for i in range(nx):
+                    # a full-size window even at the far edges, so a thin last strip is not measured alone
+                    y1, x1 = min(h, (j + 1) * T), min(w, (i + 1) * T)
+                    img = read(max(0, y1 - T), y1, max(0, x1 - T), x1)
+                    if img is not None:
+                        for m in self.attention:
+                            m.record = []
+                        self._native(img)
+                        rows[(j, i)] = [m.record[0][0, :, 0, 0].float() for m in self.attention]
+                        for m in self.attention:
+                            m.record = None
+                    tick()
+            if not rows:
+                return
+            have = np.array(list(rows))
+            table = [torch.stack([torch.stack([rows[tuple(have[np.abs(have - (j, i)).sum(1).argmin()])][k]
+                                               for i in range(nx)], 1) for j in range(ny)], 1)
+                     for k in range(len(self.attention))]                       # per layer (C, ny, nx)
+        for j in range(ny):
+            for i in range(nx):
+                y0, x0, y1, x1 = j * T, i * T, min(h, (j + 1) * T), min(w, (i + 1) * T)
+                a, b, c, d = max(0, y0 - PAD), max(0, x0 - PAD), min(h, y1 + PAD), min(w, x1 + PAD)
+                img = read(a, c, b, d)
+                if img is None:
+                    tick()
+                    continue
+                if table is not None:
+                    wy, wx = lerp_weights(a, c, T, ny).to(self.device), lerp_weights(b, d, T, nx).to(self.device)
+                    for m, t in zip(self.attention, table):
+                        m.field = lambda x, t=t: ((wy @ t) @ wx.T)[None].to(x.dtype)
+                try:
+                    y = self._native(img)
+                finally:
+                    for m in self.attention:
+                        m.field = None
+                Y0, Y1, X0, X1 = round(y0 * H / h), round(y1 * H / h), round(x0 * W / w), round(x1 * W / w)
+                y = area_weights(Y0, Y1, h * n / H, a * n, y.shape[-2]).to(self.device) @ y \
+                    @ area_weights(X0, X1, w * n / W, b * n, y.shape[-1]).to(self.device).T
+                put(Y0, X0, self._to_uint8(y))
+                tick()
+
+
+def rgb_bands(src) -> list[int]:
+    """1-based red, green and blue bands: from the colour interpretation or Sentinel-2 style names, else 1 2 3."""
+    names = [i.name for i in src.colorinterp]
+    if all(c in names for c in ("red", "green", "blue")):
+        return [names.index(c) + 1 for c in ("red", "green", "blue")]
+    d = [(x or "").upper() for x in src.descriptions]
+    for want in (("B4", "B3", "B2"), ("B04", "B03", "B02"), ("RED", "GREEN", "BLUE")):
+        if all(x in d for x in want):
+            return [d.index(x) + 1 for x in want]
+    return [1, 2, 3]
+
+
+def fill_nodata(img: np.ndarray, ok: np.ndarray) -> np.ndarray:
+    """No-data pixels replaced by the average of the valid ones near them, so their edge is not enhanced."""
+    w = cv2.GaussianBlur(ok.astype(np.float32), (0, 0), 6)
+    v = cv2.GaussianBlur(img.astype(np.float32) * ok[..., None], (0, 0), 6)
+    mean = img[ok].mean(axis=0)
+    f = np.where(w[..., None] > 1e-3, v / np.maximum(w[..., None], 1e-3), mean)
+    return np.where(ok[..., None], img, np.clip(np.rint(f), 0, 255)).astype(np.uint8)
 
 
 def stretch_to_8bit(a: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
     a = (a.astype(np.float32) - lo[:, None, None]) / np.maximum(hi - lo, 1e-6)[:, None, None]
-    return np.clip(np.rint(a * 255), 0, 255).astype(np.uint8)
+    return np.clip(np.rint(np.nan_to_num(a) * 255), 0, 255).astype(np.uint8)
 
 
-def geotiff(src_path: Path, out_path: Path, enh: Enhancer, window: int = 1024) -> None:
+def geotiff(src_path: Path, out_path: Path, enh: Enhancer, bands: list[int] | None = None) -> None:
     import rasterio
     from rasterio.windows import Window
     with rasterio.open(src_path) as src:
         if src.count < 3:
             raise SystemExit(f"{src_path}: needs at least 3 bands (RGB), has {src.count}")
+        bands = bands or rgb_bands(src)
+        print(f"  red, green, blue = bands {bands}", file=sys.stderr)
+        is_float = np.issubdtype(np.dtype(src.dtypes[0]), np.floating)
+
+        def valid(win=None, shape=None):
+            ok = src.dataset_mask(window=win, out_shape=shape) > 0
+            if is_float:
+                kw = {"out_shape": (3, *shape)} if shape else {}
+                ok &= np.isfinite(src.read(bands, window=win, **kw)).all(axis=0)
+            return ok
+
         lo = hi = None
         if src.dtypes[0] != "uint8":
             # percentiles from a coarse read of the whole scene, so every window gets the same stretch
             f = max(1, max(src.width, src.height) // 2000)
-            small = src.read([1, 2, 3], out_shape=(3, max(1, src.height // f), max(1, src.width // f))).astype(np.float32)
-            lo = np.array([np.percentile(b[b > 0], 2) if (b > 0).any() else 0 for b in small])
-            hi = np.array([np.percentile(b[b > 0], 98) if (b > 0).any() else 1 for b in small])
-        s = enh.scale
+            shape = (max(1, src.height // f), max(1, src.width // f))
+            small = src.read(bands, out_shape=(3, *shape)).astype(np.float32)
+            ok = valid(shape=shape) & (np.nan_to_num(small) > 0).any(axis=0)
+            if not ok.any():
+                raise SystemExit(f"{src_path}: no valid pixels")
+            lo, hi = (np.array([np.percentile(b[ok], q) for b in small]) for q in (2, 98))
         prof = src.profile.copy()
-        H, W = enh.out_size(src.height, src.width)
-        prof.update(driver="GTiff", width=W, height=H, count=3, dtype="uint8", transform=src.transform * src.transform.scale(src.width / W, src.height / H),
-                    compress="deflate", tiled=True, blockxsize=512, blockysize=512, BIGTIFF="IF_SAFER", photometric="RGB", nodata=None)
-        pad = 16
-        with rasterio.open(out_path, "w", **prof) as dst:
+        for k in ("nodata", "photometric", "interleave", "jpeg_quality"):
+            prof.pop(k, None)
+        h, w = src.height, src.width
+        H, W = enh.out_size(h, w)
+        t, x, y = src.transform, w / W, h / H                 # the same footprint, in smaller pixels
+        prof.update(driver="GTiff", width=W, height=H, count=3, dtype="uint8", transform=type(t)(t.a * x, t.b * y, t.c, t.d * x, t.e * y, t.f),
+                    compress="deflate", tiled=True, blockxsize=512, blockysize=512, BIGTIFF="IF_SAFER", photometric="RGB")
+        masked = is_float or not (src.dataset_mask(out_shape=(min(h, 2048), min(w, 2048))) > 0).all() \
+            or src.nodata is not None or len(src.colorinterp) == 4
+        with rasterio.Env(GDAL_TIFF_INTERNAL_MASK=True), rasterio.open(out_path, "w", **prof) as dst:
             if lo is not None:
                 dst.update_tags(SR_STRETCH=f"8-bit stretch per band, 2nd-98th percentile: low {lo.tolist()}, high {hi.tolist()}")
-            dst.update_tags(SR_MODEL=enh.net.name, SR_SCALE=str(s), SR_SOURCE="https://github.com/Kronbii/aerial-super-resolution")
-            n = math.ceil(src.height / window) * math.ceil(src.width / window)
-            k = 0
-            for y0 in range(0, src.height, window):
-                for x0 in range(0, src.width, window):
-                    y1, x1 = min(src.height, y0 + window), min(src.width, x0 + window)
-                    a, b = max(0, y0 - pad), max(0, x0 - pad)
-                    c, d = min(src.height, y1 + pad), min(src.width, x1 + pad)
-                    block = src.read([1, 2, 3], window=Window(b, a, d - b, c - a))
-                    if lo is not None:
-                        block = stretch_to_8bit(block, lo, hi)
-                    sr = enh(block.transpose(1, 2, 0))
-                    oy, ox = round((y0 - a) * s), round((x0 - b) * s)
-                    Y0, X0, Y1, X1 = round(y0 * s), round(x0 * s), round(y1 * s), round(x1 * s)
-                    part = sr[oy:oy + (Y1 - Y0), ox:ox + (X1 - X0)]
-                    dst.write(part.transpose(2, 0, 1), window=Window(X0, Y0, X1 - X0, Y1 - Y0))
-                    k += 1
-                    print(f"\r  {k}/{n} windows", end="", file=sys.stderr, flush=True)
+            dst.update_tags(SR_MODEL=enh.net.name, SR_SCALE=str(enh.scale), SR_BANDS=str(bands),
+                            SR_SOURCE="https://github.com/Kronbii/aerial-super-resolution")
+
+            def read(y0, y1, x0, x1):
+                win = Window(x0, y0, x1 - x0, y1 - y0)
+                block = src.read(bands, window=win)
+                ok = valid(win) if masked else None
+                if ok is not None and not ok.any():
+                    return None
+                if lo is not None:
+                    block = stretch_to_8bit(block, lo, hi)
+                img = block.transpose(1, 2, 0)
+                return img if ok is None or ok.all() else fill_nodata(img, ok)
+
+            def put(Y0, X0, part):
+                win = Window(X0, Y0, part.shape[1], part.shape[0])
+                dst.write(part.transpose(2, 0, 1), window=win)
+
+            enh.scene(read, h, w, put, lambda k, n: print(f"\r  {k}/{n} windows", end="", file=sys.stderr, flush=True))
+            if masked:
+                step = 2048
+                for Y0 in range(0, H, step):
+                    Y1 = min(H, Y0 + step)
+                    rows_ = np.minimum(((np.arange(Y0, Y1) + 0.5) * h / H).astype(int), h - 1)
+                    ok = valid(Window(0, int(rows_[0]), w, int(rows_[-1] - rows_[0] + 1)))
+                    cols = np.minimum(((np.arange(W) + 0.5) * w / W).astype(int), w - 1)
+                    dst.write_mask(ok[rows_ - rows_[0]][:, cols], window=Window(0, Y0, W, Y1 - Y0))
             print(file=sys.stderr)
 
 
@@ -211,6 +347,8 @@ def main() -> None:
     ap.add_argument("--out", default=None, help="output path (one input) or folder (several)")
     ap.add_argument("--device", default=None)
     ap.add_argument("--fp32", action="store_true", help="full precision on the GPU (default: half precision)")
+    ap.add_argument("--bands", type=int, nargs=3, default=None, metavar=("R", "G", "B"),
+                    help="GeoTIFF: which bands are red, green and blue (default: from the file, else 1 2 3)")
     ap.add_argument("--max-frames", type=int, default=None, help="video or camera: stop after N frames")
     a = ap.parse_args()
     enh = Enhancer(a.model, a.scale, a.device, half=not a.fp32)
@@ -226,7 +364,7 @@ def main() -> None:
             out = folder / (f"{p.stem}{tag}" + (".tif" if ext in GEO_EXT else ".mp4" if ext not in IMAGE_EXT else ".png"))
         t0 = time.time()
         if ext in GEO_EXT:
-            geotiff(p, out, enh)
+            geotiff(p, out, enh, a.bands)
         elif ext in IMAGE_EXT:
             img = cv2.imread(str(p), cv2.IMREAD_COLOR)
             if img is None:
