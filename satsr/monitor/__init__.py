@@ -13,6 +13,7 @@ How well it works:
     truth.py      surveyed buildings to test against
     bench.py      which detector finds destroyed buildings, how small, how fast, with the date known or not
     alarmtest.py  is the alarm rate in a quiet year what it is said to be?
+    conflict.py   the finished run against the UN's dated damage points for Gaza
     srtest.py     does super-resolution belong before the detection?
     limits.py     the smallest change a 10 m pixel can show
 """

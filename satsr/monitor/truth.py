@@ -45,21 +45,38 @@ def surveyed(area: Area) -> list[dict]:
 
 def footprints(area: Area, date: str) -> list[np.ndarray]:
     """Building outlines as (row, column) polygons on the area's grid, from the map as it stood on a date:
-    destroyed buildings have been deleted from today's map."""
-    w, s, e, n = area.box
-    q = f'[out:json][timeout:120][date:"{date}T00:00:00Z"];way["building"]({s},{w},{n},{e});out geom qt;'
-    for attempt in range(4):
-        r = requests.post(OVERPASS, data={"data": q}, timeout=180, headers={"User-Agent": "satsr-monitor"})
-        if r.ok:
-            break
-        time.sleep(15 * (attempt + 1))
-    r.raise_for_status()
+    destroyed buildings have been deleted from today's map. Kept in the area's folder, so they are fetched once.
+    With area.buildings == "microsoft": Microsoft's footprints instead, which have no date."""
+    kept = area.dir / (f"footprints_{date}.json" if area.buildings == "osm" else f"footprints_{area.buildings}.json")
+    if not kept.exists() and area.buildings == "microsoft":
+        from .. import buildings
+        w, s, e, n = area.box
+        ways = []
+        for qk in sorted({buildings.quadkey(lon, lat) for lon in np.linspace(w, e, 4) for lat in np.linspace(s, n, 4)}):
+            mid, rings = buildings.polygons(qk)
+            ways += [np.round(rings[i], 7).tolist() for i in np.where((mid[:, 0] > w) & (mid[:, 0] < e) & (mid[:, 1] > s) & (mid[:, 1] < n))[0] if len(rings[i]) >= 4]
+        area.dir.mkdir(parents=True, exist_ok=True)
+        part = kept.with_name(kept.name + ".part")
+        part.write_text(json.dumps(ways))
+        part.replace(kept)
+    if not kept.exists():
+        w, s, e, n = area.box
+        q = f'[out:json][timeout:120][date:"{date}T00:00:00Z"];way["building"]({s},{w},{n},{e});out geom qt;'
+        for attempt in range(4):
+            r = requests.post(OVERPASS, data={"data": q}, timeout=180, headers={"User-Agent": "satsr-monitor"})
+            if r.ok:
+                break
+            time.sleep(15 * (attempt + 1))
+        r.raise_for_status()
+        ways = [[[round(p["lon"], 7), round(p["lat"], 7)] for p in el["geometry"]] for el in r.json()["elements"] if len(el.get("geometry") or []) >= 4]
+        area.dir.mkdir(parents=True, exist_ok=True)
+        part = kept.with_name(kept.name + ".part")
+        part.write_text(json.dumps(ways))
+        part.replace(kept)
     out = []
-    for el in r.json()["elements"]:
-        g = el.get("geometry") or []
-        if len(g) >= 4:
-            rr, cc = area.pixels([p["lon"] for p in g], [p["lat"] for p in g])
-            out.append(np.array([rr, cc], np.float32).T)
+    for g in json.loads(kept.read_text()):
+        rr, cc = area.pixels([p[0] for p in g], [p[1] for p in g])
+        out.append(np.array([rr, cc], np.float32).T)
     return out
 
 

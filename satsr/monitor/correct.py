@@ -15,6 +15,7 @@ import numpy as np
 from .stack import Stack
 
 FINE = 100              # the shift is found to 1/100 pixel
+AGREE = 0.3             # pixels: a real shift moves the whole image, so the quarters of the image must agree with it this well
 
 
 def _edges(img: np.ndarray, clear: np.ndarray) -> np.ndarray:
@@ -49,6 +50,21 @@ def shift_between(ref: np.ndarray, img: np.ndarray, clear: np.ndarray) -> tuple[
     return float(y), float(x)
 
 
+def believable(ref: np.ndarray, img: np.ndarray, clear: np.ndarray, shift: tuple[float, float]) -> bool:
+    """Whether at least three quarters of the image give the same shift as the whole. An estimate from haze, from a few
+    clear pixels or from ground without texture does not repeat from one quarter to the next; a real one does, also
+    when it is large (some winter images of one area sat 13 m, 1.35 pixels, off the others, in every quarter alike)."""
+    h, w = ref.shape[0] // 2, ref.shape[1] // 2
+    same = 0
+    for r in (0, h):
+        for c in (0, w):
+            part = (slice(r, r + h), slice(c, c + w))
+            if clear[part].mean() > 0.1:
+                got = shift_between(ref[part], img[part], clear[part])
+                same += max(abs(got[0] - shift[0]), abs(got[1] - shift[1])) <= AGREE
+    return same >= 3
+
+
 def up(mask: np.ndarray) -> np.ndarray:
     """A 20 m map on the 10 m grid."""
     return mask.repeat(2, 0).repeat(2, 1)
@@ -72,14 +88,20 @@ def shifts(s: Stack, rounds: int = 2) -> np.ndarray:
     ref = reference(s, np.sort(best))
     out = np.zeros((len(s.dates), 2))
     for n in range(rounds):
+        wild = np.zeros(len(out), bool)
         for i in range(len(s.dates)):
-            out[i] = shift_between(ref, s.b10[i, 2].astype(np.float32), up(s.clear[i]) & (ref > 0))
-        out -= np.median(out, 0)
+            img, clear = s.b10[i, 2].astype(np.float32), up(s.clear[i]) & (ref > 0)
+            out[i] = shift_between(ref, img, clear)
+            wild[i] = not believable(ref, img, clear, tuple(out[i]))
+        out -= np.median(out[~wild], 0) if not wild.all() else 0
+        out[wild] = 0                                    # too little to hold on to: leave that image where it is
         if n + 1 < rounds:
             moved = np.stack([move(s.b10[i, 2].astype(np.float32), out[i]) for i in best])
             moved[np.stack([~up(s.clear[i]) for i in best])] = np.nan
             with np.errstate(all="ignore"):
                 ref = np.nan_to_num(np.nanmedian(moved, 0))
+    if wild.any():
+        print(f"{int(wild.sum())} of {len(out)} images gave no believable shift and were left unshifted", flush=True)
     return out
 
 

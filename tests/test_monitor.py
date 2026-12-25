@@ -107,7 +107,7 @@ def test_points_are_followed_over_three_by_three_pixels():
 def test_an_interrupted_download_continues_and_can_be_extended(tmp_path, monkeypatch):
     days = [f"2024-0{m}-{d:02d}" for m in range(1, 7) for d in (5, 15, 25)]
     make = lambda name, n: (Area(name, [35.0, 33.0, 35.004, 33.004], "2024-01-01", "2024-07-01", folder=tmp_path / name), n)
-    shown, reads = {"n": len(days), "until": "9999"}, []
+    shown, reads, looked = {"n": len(days), "until": "9999"}, [], []
 
     def fake_search(area):
         props = {"s2:processing_baseline": "05.10", "earthsearch:boa_offset_applied": True, "s2:product_uri": "a_b_c_d_R121_x"}
@@ -116,6 +116,7 @@ def test_an_interrupted_download_continues_and_can_be_extended(tmp_path, monkeyp
     def fake_read(items, band, area):
         _, _, h, w = area.grid
         if band == "scl":
+            looked.append(items[0]["id"])
             return np.full((h // 2, w // 2), 4, np.uint8)
         reads.append((items[0]["id"], band))
         if items[0]["id"] >= shown["until"]:
@@ -136,16 +137,43 @@ def test_an_interrupted_download_continues_and_can_be_extended(tmp_path, monkeyp
     assert len(stack.build(cut).dates) == 12 and len(reads) == 40 and min(reads)[0] == days[8]
     shown["n"] = len(days)
     reads.clear()
+    looked.clear()
     longer = stack.build(cut, update=True)
+    assert looked == days[12:]                                # the cloud masks of the others were kept
     assert {r[0] for r in reads} == set(days[12:]) and len(reads) == 60        # only the six new dates are fetched
     assert longer.dates == whole.dates
     assert all(np.array_equal(getattr(longer, n), getattr(whole, n)) for n in ("b10", "b20", "clear"))
     assert json.loads((cut.dir / "dates.json").read_text())[0]["date"] == days[0]
+    for at in (1, 2, 3):                                      # the power goes while the finished files are exchanged
+        torn, _ = make(f"torn{at}", 0)
+        swaps, swap = [], stack.os.replace
+
+        def failing(a, b):
+            if str(a).endswith((".part.npy",)):
+                swaps.append(b)
+                if len(swaps) == at:
+                    raise KeyboardInterrupt
+            swap(a, b)
+        monkeypatch.setattr(stack.os, "replace", failing)
+        with pytest.raises(KeyboardInterrupt):
+            stack.build(torn)
+        monkeypatch.setattr(stack.os, "replace", swap)
+        reads.clear()
+        again = stack.build(torn)
+        assert not reads and all(np.array_equal(getattr(again, n), getattr(whole, n)) for n in ("b10", "b20", "clear"))
+    slow, _ = make("slow", 0)
+    slow.per_month = 1
+    assert [str(d) for d in stack.build(slow).dates] == [d for d in days if d.endswith("05")]
+    slow.per_month = None
+    looked.clear()
+    full = stack.build(slow, update=True)
+    assert not looked and full.dates == whole.dates and np.array_equal(full.b10, whole.b10) and np.array_equal(full.clear, whole.clear)
 
 
 def test_the_whole_chain_on_a_made_up_village(tmp_path, monkeypatch):
     """A lake, fields and a village on disk; part of the village burns and a warehouse gets a white roof. The burn must
-    be found, dated, named and matched to the fire signature; the roof found but not matched; the lake left out."""
+    be found, dated, named and matched to the fire signature; the roof found but not matched; the lake left out. A field
+    that is flooded for ten weeks must be found and reported as passed, and a clearing in the last weeks as too recent."""
     import sys
 
     import satsr.enhance as enhance
@@ -169,6 +197,8 @@ def test_the_whole_chain_on_a_made_up_village(tmp_path, monkeypatch):
     swing = np.where(village | lake, 0.004, 0.05) * np.array([-.2, -.2, -.4, 1, .1, .6, .9, 1, -.3, -.4])[:, None, None]
     burned, white = np.zeros((H, W), bool), np.zeros((H, W), bool)
     burned[24:32, 24:32], white[36:40, 36:40] = True, True
+    flooded, cleared = np.zeros((H, W), bool), np.zeros((H, W), bool)
+    flooded[4:12, 56:64], cleared[50:58, 44:52] = True, True
     x = np.empty((T, 10, H, W), np.float32)
     glint = r.uniform(0, 1, (T, H, W)) ** 4 * 0.12 * lake
     for i, d in enumerate(dates):
@@ -176,6 +206,10 @@ def test_the_whole_chain_on_a_made_up_village(tmp_path, monkeypatch):
         if d >= day:
             x[i][:, burned] += 1.4 * signature.load(signature.__file__.replace("signature.py", "signatures/destroyed_buildings_palisades.json"))[:, None]
             x[i][:, white] += np.array([.22] * 4 + [.2] * 6)[:, None]
+        if dt.date(2023, 9, 1) <= d < dt.date(2023, 11, 12):
+            x[i][:, flooded] = water[:, None] * 2
+        if i >= T - 6:
+            x[i][:, cleared] += 0.1
     x = (np.clip(x, 0.0005, 1) * 1e4).astype(np.uint16)
     clear = r.uniform(size=(T, H // 2, W // 2)) > 0.2
     np.save(tmp_path / "b10.npy", x[:, :4])
@@ -200,22 +234,31 @@ def test_the_whole_chain_on_a_made_up_village(tmp_path, monkeypatch):
 
     import rasterio
     with rasterio.open(tmp_path / "out/change.tif") as f:
-        strength, kind_, match = f.read(1), f.read(3), f.read(5)
+        strength, kind_, match, state = f.read(1), f.read(3), f.read(5), f.read(7)
         assert f.transform.a == 10 and (f.transform.c, f.transform.f) == area.grid[:2]
     core = np.zeros((H, W), bool)
     core[25:31, 25:31] = True
     assert (strength[core] > 0).all() and (match[core] > 0).all() and (kind_[core] == chain.KINDS.index("burned")).mean() > 0.5
     assert (strength[37:39, 37:39] > 0).all() and (match[37:39, 37:39] == 0).all()
-    assert (strength[lake] == 0).all() and (match[lake] == 0).all()
+    assert (strength[61:, :29] == 0).all() and (match[lake] == 0).all()          # the shore itself is half land
+    assert (state[core] == 1).all() and (state[37:39, 37:39] == 1).all()          # still changed
+    assert (state[6:10, 58:62] == 2).all() and (state[52:56, 46:50] == 3).mean() > 0.7          # passed; too recent to say
     quiet = ~(village | lake)
-    quiet[14:50, 14:50] = False
+    quiet[14:50, 14:50] = quiet[1:15, 53:67] = quiet[47:61, 41:55] = False
     assert (strength[quiet] > 0).mean() < 0.12                   # the level allows 5% of quiet land a year, over 1.6 years
     found = json.loads((tmp_path / "out/patches.geojson").read_text())["features"]
     top = max((p["properties"] for p in found if p["properties"]["kind"] == "burned"), key=lambda p: p["area_m2"])
     assert top["last_before"] < str(day) <= top["first_seen"]      # the change happened between the two dates given
-    assert top["matches"] > 0.8 and top["built_share"] > 0.9
+    assert top["matches"] > 0.8 and top["built_share"] > 0.9 and top["state"] == "still changed"
+    flood = min((p["properties"] for p in found if p["properties"]["area_m2"] > 2000), key=lambda p: p["first_seen"])
+    assert flood["state"] == "has passed" and flood["first_seen"].startswith("2023-09") and found[0]["properties"]["state"] != "has passed"
+    summary = json.loads((tmp_path / "out/summary.json").read_text())
+    assert 0.002 < summary["has_passed_share"] < 0.06 and summary["passed_m2"] >= 5000
     text = (tmp_path / "out/pois.csv").read_text().splitlines()
-    assert text[1].startswith("village") and "2024-03" in text[1] and ",," in text[2]
+    village_, field__ = (dict(zip(text[0].split(","), __import__("csv").reader([t]).__next__())) for t in text[1:3])
+    assert village_["name"] == "village" and "2024-02-2" <= village_["rose_from"] <= village_["rose_to"] <= "2024-04"          # the fire of 1 March
+    assert 0.4 < float(village_["value"]) < 0.7 and 0.4 < float(village_["strong"]) < 0.75          # the burn and its rim fill half of the 80 m circle
+    assert field__["first_seen"] == "" and field__["what"] == "point"
     assert (tmp_path / "out/report.html").stat().st_size > 10_000
 
 
@@ -246,6 +289,95 @@ def test_overlapping_map_tiles_are_joined_without_reading_the_same_ground_twice(
     rows.clear()
     area = SimpleNamespace(grid=(100, 2000, 120, 150))
     assert (stack.read([torn, north], "red", area) == truth[100:220, 10:160]).all() and rows == [120, 20]
+
+
+def test_a_slow_line_gets_the_clearest_images_of_every_part_of_a_month():
+    days = ["2024-05-02", "2024-05-07", "2024-05-12", "2024-05-22", "2024-06-01", "2024-06-06", "2024-07-20"]
+    share = dict(zip(days, [0.7, 1.0, 0.9, 0.6, 1.0, 0.8, 0.5]))
+    assert stack.thin(days, share, None) == days
+    assert stack.thin(days, share, 2) == ["2024-05-07", "2024-05-22", "2024-06-01", "2024-06-06", "2024-07-20"]
+    more = {k: v for k, v in share.items() if k not in ("2024-05-07", "2024-05-22")}
+    assert stack.thin(days, more, 3, stored=("2024-05-07", "2024-05-22"))[:3] == ["2024-05-07", "2024-05-12", "2024-05-22"]
+
+
+def test_scoring_against_dated_damage_points(tmp_path, monkeypatch):
+    from satsr.monitor import conflict
+    from rasterio.warp import transform
+    area = Area("x", [34.30, 31.30, 34.31, 31.31], "2021-06-01")
+    left, top, h, w = area.grid
+    at = [(10, 10), (20, 20), (30, 30), (40, 40)]
+    lon, lat = transform(f"EPSG:{area.epsg}", "EPSG:4326", [left + c * 10 + 5 for _, c in at], [top - r * 10 - 5 for r, _ in at])
+    head = "X,Y,SensorDate,Main_Damage_Site_Class,SensorDate_2,Main_Damage_Site_Class_2,SensorDate_3,Main_Damage_Site_Class_3"
+    told = [",,,,2024/03/01 00:00:00+00,1", "2023/11/01 00:00:00+00,3,2024/01/01 00:00:00+00,1,2024/03/01 00:00:00+00,1",
+            "2023/11/01 00:00:00+00,1,2024/01/01 00:00:00+00,1,2024/03/01 00:00:00+00,1", ",,2024/01/01 00:00:00+00,3,2024/03/01 00:00:00+00,3"]
+    (tmp_path / "p.csv").write_text("\n".join([head] + [f"{x},{y},{t}" for x, y, t in zip(lon, lat, told)]) + "\n")
+    p = conflict.points(tmp_path / "p.csv", area)
+    day = lambda s: int((np.datetime64(s) - conflict.DAY0).astype(int))
+    assert np.abs(p["r"] - [10, 20, 30, 40]).max() < 0.01 and p["kind"].tolist() == [1, 1, 1, 3]
+    assert p["by"].tolist() == [day("2024-03-01"), day("2024-01-01"), day("2023-11-01"), 0]
+    assert p["after"].tolist() == [day("2024-01-01"), day("2023-11-01"), 0, 0]          # the usual date where the point has none
+    change = {k: np.zeros((h, w)) for k in ("first", "before", "strength", "state")}
+    change["state"][at[0]] = 1
+    for (r, c), f, b in ((at[0], "2024-02-10", "2024-02-01"), (at[1], "2024-02-10", "2024-01-20")):        # one right, one 19 days late, one missed
+        change["first"][r, c], change["before"][r, c], change["strength"][r, c] = day(f), day(b), 5
+    res = conflict.score(p, change, (np.array([50, 51]), np.array([50, 51])))
+    assert res["classes"]["Destroyed"] == dict(points=3, found=0.6667, still_changed=0.3333) and res["classes"]["Moderately damaged"]["found"] == 0
+    assert res["dates"]["agree"] == 0.5 and res["dates"]["too_late"] == 0.5 and res["dates"]["within_30_days"] == 1 and res["undamaged"]["alarmed"] == 0
+    house = lambda r, c: np.array([[r - 1, c - 1], [r - 1, c + 1], [r + 1, c + 1], [r + 1, c - 1]], np.float32)
+    monkeypatch.setattr(conflict.truth, "footprints", lambda a, d: [house(12, 10), house(60, 50)])          # the first is 20 m from a damage point
+    assert [v.tolist() for v in conflict.undamaged(area, p, "2023-10-07")] == [[60], [50]]
+
+
+def test_the_state_around_each_date_and_its_level():
+    T, r = 40, np.random.default_rng(0)
+    z = torch.tensor(r.normal(0, 0.3, (T, 10, 3)), dtype=torch.float32)
+    z[20:, :, 1] += 1.9                                       # a weak, lasting change: below the alarm level of 2.2
+    ok = torch.ones(T, 3, dtype=torch.bool)
+    ok[::4, 2] = False
+    v = detect.around(z, ok)
+    assert torch.isnan(v[:2, 0]).all() and torch.isnan(v[-2:, 0]).all() and torch.isnan(v[::4, 2]).all() and v[2:-2, 0].isfinite().all()
+    assert (v[2:-2, 0] < 0.5).all() and (v[3:17, 1] < 0.5).all() and (v[21:-2, 1] > detect.STATE["land"]).all()
+    assert (detect.runs(z, ok).nan_to_num(0)[:, 1] < 2.2).all()                # no alarm, yet clearly in a changed state
+
+
+def test_a_change_that_passed_does_not_hide_a_later_one():
+    T, r = 60, np.random.default_rng(0)
+    z = torch.tensor(r.normal(0, 0.3, (T, 10, 4)), dtype=torch.float32)
+    z[10:16, :, 0] += 4                                       # pixel 0: a passing change, then a lasting one in another direction
+    z[40:, :5, 0] -= 5
+    z[10:16, :, 1] += 4                                       # pixel 1: only the passing one
+    z[25:, :, 2] += 4                                         # pixel 2: one lasting change
+    ok = torch.ones(T, 4, dtype=torch.bool)
+    hit = detect.runs(z, ok).nan_to_num(0) > 2.2
+    start, count = detect.episodes(hit, ok, z)
+    first, _ = detect.dated(z, ok, start)
+    left, _, after = detect.remaining(z, ok, start)
+    assert first.tolist() == [40, 10, 25, -1] and count.tolist() == [2, 1, 1, 0]
+    assert detect.state(first, left, after).tolist() == [1, 2, 1, 0]          # still changed, has passed, still changed, none
+    assert detect.first_alarm(hit.float(), ok, 0.5)[0].tolist()[0] < 12        # the first alarm alone would have said: passed
+
+
+def test_shifts_of_a_series_are_found_and_an_unbelievable_one_is_dropped():
+    import cv2
+    from types import SimpleNamespace
+
+    from satsr.monitor import correct
+    r = np.random.default_rng(1)
+    town = cv2.GaussianBlur(r.uniform(300, 3000, (160, 160)).astype(np.float32), (0, 0), 1.5)          # texture to hold on to
+    dates = 30
+    true = np.array([(0.2 * np.sin(i), 0.2 * np.cos(i)) for i in range(dates)])
+    images = np.stack([correct.move(town, -v) for v in true])          # move() undoes a shift, so this applies one
+    images[7] = r.uniform(300, 3000, (160, 160))           # an image with nothing in common with the others
+    s = SimpleNamespace(b10=np.repeat(images[:, None], 4, 1).astype(np.uint16), clear=np.ones((dates, 80, 80), bool), dates=list(range(dates)),
+                        info=[dict(clear=1.0)] * dates)
+    found = correct.shifts(s)
+    keep = np.arange(dates) != 7
+    assert np.abs((found - found[keep].mean(0)) - (true - true[keep].mean(0)))[keep].max() < 0.06
+    assert (found[7] == 0).all()                           # its quarters do not agree on any shift
+    far = np.stack([correct.move(town, (-1.7, 0.9))] * dates)          # a large shift is believed when the whole image shares it
+    far[:25] = town
+    s.b10, s.info = np.repeat(far[:, None], 4, 1).astype(np.uint16), [dict(clear=1.0)] * 25 + [dict(clear=0.9)] * 5
+    assert np.abs(correct.shifts(s)[25:] - (1.7, -0.9)).max() < 0.1
 
 
 class _Counting:

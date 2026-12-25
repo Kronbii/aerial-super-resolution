@@ -36,7 +36,9 @@ CLOUD, SHADOW, SNOW, BAD = (8, 9, 10), (3,), (11,), (0, 1)      # scene classifi
 MAX_TILE_CLOUD, MIN_CLEAR = 80, 0.5
 READERS = 8
 GDAL = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif", GDAL_HTTP_MAX_RETRY=5,
-            GDAL_HTTP_RETRY_DELAY=2, GDAL_HTTP_TIMEOUT=60, VSI_CACHE=False, GDAL_CACHEMAX=128)
+            GDAL_HTTP_RETRY_DELAY=2, GDAL_HTTP_CONNECTTIMEOUT=30, GDAL_HTTP_TIMEOUT=1800,
+            GDAL_HTTP_LOW_SPEED_TIME=60, GDAL_HTTP_LOW_SPEED_LIMIT=200,          # give up when nothing arrives, not because the line is slow
+            VSI_CACHE=False, GDAL_CACHEMAX=128)
 
 
 @dataclass
@@ -154,10 +156,55 @@ def clear_mask(scl: np.ndarray) -> np.ndarray:
 
 
 def save(path, write) -> None:
-    """Write a file under another name first, so that an interrupted run never leaves half a file behind."""
+    """Write a file under another name first and make sure it is on the disk, so that neither an interrupted run nor a
+    power cut leaves half a file behind."""
     part = path.with_name(path.name + ".part")
     write(part)
-    os.replace(part, path)
+    for f, change in ((part, lambda: os.replace(part, path)), (path.parent, lambda: None)):
+        fd = os.open(f, os.O_RDONLY)
+        os.fsync(fd)
+        os.close(fd)
+        change()
+
+
+def clear_masks(d, dates: list[str], fetch, pool) -> dict[str, np.ndarray]:
+    """The clear mask of every date. They are kept, so that asking again does not download them again."""
+    f, got = d / "masks.npz", {}
+    if f.exists():
+        z = np.load(f)
+        got = {str(x): np.unpackbits(m, count=int(np.prod(z["shape"]))).reshape(z["shape"]).astype(bool) for x, m in zip(z["dates"], z["masks"])}
+    need = [x for x in dates if x not in got]
+    if need:
+        got |= dict(zip(need, pool.map(fetch, need)))
+        shape = got[need[0]].shape
+        got = {x: m for x, m in got.items() if m.shape == shape}                     # the area was changed: the old ones are useless
+        def write(part):
+            with open(part, "wb") as o:
+                np.savez(o, dates=sorted(got), shape=shape, masks=np.stack([np.packbits(got[x]) for x in sorted(got)]))
+        save(f, write)
+        return got if all(x in got for x in dates) else clear_masks(d, dates, fetch, pool)
+    return {x: got[x] for x in dates}
+
+
+def thin(dates: list[str], share: dict[str, float], limit: int | None, stored=()) -> list[str]:
+    """At most `limit` dates of every month: the clearest of each part of the month, then the clearest of the rest.
+    Dates that are stored already always stay."""
+    if not limit:
+        return dates
+    keep = set(stored)
+    for month in {x[:7] for x in dates}:
+        left = sorted((x for x in dates if x[:7] == month and x not in keep), key=lambda x: -share[x])
+        taken = {(int(x[8:]) - 1) * limit // 31 for x in keep if x[:7] == month}
+        room = limit - sum(x[:7] == month for x in keep)
+        for fresh_part in (True, False):
+            for x in list(left):
+                part = (int(x[8:]) - 1) * limit // 31
+                if room > 0 and (part not in taken or not fresh_part):
+                    keep.add(x)
+                    taken.add(part)
+                    left.remove(x)
+                    room -= 1
+    return [x for x in dates if x in keep]
 
 
 def build(area: Area, update: bool = False) -> Stack:
@@ -170,6 +217,10 @@ def build(area: Area, update: bool = False) -> Stack:
     _, _, h, w = area.grid
     shapes = dict(b10=((len(B10), h, w), np.uint16), b20=((len(B20), h // 2, w // 2), np.uint16), clear=((h // 2, w // 2), bool))
     part = {n: d / f"{n}.part.npy" for n in shapes}
+    if (d / "plan.json").exists() and not (d / "dates.json").exists():
+        for n, p in part.items():                        # stopped while the finished files were being exchanged: put them back
+            if not p.exists() and (d / f"{n}.npy").exists():
+                os.replace(d / f"{n}.npy", p)
     found, old = search(area), Stack.open(area) if (d / "dates.json").exists() else None
     print(f"{area.name}: {h} x {w} pixels, {len(found)} dates under {MAX_TILE_CLOUD}% tile cloud", flush=True)
     with rasterio.Env(**GDAL), ThreadPoolExecutor(READERS) as pool:
@@ -181,8 +232,9 @@ def build(area: Area, update: bool = False) -> Stack:
         else:
             have = {str(x): i for i, x in enumerate(old.dates)} if old else {}
             new = [x for x in found if x not in have]
-            masks = dict(zip(new, pool.map(lambda x: clear_mask(read(found[x], "scl", area)), new)))
+            masks = clear_masks(d, new, lambda x: clear_mask(read(found[x], "scl", area)), pool)
             keep = [x for x in found if x in have or masks[x].mean() >= MIN_CLEAR]
+            keep = thin(keep, {x: masks[x].mean() for x in new}, area.per_month, have)
             if old and set(keep) == set(have):
                 print("no new images")
                 return old
@@ -250,7 +302,7 @@ def build(area: Area, update: bool = False) -> Stack:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("area", nargs="+")
-    ap.add_argument("--update", action="store_true", help="add images taken since the last run")
+    ap.add_argument("--update", action="store_true", help="add images taken since the last run (or left out by a lower per_month)")
     args = ap.parse_args()
     for a in args.area:
         s = build(Area.load(a), args.update)

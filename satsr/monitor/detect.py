@@ -156,6 +156,85 @@ def dated(z: torch.Tensor, ok: torch.Tensor, start: torch.Tensor, k: int = 3) ->
     return first, torch.where(ok & (t < first[None]), t, -1).amax(0)
 
 
+# A change counts as still there when the latest RECENT clear images show at least LASTING of it. Chosen on the Palisades
+# area (scripts/audit/lasting.py): of the quiet land that alarms in a year, more than half has passed by the end of it,
+# while 97% of the destroyed houses that were found still show the change six months later.
+LASTING, RECENT = 0.5, 5
+STATES = ["none", "still changed", "has passed", "too recent to say"]
+
+
+def state(first: torch.Tensor, left: torch.Tensor, after: torch.Tensor) -> torch.Tensor:
+    """Index into STATES for every pixel, from dated() and remaining()."""
+    s = torch.where(after < RECENT, 3, torch.where(left >= LASTING, 1, 2))
+    return torch.where(first >= 0, s, 0)
+
+
+def remaining(z: torch.Tensor, ok: torch.Tensor, start: torch.Tensor, k: int = 3, last: int = RECENT) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """What is left of a change at the end of the series. start: where each pixel's alarm was raised (first_alarm).
+    Returns (the share of the change that raised the alarm that the last `last` clear images still show: 1 = all of it,
+    0 = back to normal, below 0 = gone the other way; the strength of those last images; how many clear images came after
+    the k that raised the alarm: with fewer than `last`, it is too early to say)."""
+    T, B, N = z.shape
+    order = (~ok).int().argsort(dim=0, stable=True)                      # clear dates first, in time order
+    clear = ok.int().sum(0)
+    at = start.clamp(min=0)[None]
+    earlier = (ok.int().cumsum(0).gather(0, at) - ok.gather(0, at).int())[0]
+    pick = lambda places: z.gather(0, order.gather(0, places.clamp(min=0, max=T - 1).long())[:, None].expand(len(places), B, N))
+    began = pick(earlier + torch.arange(k, device=z.device)[:, None]).median(0).values
+    end = pick(clear - last + torch.arange(last, device=z.device)[:, None]).median(0).values
+    left = (end * began).sum(0) / began.square().sum(0).clamp(min=1e-9)
+    return left, end.square().mean(0).sqrt(), torch.where(start >= 0, clear - earlier - k, -1)
+
+
+# How far the middle of RECENT clear images may be from a pixel's normal year before the pixel counts as being in a
+# changed state: the level that 5% of untouched ground passes (scripts/audit/lasting.py, the end of Palisades' quiet
+# year). Weaker than an alarm and without a date of its own; meant for counting over a place, not for single pixels.
+STATE = {"roofs": 1.0, "land": 1.6}
+
+
+def around(z: torch.Tensor, ok: torch.Tensor, k: int = RECENT) -> torch.Tensor:
+    """(date, pixel): each pixel's distance from its normal year around each date: the strength of the median, band by
+    band, of the k clear images centred on it. NaN on dates when the pixel is hidden and where fewer than k // 2 clear
+    images lie before or after."""
+    T, B, N = z.shape
+    clear = ok.int().cumsum(0)
+    order = (~ok).int().argsort(dim=0, stable=True)                      # clear dates first, in time order
+    out = torch.full((T, N), float("nan"), device=z.device)
+    for t in range(T):
+        at = clear[t] - ok[t].int() - k // 2 + torch.arange(k, device=z.device)[:, None]
+        day = order.gather(0, at.clamp(min=0, max=T - 1).long())
+        got = z.gather(0, day[:, None].expand(k, B, N)).median(0).values
+        out[t] = got.square().mean(0).sqrt().masked_fill(~ok[t] | (at[0] < 0) | (at[-1] >= clear[-1]), float("nan"))
+    return out
+
+
+def episodes(hit: torch.Tensor, ok: torch.Tensor, z: torch.Tensor, k: int = 3, most: int = 6) -> tuple[torch.Tensor, torch.Tensor]:
+    """The alarm that matters for every pixel, and how many it had. A pixel can raise an alarm, go back to normal and
+    change again later: a wet spring, then the house is demolished. The first alarm alone would hide the second. So
+    when a change has passed (remaining), the pixel is watched again from the moment it was quiet, up to `most` times.
+    hit (date, pixel): where the alarm level is passed (runs). Returns (where the last alarm was raised, -1 = never;
+    the number of alarms). A later change that looks like an earlier, passed one counts as the earlier one still
+    being there, and is dated from it."""
+    T, N = hit.shape
+    t = torch.arange(T, device=hit.device)[:, None]
+    live = hit & ok
+    def first(since):
+        later = live & (t >= since)
+        return torch.where(later.any(0), later.int().argmax(0), -1)
+    start = first(torch.zeros(N, dtype=torch.long, device=hit.device))
+    count = (start >= 0).int()
+    for _ in range(most - 1):
+        left, _, after = remaining(z, ok, start, k)
+        passed = (start >= 0) & (after >= RECENT) & (left < LASTING)
+        calm = ok & ~hit & (t > start)
+        again = first(torch.where(calm.any(0), calm.int().argmax(0), T))
+        more = passed & (again >= 0)
+        if not more.any():
+            break
+        start, count = torch.where(more, again, start), count + more.int()
+    return start, count
+
+
 def smooth(z: torch.Tensor, ok: torch.Tensor, width: int) -> tuple[torch.Tensor, torch.Tensor]:
     """Mean over the clear ones of each 3 x 3 pixels, for a whole strip: z (date, band, pixel). A house is one or two
     pixels, and the sensor's blur spreads it over its neighbours; on the test fires this finds more than single pixels."""

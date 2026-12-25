@@ -7,6 +7,10 @@
 (at least a year, better two). Without it, "event" is used, and without that the last 40% of the series.
 Leave out "end" to go up to today. "event", a known date, is only needed for the tests. "pois" are optional points of interest; with
 "radius_m" a place such as a village is followed as a whole: how much of its roofed ground has changed.
+"per_month" keeps only that many images of each month, the clearest of each part of it: for a slow connection. Raise it later
+and run stack.py with --update to add the others.
+"buildings" says where building outlines come from: "osm" (OpenStreetMap as it stood on the checking date; complete in
+some countries, nearly empty in others) or "microsoft" (Microsoft's footprints found on aerial images; no dates).
 "signature" names a file in signatures/ (or a path): the kind of change to look for in particular.
 """
 
@@ -33,6 +37,8 @@ class Area:
     event: str | None = None
     check: str | None = None
     signature: str | None = None
+    per_month: int | None = None
+    buildings: str = "osm"
     pois: list[dict] = field(default_factory=list)
     folder: Path | None = None
 
