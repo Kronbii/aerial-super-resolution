@@ -84,6 +84,52 @@ def alarms():
     return "\n".join(L)
 
 
+def lasting():
+    get = lambda area, n="_again": {(r["window"], r["who"]): r for r in R(f"monitor_lasting_{area}{n}")["rows"]}
+    two = lambda f, n="_again": " | ".join(f(get(a, n)) for a in ("palisades", "eaton"))
+    q, d, u = ("quiet year", "land"), ("after the fire", "destroyed"), ("after the fire", "undamaged, away")
+    L = ["| | Palisades (rule chosen here) | Eaton (test) |", "|:---|---:|---:|",
+         "| Quiet land that raises an alarm in a year | " + two(lambda g: f"{g[q]['alarmed']:.1%}") + " |",
+         "| ... and still shows the change at the end of that year | " + two(lambda g: f"{g[q]['half of it left']:.1%}") + " |",
+         "| Destroyed houses that raise an alarm after the fire | " + two(lambda g: f"{g[d]['alarmed']:.1%}") + " |",
+         "| ... and still show the change six months later | " + two(lambda g: f"{g[d]['half of it left']:.1%}, and {g[d]['too_early_to_say']:.1%} too recent to say") + " |",
+         "| Undamaged houses, over 40 m away, that raise an alarm after the fire / still show it | " + two(lambda g: f"{g[u]['alarmed']:.1%} / {g[u]['half of it left']:.1%}") + " |",
+         "| With only two images a month: quiet land that alarms / destroyed houses that do | " + two(lambda g: f"{g[q]['alarmed']:.1%} / {g[d]['alarmed']:.1%}", "_2") + " |"]
+    return "\n".join(L)
+
+
+def state():
+    from sys import path
+    path.insert(0, str(ROOT))
+    from satsr.monitor.detect import STATE
+    get = lambda area: {(r["window"], r["who"]): r for r in R(f"monitor_lasting_{area}_again")["rows"]}
+    two = lambda f: " | ".join(f(get(a)) for a in ("palisades", "eaton"))
+    over = lambda g, k, level: f"{g[k]['end state over'][f'{level:.1f}']:.1%}"
+    L = ["| In a changed state | Palisades (levels chosen here) | Eaton (test) |", "|:---|---:|---:|",
+         "| Untouched roofs, at the end of the quiet year | " + two(lambda g: over(g, ("quiet year", "roofs"), STATE["roofs"])) + " |",
+         "| Untouched land of any kind, at the end of the quiet year | " + two(lambda g: over(g, ("quiet year", "land"), STATE["land"])) + " |",
+         "| Destroyed houses, six months after the fire | " + two(lambda g: over(g, ("after the fire", "destroyed"), STATE["roofs"])) + " |",
+         "| Undamaged houses over 40 m away, six months after the fire | " + two(lambda g: over(g, ("after the fire", "undamaged, away"), STATE["roofs"])) + " |"]
+    return "\n".join(L)
+
+
+def war():
+    c, t = R("monitor_conflict_khan_younis"), R("monitor_conflict_timing_khan_younis")
+    d, days = c["classes"]["Destroyed"], t["dates"]
+    L = [f"| Buildings the UN first saw destroyed | How many | In a changed state just before that period | Two months after it | At the end ({days[-3][:7]}) |", "|:---|---:|---:|---:|---:|"]
+    at = lambda v, when, back=False: next((x for q, x in (zip(reversed(days), reversed(v)) if back else zip(days, v)) if x is not None and (q < when if back else q >= when)), None)
+    pct = lambda x: "-" if x is None else f"{x:.0%}"
+    for k, g in t["groups"].items():
+        if g["between"] and g["buildings"] >= 600 and g["between"][0] > "2023-10-07":
+            a, b = g["between"]
+            later = str(dt.date.fromisoformat(b) + dt.timedelta(days=60))
+            L.append(f"| between {a} and {b} | {g['buildings']:,} | {pct(at(g['state'], a, True))} | {pct(at(g['state'], later))} | {pct(at(g['state'], days[-3]))} |")
+    rest = t["groups"]["damaged, never seen destroyed"]
+    L.append(f"| damaged, never seen destroyed | {rest['buildings']:,} | | | {pct(at(rest['state'], days[-3]))} |")
+    return ("\n".join(L) + f"\n\nThe strong, dated alarm fires at {d['found']:.0%} of the {d['points']:,} buildings listed as destroyed. Where it fires, its dates meet the analysts' "
+            f"{c['dates']['agree']:.0%} of the time, against {c['dates']['agree_by_chance']:.0%} for dates dealt out at random.")
+
+
 def delay():
     d = [dt.date.fromisoformat(q["date"]) for q in json.loads((ROOT / "data/monitor/eaton/dates.json").read_text())]
     after = [x for x in d if x > dt.date.fromisoformat(e["event"])][:3]
@@ -91,7 +137,7 @@ def delay():
 
 
 text = (ROOT / "docs/monitoring.template.md").read_text()
-for k, f in dict(DETECTORS=detectors, LABELS=labels, ALARMS=alarms, LIMITS=limits, SR=sr, SRGAIN=srgain, SHIFT=shift, DELAY=delay).items():
+for k, f in dict(DETECTORS=detectors, LABELS=labels, ALARMS=alarms, LIMITS=limits, SR=sr, SRGAIN=srgain, SHIFT=shift, LASTING=lasting, STATE=state, WAR=war, DELAY=delay).items():
     try:
         text = text.replace(f"@@{k}@@", f())
     except FileNotFoundError as x:

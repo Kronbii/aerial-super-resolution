@@ -1,0 +1,98 @@
+{
+ "area": "eaton",
+ "per_month": 2,
+ "learned": 37,
+ "months": 18.6,
+ "rows": [
+  {
+   "window": "quiet year",
+   "images": 24,
+   "who": "land",
+   "n": 274818,
+   "alarmed": 0.0642,
+   "too_early_to_say": 0.0149,
+   "half of it left": 0.0301,
+   "a quarter of it left": 0.0418,
+   "end still over the level": 0.0179,
+   "half left and over the level": 0.0177,
+   "half left or over the level": 0.0304,
+   "left, quartiles": [
+    0.36,
+    0.62,
+    0.88
+   ]
+  },
+  {
+   "window": "quiet year",
+   "images": 24,
+   "who": "destroyed",
+   "n": 2710,
+   "alarmed": 0.0074,
+   "too_early_to_say": 0.0018,
+   "half of it left": 0.0015,
+   "a quarter of it left": 0.0033,
+   "end still over the level": 0.0004,
+   "half left and over the level": 0.0004,
+   "half left or over the level": 0.0015,
+   "left, quartiles": [
+    0.23,
+    0.32,
+    0.5
+   ]
+  },
+  {
+   "window": "quiet year",
+   "images": 24,
+   "who": "undamaged, away",
+   "n": 1532,
+   "alarmed": 0.0144,
+   "too_early_to_say": 0.0033,
+   "half of it left": 0.0046,
+   "a quarter of it left": 0.0098,
+   "end still over the level": 0.0013,
+   "half left and over the level": 0.0013,
+   "half left or over the level": 0.0046,
+   "left, quartiles": [
+    0.34,
+    0.4,
+    0.62
+   ]
+  },
+  {
+   "window": "after the fire",
+   "images": 13,
+   "who": "destroyed",
+   "n": 2710,
+   "alarmed": 0.9111,
+   "too_early_to_say": 0.2487,
+   "half of it left": 0.648,
+   "a quarter of it left": 0.6587,
+   "end still over the level": 0.652,
+   "half left and over the level": 0.6406,
+   "half left or over the level": 0.6594,
+   "left, quartiles": [
+    0.94,
+    1.14,
+    1.33
+   ]
+  },
+  {
+   "window": "after the fire",
+   "images": 13,
+   "who": "undamaged, away",
+   "n": 1532,
+   "alarmed": 0.0215,
+   "too_early_to_say": 0.0013,
+   "half of it left": 0.0144,
+   "a quarter of it left": 0.017,
+   "end still over the level": 0.0091,
+   "half left and over the level": 0.0091,
+   "half left or over the level": 0.0144,
+   "left, quartiles": [
+    0.43,
+    0.77,
+    1.05
+   ]
+  }
+ ]
+}

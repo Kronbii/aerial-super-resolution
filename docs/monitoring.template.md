@@ -18,6 +18,8 @@ An area is a small JSON file: a box, a start date, the date from which to look f
 | **Departure** | Observed minus expected, measured in units of the area's ordinary variation and of that pixel's own restlessness. | A field that always changes needs a larger change to count than a roof that never does. |
 | **Alarm** | Two of the next three clear images must show the same change, stronger than a fixed level. Where the history is longer than about two and a quarter years, the run also says how much land that level would have flagged in the area's own past year. | One missed cloud raises no alarm. Strength is measured in units of each pixel's ordinary variation, so the same level can be tried on different places. |
 | **Signature** ([signature.py](satsr/monitor/signature.py)) | Optionally looks for one kind of change, learned from a few labelled examples. | A new white roof is a stronger change than a burned house, so strength alone cannot tell them apart. A change must also resemble the signature, not only be large. |
+| **Still there?** | Every change is followed to the latest images: at least half of it must still show in the last five clear ones to count as still changed. A pixel whose change has passed is watched again. | A wet winter or a flooded field raises an alarm and passes. A lost roof does not. Over years of watching, what passes would otherwise pile up on the map, and would hide what happens to the same pixel later. |
+| **Places** | For a village or a neighbourhood: date by date, the share of its roofs (or of its ground) that is in a changed state, further from its normal year than 95% of untouched ground gets. | An alarm needs a strong change. A concrete house and its rubble have nearly the same colour, so most of a wrecked village stays under the alarm level, yet the village as a whole is plainly not where it was. |
 | **Report** ([report.py](satsr/monitor/report.py)) | Dated patches, points of interest over time, and a before/now picture enlarged with super-resolution. | |
 
 ## Does it work?
@@ -35,6 +37,31 @@ It was tested on houses that inspectors visited one by one after the January 202
 - **A few labelled houses are enough.** @@LABELS@@
 - **Undamaged houses near a fire also raise alarms afterwards** (last column): ash, burned gardens and clean-up are real changes. The method points to places to check; it does not certify a house as destroyed.
 
+**Does it last?** The pipeline keeps apart what is still changed and what has passed.
+
+@@LASTING@@
+
+- **About half of the alarms on quiet land pass within the year**, and nearly every destroyed house that was found still shows the change six months later. The report shows what is still changed and lists the rest apart.
+- **A change that passed does not hide a later one.** The figures above already include watching a pixel again after its change has passed.
+- **Two images a month are enough to find the houses.** The series was thinned to the two clearest images of each month, history included. Fewer images make the dating coarser: a change is confirmed by three clear images, which then span about six weeks.
+
+**How much of a place has changed?** An alarm asks for a strong change in three images in a row. Counting over a place can use a weaker sign: the middle of five clear images, compared with the level that 5% of untouched ground passes.
+
+@@STATE@@
+
+- **Nearly every destroyed house is in a changed state**, including those too faint for an alarm, at a false count of about 5% on roofs. Open land is less steady: its level let 5% through where it was chosen and more on the other fire.
+- **This is for counting, not for pointing.** One pixel in a changed state proves little, since one in twenty untouched pixels is too. Half the roofs of a village is another matter. The report gives each place this share over time, next to the share with a strong, dated change.
+- **It has no date of its own.** The report says between which dates most of a place's rise happened.
+
+**And war damage?** It was tried on Khan Younis in the Gaza Strip, where the United Nations' satellite centre (UNOSAT) marked damaged buildings on very sharp images at fourteen dates up to October 2025. Nearly everything there changed, so destroyed buildings cannot be compared with untouched ones. They can be compared with themselves: buildings first seen destroyed in different periods should each move in their own period.
+
+@@WAR@@
+
+- **It responds to destruction, at the right time, for a third to a half of the buildings.** Four of the five groups sit near the 5 to 10% of untouched roofs until their own period and then jump: to about half in summer, to about a third in winter, when wet rubble and weeds look more like the ground did before. The fifth group had already moved one period before the analysts marked it.
+- **The alarm tuned on fires misses concrete.** A burned wooden house turns from roof to ash. A concrete house and its rubble have nearly the same colour, so the strong, dated alarm finds few of them. The weaker changed-state count is what carries over.
+- **It does not say which building is gone.** Half found is a coin toss for one building. By the end, buildings that were only damaged, and buildings among tents, score like destroyed ones. What it gives is how much of a place has changed and when.
+- **For single buildings** the published damage maps of Gaza use radar (Sentinel-1), which reacts to a collapsed structure rather than to colour; that, or sharper images, is the next source to add.
+
 **How small?**
 
 @@LIMITS@@
@@ -51,7 +78,7 @@ It was tested on houses that inspectors visited one by one after the January 202
 
 ## What it cannot do yet
 
-- **It has only been tested on fire.** Burned suburbs in one city, two fires on the same day, single-family wooden houses. Collapsed concrete, single strikes and demolition look different and have not been tested against ground truth.
+- **It was tuned on fire and tested once on war damage.** Burned suburbs of wooden houses are the easy case. On collapsed concrete (Khan Younis, above) it sees that a place has changed and when, not which building is gone. Single strikes on single buildings have not been tested.
 - **The kind of change is a hint.** Except for burned ground, the labels in the report (vegetation lost, surface brighter and so on) follow simple colour rules that have not been validated. Plastic greenhouses, new roofs, rubble and cleared soil all count as "surface brighter" until local examples teach it otherwise.
 - **Clouds decide the delay.** Three clear images took @@DELAY@@ here. In a cloudy winter it takes longer. Radar (Sentinel-1) sees through clouds and is the obvious next source.
 - **The history must be quiet, and long enough.** Whatever happened before the checking period counts as ordinary life.
@@ -66,6 +93,9 @@ tools/heavy.sh python -m satsr.monitor.alarmtest areas/eaton.json
 tools/heavy.sh python -m satsr.monitor.srtest areas/eaton.json
 tools/heavy.sh python -m satsr.monitor.limits areas/palisades.json areas/eaton.json
 tools/heavy.sh python scripts/monitor_shift_test.py areas/palisades.json
+tools/heavy.sh python scripts/audit/lasting.py areas/eaton.json --again    # and with --per-month 2
+tools/heavy.sh python -m satsr.monitor areas/khan_younis.json && python -m satsr.monitor.conflict areas/khan_younis.json points.csv
+tools/heavy.sh python scripts/audit/conflict_timing.py areas/khan_younis.json points.csv
 ```
 
-Data: modified Copernicus Sentinel-2 data (2022 to 2025), read from the [Earth Search](https://earth-search.aws.element84.com/v1) catalogue; CAL FIRE damage inspection (DINS) public records; building footprints © OpenStreetMap contributors (ODbL).
+Data: modified Copernicus Sentinel-2 data (2022 to 2025), read from the [Earth Search](https://earth-search.aws.element84.com/v1) catalogue; CAL FIRE damage inspection (DINS) public records; UNITAR-UNOSAT, Gaza Strip comprehensive damage assessment, 11 October 2025; building footprints © OpenStreetMap contributors (ODbL).

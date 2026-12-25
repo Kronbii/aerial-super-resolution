@@ -1,0 +1,40 @@
+{
+ "area": "khan_younis",
+ "classes": {
+  "Destroyed": {
+   "points": 32039,
+   "found": 0.0678,
+   "still_changed": 0.0473
+  },
+  "Severely damaged": {
+   "points": 3804,
+   "found": 0.051,
+   "still_changed": 0.0376
+  },
+  "Moderately damaged": {
+   "points": 7477,
+   "found": 0.0421,
+   "still_changed": 0.0364
+  },
+  "Possibly damaged": {
+   "points": 3991,
+   "found": 0.0559,
+   "still_changed": 0.0426
+  }
+ },
+ "dates": {
+  "buildings": 2172,
+  "agree": 0.4807,
+  "agree_by_chance": 0.3177,
+  "too_early": 0.1565,
+  "too_late": 0.3628,
+  "within_30_days": 0.5769,
+  "analysts_interval_days": 95,
+  "our_interval_days": 15
+ },
+ "undamaged": {
+  "buildings": 1144,
+  "alarmed": 0.2369
+ },
+ "auc": 0.4142
+}

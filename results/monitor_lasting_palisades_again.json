@@ -1,0 +1,266 @@
+{
+ "area": "palisades",
+ "per_month": null,
+ "learned": 67,
+ "months": 18.7,
+ "rows": [
+  {
+   "window": "quiet year",
+   "images": 48,
+   "who": "land",
+   "n": 231999,
+   "alarmed": 0.0524,
+   "too_early_to_say": 0.0045,
+   "half of it left": 0.0241,
+   "a quarter of it left": 0.034,
+   "end still over the level": 0.0085,
+   "half left and over the level": 0.0085,
+   "half left or over the level": 0.0242,
+   "left, quartiles": [
+    0.19,
+    0.5,
+    0.74
+   ],
+   "end state over": {
+    "0.6": 0.6297,
+    "0.7": 0.5247,
+    "0.8": 0.426,
+    "0.9": 0.3354,
+    "1.0": 0.2583,
+    "1.1": 0.1961,
+    "1.2": 0.1473,
+    "1.3": 0.1107,
+    "1.4": 0.0835,
+    "1.5": 0.0633,
+    "1.6": 0.0478,
+    "1.7": 0.0361,
+    "1.8": 0.0274,
+    "1.9": 0.0208,
+    "2.0": 0.0161,
+    "2.1": 0.0126,
+    "2.2": 0.01
+   },
+   "end state, quantiles 50 90 95 99": [
+    0.72,
+    1.34,
+    1.58,
+    2.2
+   ]
+  },
+  {
+   "window": "quiet year",
+   "images": 48,
+   "who": "roofs",
+   "n": 29170,
+   "alarmed": 0.0429,
+   "too_early_to_say": 0.0015,
+   "half of it left": 0.0163,
+   "a quarter of it left": 0.0221,
+   "end still over the level": 0.0101,
+   "half left and over the level": 0.0099,
+   "half left or over the level": 0.0166,
+   "left, quartiles": [
+    0.01,
+    0.32,
+    0.68
+   ],
+   "end state over": {
+    "0.6": 0.2055,
+    "0.7": 0.1288,
+    "0.8": 0.0894,
+    "0.9": 0.0652,
+    "1.0": 0.0516,
+    "1.1": 0.0423,
+    "1.2": 0.0349,
+    "1.3": 0.0286,
+    "1.4": 0.0246,
+    "1.5": 0.0215,
+    "1.6": 0.0193,
+    "1.7": 0.0175,
+    "1.8": 0.0158,
+    "1.9": 0.0142,
+    "2.0": 0.0131,
+    "2.1": 0.0119,
+    "2.2": 0.0109
+   },
+   "end state, quantiles 50 90 95 99": [
+    0.44,
+    0.77,
+    1.01,
+    2.31
+   ]
+  },
+  {
+   "window": "quiet year",
+   "images": 48,
+   "who": "destroyed",
+   "n": 1867,
+   "alarmed": 0.0225,
+   "too_early_to_say": 0.0005,
+   "half of it left": 0.0059,
+   "a quarter of it left": 0.0075,
+   "end still over the level": 0.0032,
+   "half left and over the level": 0.0032,
+   "half left or over the level": 0.0059,
+   "left, quartiles": [
+    -0.01,
+    0.11,
+    0.5
+   ],
+   "end state over": {
+    "0.6": 0.1403,
+    "0.7": 0.0814,
+    "0.8": 0.053,
+    "0.9": 0.0402,
+    "1.0": 0.0289,
+    "1.1": 0.023,
+    "1.2": 0.0193,
+    "1.3": 0.0145,
+    "1.4": 0.0102,
+    "1.5": 0.0075,
+    "1.6": 0.007,
+    "1.7": 0.0054,
+    "1.8": 0.0054,
+    "1.9": 0.0048,
+    "2.0": 0.0048,
+    "2.1": 0.0043,
+    "2.2": 0.0032
+   },
+   "end state, quantiles 50 90 95 99": [
+    0.41,
+    0.66,
+    0.81,
+    1.4
+   ]
+  },
+  {
+   "window": "quiet year",
+   "images": 48,
+   "who": "undamaged, away",
+   "n": 801,
+   "alarmed": 0.0312,
+   "too_early_to_say": 0.0012,
+   "half of it left": 0.0212,
+   "a quarter of it left": 0.0275,
+   "end still over the level": 0.015,
+   "half left and over the level": 0.015,
+   "half left or over the level": 0.0212,
+   "left, quartiles": [
+    0.37,
+    0.66,
+    0.83
+   ],
+   "end state over": {
+    "0.6": 0.2122,
+    "0.7": 0.1386,
+    "0.8": 0.0911,
+    "0.9": 0.0674,
+    "1.0": 0.0512,
+    "1.1": 0.0437,
+    "1.2": 0.0375,
+    "1.3": 0.0312,
+    "1.4": 0.0287,
+    "1.5": 0.025,
+    "1.6": 0.0212,
+    "1.7": 0.0187,
+    "1.8": 0.0162,
+    "1.9": 0.0162,
+    "2.0": 0.0162,
+    "2.1": 0.0162,
+    "2.2": 0.0162
+   },
+   "end state, quantiles 50 90 95 99": [
+    0.44,
+    0.77,
+    1.02,
+    3.16
+   ]
+  },
+  {
+   "window": "after the fire",
+   "images": 27,
+   "who": "destroyed",
+   "n": 1867,
+   "alarmed": 0.8506,
+   "too_early_to_say": 0.03,
+   "half of it left": 0.8088,
+   "a quarter of it left": 0.8179,
+   "end still over the level": 0.7595,
+   "half left and over the level": 0.7574,
+   "half left or over the level": 0.8109,
+   "left, quartiles": [
+    0.99,
+    1.16,
+    1.37
+   ],
+   "end state over": {
+    "0.6": 0.9995,
+    "0.7": 0.9979,
+    "0.8": 0.9968,
+    "0.9": 0.9952,
+    "1.0": 0.993,
+    "1.1": 0.9893,
+    "1.2": 0.977,
+    "1.3": 0.9652,
+    "1.4": 0.9529,
+    "1.5": 0.9357,
+    "1.6": 0.9234,
+    "1.7": 0.9009,
+    "1.8": 0.8773,
+    "1.9": 0.857,
+    "2.0": 0.8302,
+    "2.1": 0.804,
+    "2.2": 0.7788
+   },
+   "end state, quantiles 50 90 95 99": [
+    3.06,
+    4.62,
+    5.08,
+    6.04
+   ]
+  },
+  {
+   "window": "after the fire",
+   "images": 27,
+   "who": "undamaged, away",
+   "n": 801,
+   "alarmed": 0.0549,
+   "too_early_to_say": 0.0012,
+   "half of it left": 0.0437,
+   "a quarter of it left": 0.0487,
+   "end still over the level": 0.0325,
+   "half left and over the level": 0.0312,
+   "half left or over the level": 0.0449,
+   "left, quartiles": [
+    0.72,
+    0.88,
+    1.12
+   ],
+   "end state over": {
+    "0.6": 0.618,
+    "0.7": 0.4607,
+    "0.8": 0.3571,
+    "0.9": 0.2634,
+    "1.0": 0.2022,
+    "1.1": 0.1623,
+    "1.2": 0.1248,
+    "1.3": 0.0986,
+    "1.4": 0.0762,
+    "1.5": 0.0699,
+    "1.6": 0.0612,
+    "1.7": 0.0499,
+    "1.8": 0.0462,
+    "1.9": 0.0412,
+    "2.0": 0.0375,
+    "2.1": 0.035,
+    "2.2": 0.0337
+   },
+   "end state, quantiles 50 90 95 99": [
+    0.68,
+    1.3,
+    1.69,
+    3.81
+   ]
+  }
+ ]
+}

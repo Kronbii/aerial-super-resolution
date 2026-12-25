@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4%2B-red.svg)](https://pytorch.org/)
-[![Tests](https://img.shields.io/badge/tests-62%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-67%20passing-brightgreen.svg)](tests/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p align="center"><img src="results/figures/readme/swipe.gif" width="480" alt="A swipe between bicubic and this project's model on a real 50 cm WorldView-2 image of mobile homes and a road in North Carolina, enlarged to 20 cm"></p>
@@ -104,13 +104,13 @@ The default model's weights (2.9 MB) download from the [release](https://github.
 
 ## Watch an area change over time
 
-One sharp image does not say what happened to a place. `satsr.monitor` follows an area through years of free 10 m Sentinel-2 images and reports what changed, where, and between which two dates: each pixel is compared with its own normal year, and a few labelled examples are enough to look for one kind of change in particular.
+One sharp image does not say what happened to a place. `satsr.monitor` follows an area through years of free 10 m Sentinel-2 images and reports what changed, where, between which two dates, and whether it is still changed: each pixel is compared with its own normal year, and a few labelled examples are enough to look for one kind of change in particular.
 
 ```bash
 python -m satsr.monitor areas/eaton.json     # a web report, a GeoTIFF of changes, a GeoJSON of dated patches
 ```
 
-Tested on houses that inspectors visited one by one after the January 2025 Los Angeles fires, with every choice made on one fire and the other scored once: a destroyed house outranks an undamaged one 97% of the time from the first image after the fire. It has only been tested on fire so far. Enlarging the images before looking for change helps little, so the pipeline detects at 10 m and uses super-resolution to show what it found. Results, limits and how to rerun them: [MONITORING.md](MONITORING.md).
+Tested on houses that inspectors visited one by one after the January 2025 Los Angeles fires, with every choice made on one fire and the other scored once: a destroyed house outranks an undamaged one 97% of the time from the first image after the fire. It was tuned on fire. On war damage (Khan Younis, against the UN's damage points) it sees that a place has changed and when, for about half of the destroyed buildings, but not which building is gone. Enlarging the images before looking for change helps little, so the pipeline detects at 10 m and uses super-resolution to show what it found. Results, limits and how to rerun them: [MONITORING.md](MONITORING.md).
 
 ---
 
@@ -169,7 +169,7 @@ satsr/
 areas/            areas to monitor, one small file each
 results/          benchmark tables (Markdown and JSON), speed, figures
 scripts/          phase scripts, figures, speed
-tests/            62 tests
+tests/            67 tests
 ```
 
 Reproduce: `python -m satsr.weights` (third-party weights, hash-checked), `python -m satsr.realfine build --event helene` and the other events, `python -m satsr.finerun --data real`, `python -m satsr.dashboard`. Heavy jobs on a shared machine go through `tools/heavy.sh`.
