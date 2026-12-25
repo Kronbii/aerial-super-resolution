@@ -1,0 +1,3 @@
+{"name": "eaton", "box": [-118.185, 34.160, -118.060, 34.215], "start": "2022-06-01", "end": "2025-07-31", "event": "2025-01-07",
+ "check": "2024-01-07", "signature": "destroyed_buildings_palisades",
+ "pois": [{"name": "Altadena, west of Lake Avenue", "lat": 34.1925, "lon": -118.1420, "radius_m": 700}, {"name": "Pasadena, south of the fire", "lat": 34.1650, "lon": -118.1250, "radius_m": 700}]}

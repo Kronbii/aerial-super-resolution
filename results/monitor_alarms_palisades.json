@@ -1,0 +1,79 @@
+{
+ "area": "palisades",
+ "destroyed": 1885,
+ "undamaged_away": 802,
+ "rows": [
+  {
+   "history_months": 19,
+   "looking_for": "any strong change",
+   "level": 2.2,
+   "quiet_year": 0.0487,
+   "found_first": 0.2228,
+   "found_ever": 0.8515,
+   "undamaged_after": 0.0549
+  },
+  {
+   "history_months": 19,
+   "looking_for": "the signature",
+   "level": 6.0,
+   "quiet_year": 0.0106,
+   "found_first": 0.8027,
+   "found_ever": 0.9337,
+   "undamaged_after": 0.1135
+  },
+  {
+   "history_months": 15,
+   "looking_for": "any strong change",
+   "level": 2.2,
+   "quiet_year": 0.0928,
+   "found_first": 0.3846,
+   "found_ever": 0.9236,
+   "undamaged_after": 0.0748
+  },
+  {
+   "history_months": 15,
+   "looking_for": "the signature",
+   "level": 6.0,
+   "quiet_year": 0.0209,
+   "found_first": 0.8621,
+   "found_ever": 0.9538,
+   "undamaged_after": 0.2157
+  },
+  {
+   "history_months": 12,
+   "looking_for": "any strong change",
+   "level": 2.2,
+   "quiet_year": 0.2605,
+   "found_first": 0.6239,
+   "found_ever": 0.9554,
+   "undamaged_after": 0.1035
+  },
+  {
+   "history_months": 12,
+   "looking_for": "the signature",
+   "level": 6.0,
+   "quiet_year": 0.0748,
+   "found_first": 0.9072,
+   "found_ever": 0.9501,
+   "undamaged_after": 0.3566
+  },
+  {
+   "history_months": 9,
+   "looking_for": "any strong change",
+   "level": 2.2,
+   "quiet_year": 0.3497,
+   "found_first": 0.7671,
+   "found_ever": 0.9745,
+   "undamaged_after": 0.1347
+  },
+  {
+   "history_months": 9,
+   "looking_for": "the signature",
+   "level": 6.0,
+   "quiet_year": 0.1345,
+   "found_first": 0.9156,
+   "found_ever": 0.9523,
+   "undamaged_after": 0.4888
+  }
+ ]
+}

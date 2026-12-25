@@ -221,7 +221,7 @@ const PRESETS = [
 const st = {
   set: LS.getItem("lt:set"), tile: 0, size: null, mode: LS.getItem("lt:mode") || "side",
   blind: LS.getItem("lt:blind") === "1", cursor: true, z: 1, cx: 0.5, cy: 0.5, hover: null,
-  swipe: [0, 1], split: 0.5, blink: 0, auto: false, autoMs: 700, sizesSlot: 0, sortKey: "psnr", sortDir: -1,
+  swipe: [0, 1], split: 0.5, blink: 0, auto: false, autoMs: 700, sizesSlot: 0, sortKey: "true_near", sortDir: -1,
 };
 for (const [k, v] of new URLSearchParams(location.hash.slice(1))) {
   if (k === "set") st.set = v; else if (k === "mode") st.mode = v; else if (k === "size") st.size = v; else if (k === "tile") st.tile = +v;
@@ -528,7 +528,7 @@ function inspector() {
       nums = `<div class="nums">
         ${row("PSNR", n === "bicubic" || d === null ? "" : `<span class="${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${fmt(d)} over bicubic</span>`, fmt(s.psnr))}
         ${row("Sharpness", bar(s.sharpness, 1.2, COL(i)), fmt(s.sharpness))}
-        ${row("Lost detail", bar(s.lost, 100, "#bdbdbd"), fmt(s.lost, 1))}
+        ${row("True detail", bar(Math.max(s.true_near, 0), S().data === "real" ? 0.3 : 1, "#bdbdbd"), fmt(s.true_near, 3))}
         ${row("Invented", bar(s.invented, 10, "var(--bad)"), fmt(s.invented, 1))}</div>`;
     }
     return `<div class="card" data-n="${n}"><div class="hd"><span class="k" style="background:${COL(i)}">${SLOT[i]}</span><b>${esc(st.blind ? shown(n, i) : info(n).label)}</b></div>
@@ -540,7 +540,7 @@ function inspector() {
   const idx = st.mode === "sizes" ? [st.sizesSlot].filter(i => sl[i]) : sl.map((_, i) => i);
   $("insp").innerHTML = `<h2>${esc(t.stem)}</h2><div class="meta">${esc(bits.join(", "))}. Output ${cm(st.size)}.</div>
     ${["all", "scores"].includes(st.mode) ? `<p class="note">Rate and note your slot methods from side by side, swipe or blink.</p>` : idx.map(card).join("")}
-    <div class="foot">Scores are for this tile at this output size. A sharpness of 1.00 matches the reference. Lost and invented detail are per 100 detail pixels of the reference; lower is better.
+    <div class="foot">Scores are for this tile at this output size. A sharpness of 1.00 matches the reference. True detail is the agreement with the reference at the finest scales the input can hold, 0 to 1; sharpening cannot raise it. Invented detail is per 100 detail pixels of the reference; lower is better.
     <br><button id="export">Export ratings and notes</button></div>`;
 }
 
@@ -557,9 +557,9 @@ function myRatings() {
 }
 function scoresHTML() {
   const s = S(), sum = s.summary[st.size] || {}, sl = slots(), mine = myRatings();
-  const cols = [["name", "Method"], ["psnr", "PSNR"], ["gain", "Gain over bicubic, 95% interval"], ["better", `${s.unit[0].toUpperCase() + s.unit.slice(1)}s better`],
-    ["sharpness", "Sharpness"], ["lost", "Lost ↓"], ["invented", "Invented ↓"], ["lpips", "LPIPS ↓"], ["ssim", "SSIM"],
-    ["psnr_area", s.data === "real" ? "PSNR unaligned" : "PSNR plain ref"], ["consistency", "Input consistency"], ["mine", "Your stars"]];
+  const cols = [["name", "Method"], ["psnr", "PSNR"], ["gain", "PSNR gain, 95% interval"], ["better", `${s.unit[0].toUpperCase() + s.unit.slice(1)}s better`],
+    ["true_near", "True detail"], ["true_beyond", "Beyond input"], ["sharpness", "Sharpness"], ["invented", "Invented ↓"], ["lost", "Contrast lost ↓"], ["lpips", "LPIPS ↓"], ["ssim", "SSIM"],
+    ["psnr_area", s.data === "real" ? "PSNR unaligned" : "PSNR plain ref"], ["consistency", "Consistency"], ["mine", "Your stars"]];
   const rows = methodNames().map(n => ({name: n, ...(sum[n] || {}), mine: mine[n] && mine[n].n ? mine[n].s / mine[n].n : null, mine_n: mine[n] ? mine[n].n : 0}));
   const k = st.sortKey, dir = st.sortDir;
   rows.sort((a, b) => k === "name" ? a.name.localeCompare(b.name) * -dir : ((a[k] ?? -1e9) - (b[k] ?? -1e9)) * dir);
@@ -569,37 +569,37 @@ function scoresHTML() {
     if (c === "gain") return r.gain === undefined ? "–" : `<span class="${r.gain >= 0 ? "pos" : "neg"}">${r.gain >= 0 ? "+" : ""}${fmt(r.gain)}</span> <span style="color:var(--faint)">[${fmt(r.gain_lo)}, ${fmt(r.gain_hi)}]</span>`;
     if (c === "better") return r.better === undefined ? "–" : `${r.better} of ${r.clusters}`;
     if (c === "mine") return r.mine === null ? "–" : `${fmt(r.mine, 1)} from ${r.mine_n}`;
-    return fmt(r[c], ["ssim", "lpips"].includes(c) ? 3 : ["invented", "lost", "consistency"].includes(c) ? 1 : 2);
+    return fmt(r[c], ["ssim", "lpips", "true_near", "true_beyond"].includes(c) ? 3 : ["invented", "lost", "consistency"].includes(c) ? 1 : 2);
   };
   const table = `<table><thead><tr>${cols.map(([c, l]) => `<th data-sort="${c}" ${c === k ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}>${l}${c === k ? (dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(r => `<tr class="${sl.includes(r.name) ? "sl" : ""}">${cols.map(([c]) => `<td>${cell(r, c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   return `<div class="twocol"><div>${table}
-    <p class="note">${esc(s.label)}, output ${cm(st.size)}, ${s.tiles.length} tiles. The gain is the PSNR difference to bicubic averaged per ${s.unit}; its interval resamples ${s.unit}s.
+    <p class="note">${esc(s.label)}, output ${cm(st.size)}, ${s.tiles.length} tiles. The gain is the PSNR difference to bicubic averaged per ${s.unit}; its interval counts ${s.unit}s, not tiles.
     ${s.data === "real" ? "On real pairs PSNR differences are small and slightly favour blur, because light and shadows differ between the two photographs, so judge by the images." : "Simulated inputs favour the models trained on the same simulated blur."}
-    Your stars average your ratings at this output size. Click a column heading to sort.</p></div>
+    Your stars average your ratings at this output size. True detail is the agreement with the reference at the finest scales the input can hold; "beyond input" is the same at scales finer than that. Click a column heading to sort.</p></div>
     <div>${scatter(rows, sl)}</div></div>`;
 }
 function scatter(rows, sl) {
-  // detail lost against detail invented: the faithful, sharp corner is bottom left
-  const pts = rows.filter(r => r.lost !== undefined && r.invented !== undefined);
+  // true detail against invented detail: the faithful corner is bottom right
+  const pts = rows.filter(r => r.true_near !== undefined && r.invented !== undefined);
   if (!pts.length || st.blind) return "";
   const W = 470, H = 370, L = 48, B = 42, R = 70, Tp = 14;
-  const xmax = Math.max(...pts.map(p => p.lost)) * 1.08, ymax = Math.max(...pts.map(p => p.invented), 0.5) * 1.12;
-  const X = v => L + (W - L - R) * v / xmax, Y = v => H - B - (H - B - Tp) * v / ymax;
-  let g = `<svg width="${W}" height="${H}" role="img" aria-label="Lost detail against invented detail, one dot per method">`;
+  const lo = Math.min(...pts.map(p => p.true_near)), hi = Math.max(...pts.map(p => p.true_near)), pad = Math.max((hi - lo) * .08, .001), xmin = lo - pad, xmax = hi + pad, ymax = Math.max(...pts.map(p => p.invented), 0.5) * 1.12;
+  const X = v => L + (W - L - R) * (v - xmin) / (xmax - xmin), Y = v => H - B - (H - B - Tp) * v / ymax;
+  let g = `<svg width="${W}" height="${H}" role="img" aria-label="True detail against invented detail, one dot per method">`;
   for (let i = 0; i <= 4; i++) {
-    const xv = xmax * i / 4, yv = ymax * i / 4;
-    g += `<line x1="${X(xv)}" x2="${X(xv)}" y1="${Tp}" y2="${H - B}" stroke="#ffffff14"/><text x="${X(xv)}" y="${H - B + 16}" text-anchor="middle">${xv.toFixed(0)}</text>`;
+    const xv = xmin + (xmax - xmin) * i / 4, yv = ymax * i / 4;
+    g += `<line x1="${X(xv)}" x2="${X(xv)}" y1="${Tp}" y2="${H - B}" stroke="#ffffff14"/><text x="${X(xv)}" y="${H - B + 16}" text-anchor="middle">${xv.toFixed(3)}</text>`;
     g += `<line x1="${L}" x2="${W - R}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="#ffffff14"/><text x="${L - 6}" y="${Y(yv) + 4}" text-anchor="end">${yv.toFixed(1)}</text>`;
   }
-  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Detail lost, per 100 detail pixels of the reference</text>
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">True detail: agreement with the reference at the finest scales</text>
     <text transform="translate(13 ${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle">Detail invented</text>`;
   for (const p of pts) {
     const i = sl.indexOf(p.name), col = i >= 0 ? `var(--${SLOT[i]})` : "#8f8f8f";
-    g += `<circle cx="${X(p.lost)}" cy="${Y(p.invented)}" r="${i >= 0 ? 6 : 4}" fill="${col}"><title>${esc(p.name)}: lost ${fmt(p.lost, 1)}, invented ${fmt(p.invented, 1)}</title></circle>
-      <text x="${X(p.lost) + 8}" y="${Y(p.invented) + 4}" style="${i >= 0 ? "fill:var(--ink)" : ""}">${esc(p.name)}</text>`;
+    g += `<circle cx="${X(p.true_near)}" cy="${Y(p.invented)}" r="${i >= 0 ? 6 : 4}" fill="${col}"><title>${esc(p.name)}: true detail ${fmt(p.true_near, 3)}, invented ${fmt(p.invented, 1)}</title></circle>
+      <text x="${X(p.true_near) + 8}" y="${Y(p.invented) + 4}" style="${i >= 0 ? "fill:var(--ink)" : ""}">${esc(p.name)}</text>`;
   }
-  return g + `</svg><p class="note" style="max-width:470px">One dot per method at ${cm(st.size)}. Further left keeps more of the real detail; lower invents less. GANs sit high, blurry methods sit far right.</p>`;
+  return g + `</svg><p class="note" style="max-width:470px">One dot per method at ${cm(st.size)}. Further right recovers more real detail; lower invents less. The sharpened bicubic controls show what contrast alone does: they move up, not right.</p>`;
 }
 
 /* ---------- filmstrip ---------- */

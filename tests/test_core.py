@@ -258,6 +258,33 @@ def test_fidelity_scores_identity_and_blur():
     assert lost > 20 and inv < lost
 
 
+def test_sharpening_moves_lost_detail_but_not_true_detail():
+    """The reason true_detail exists (AUDIT.md, F1)."""
+    truth = cv2.resize(rand_img(240, 240) // 2 + 64, (600, 600), interpolation=cv2.INTER_CUBIC)
+    x = cv2.resize(truth, (240, 240), interpolation=cv2.INTER_AREA)
+    soft, sharp = (build(n).upscale_to(x, 600, 600) for n in ("bicubic", "bicubic_sharp2"))
+    assert fidelity.invented_lost(sharp, truth)[1] < 0.8 * fidelity.invented_lost(soft, truth)[1]
+    a, b = fidelity.true_detail(soft, truth, 2.5), fidelity.true_detail(sharp, truth, 2.5)
+    assert abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) < 0.02
+    assert fidelity.true_detail(truth, truth, 2.5) == pytest.approx((1.0, 1.0))
+
+
+def test_cluster_interval_covers_the_truth_95_percent_of_the_time():
+    rng = np.random.default_rng(1)
+    hits = 0
+    for _ in range(1500):
+        _, lo, hi, _ = fidelity.cluster_ci({str(i): [v] for i, v in enumerate(rng.normal(0, 1, 7))})
+        hits += lo <= 0 <= hi
+    assert 0.93 < hits / 1500 < 0.97
+
+
+def test_training_patches_repeat_exactly():
+    from satsr.train2 import degrade_truth
+    t = rand_img(100, 100)
+    a, b = (degrade_truth(t, 0.5, 2.0, None, seed=7) for _ in range(2))
+    assert np.array_equal(a, b) and not np.array_equal(a, degrade_truth(t, 0.5, 2.0, None, seed=8))
+
+
 def test_cluster_ci_counts_clusters_not_tiles():
     many = {"a": [1.0] * 50, "b": [-1.0] * 50}
     m, lo, hi, k = fidelity.cluster_ci(many)
@@ -287,16 +314,82 @@ def test_local_alignment_undoes_a_known_shift():
 
 
 
-def test_enhancer_tiles_match_a_single_pass():
+needs_p2 = pytest.mark.skipif(not (protocol.WEIGHTS_DIR / "phase2" / "imdn_p2.pth").exists(), reason="imdn_p2 weights not on this machine")
+
+
+def _uneven(h=300, w=420):
+    """Half flat water, half busy town: the two halves give IMDN's attention very different statistics."""
+    img = cv2.resize(rand_img(h // 3, w // 3), (w, h), interpolation=cv2.INTER_CUBIC)
+    img[:, : w // 2] = (30, 50, 70)
+    return img
+
+
+@needs_p2
+def test_a_large_scene_does_not_depend_on_where_its_windows_fall():
     from satsr.enhance import Enhancer
-    if not (protocol.WEIGHTS_DIR / "phase2" / "imdn_p2.pth").exists():
-        import pytest
-        pytest.skip("imdn_p2 weights not on this machine")
-    img = cv2.resize(rand_img(40, 40), (100, 90), interpolation=cv2.INTER_CUBIC)
-    whole = Enhancer("imdn_p2", 2.5, "cpu", half=False, tile=4096)(img)
-    tiled = Enhancer("imdn_p2", 2.5, "cpu", half=False, tile=48)(img)
-    assert whole.shape == tiled.shape == (225, 250, 3)
-    assert psnr(tiled, whole) > 40
+    e = Enhancer("imdn_p2", 2.5, "cpu", half=False, tile=128, whole_px=1)
+    img, parts = _uneven(), []
+    e.scene(lambda y0, y1, x0, x1: img[y0:y1, x0:x1], *img.shape[:2], lambda Y, X, p: parts.append((Y, X, p)))
+    out = np.zeros((750, 1050, 3), np.uint8)
+    covered = np.zeros((750, 1050), int)
+    for Y, X, p in parts:
+        out[Y:Y + p.shape[0], X:X + p.shape[1]] = p
+        covered[Y:Y + p.shape[0], X:X + p.shape[1]] += 1
+    assert (covered == 1).all()
+    # The same attention field with one window over everything: any difference would be a seam.
+    from satsr.enhance import area_weights, lerp_weights
+    rows = {}
+    for j in range(3):
+        for i in range(4):
+            y1, x1 = min(300, (j + 1) * 128), min(420, (i + 1) * 128)
+            for m in e.attention:
+                m.record = []
+            e._native(img[y1 - 128:y1, x1 - 128:x1])
+            rows[j, i] = [m.record[0][0, :, 0, 0] for m in e.attention]
+            for m in e.attention:
+                m.record = None
+    wy, wx = lerp_weights(0, 300, 128, 3), lerp_weights(0, 420, 128, 4)
+    for k, m in enumerate(e.attention):
+        t = torch.stack([torch.stack([rows[j, i][k] for i in range(4)], 1) for j in range(3)], 1)
+        m.field = lambda x, t=t: (wy @ t @ wx.T)[None]
+    y = e._native(img)
+    for m in e.attention:
+        m.field = None
+    one = e._to_uint8(area_weights(0, 750, 1.6, 0, 1200) @ y @ area_weights(0, 1050, 1.6, 0, 1680).T)
+    assert np.abs(one.astype(int) - out.astype(int)).max() <= 1
+
+
+@needs_p2
+@pytest.mark.parametrize("scale", [1.25, 2.0, 2.5])
+def test_the_tool_gives_what_the_benchmark_scores(scale):
+    from satsr.enhance import Enhancer
+    img = cv2.resize(rand_img(40, 40), (120, 120), interpolation=cv2.INTER_CUBIC)
+    n = round(120 * scale)
+    scored = finerun.to_grid(build("imdn_p2", "cpu").step(img, 4), n)
+    assert np.abs(Enhancer("imdn_p2", scale, "cpu", half=False)(img).astype(int) - scored.astype(int)).max() <= 1
+
+
+@needs_p2
+def test_geotiff_keeps_its_place_its_bands_and_its_no_data(tmp_path):
+    import rasterio
+    from satsr.enhance import Enhancer, geotiff
+    img = cv2.resize(rand_img(30, 30), (90, 80), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+    bgr = img[..., ::-1].transpose(2, 0, 1).copy()
+    bgr[:, :20, :30] = np.nan
+    t = Affine(10, 0, 700000, 0, -10, 3700000)
+    with rasterio.open(tmp_path / "in.tif", "w", driver="GTiff", width=90, height=80, count=3, dtype="float32",
+                       crs="EPSG:32636", transform=t) as d:
+        d.write(bgr)
+        d.descriptions = ("B2", "B3", "B4")
+    e = Enhancer("imdn_p2", 2.0, "cpu", half=False, tile=48, whole_px=1)
+    geotiff(tmp_path / "in.tif", tmp_path / "out.tif", e)
+    with rasterio.open(tmp_path / "in.tif") as a, rasterio.open(tmp_path / "out.tif") as b:
+        assert b.crs == a.crs and b.res == (5, 5) and tuple(b.bounds) == tuple(a.bounds)
+        assert b.tags()["SR_BANDS"] == "[3, 2, 1]"
+        m = b.dataset_mask() > 0
+        assert not m[:40, :60].any() and m[42:].all() and m[:, 62:].all()
+        back = cv2.resize(b.read(1).astype(np.float32), (90, 80), interpolation=cv2.INTER_AREA)
+        assert np.corrcoef(back[30:].ravel(), img[30:, :, 0].ravel())[0, 1] > 0.95      # red is red
 
 
 def test_real_patches_keep_input_and_target_on_the_same_ground():
@@ -328,3 +421,67 @@ def test_lowpass_keeps_brightness_and_drops_detail():
     lp = lowpass(t, 2.0)
     assert abs(lp.mean().item() - t.mean().item()) < 0.02
     assert (t - lp).abs().mean() > 3 * (lp - lp.mean()).abs().mean()
+
+
+def test_offset_is_removed_only_where_it_is_really_there():
+    from satsr.monitor.stack import harmonise
+    r = np.random.default_rng(0)
+    a = np.repeat(r.uniform(100, 3000, (1, 4, 80, 80)), 8, 0)
+    b = np.repeat(r.uniform(100, 3000, (1, 6, 40, 40)), 8, 0)
+    for x in (a, b):
+        x[6] += 1000                                   # flagged, and really carrying the offset
+        x[7] += np.where(x[7] > 500, 700, 0)           # flagged, but only brighter ground
+    a, b = a.astype(np.uint16), b.astype(np.uint16)
+    assert harmonise(a, b, np.ones((8, 40, 40), bool), [False] * 5 + [True] * 3) == [0] * 6 + [1000, 0]
+    assert np.abs(a[6].astype(int) - a[0]).max() <= 1
+
+
+def test_shift_between_dates_is_found_and_undone():
+    from satsr.monitor.correct import move, shift_between
+    r = np.random.default_rng(0)
+    scene = cv2.GaussianBlur(r.normal(0, 1, (1600, 1600)), (0, 0), 3).astype(np.float32) * 3000 + 1500
+
+    def seen(dy, dx):                                  # moved on a grid 4x finer, then averaged into pixels
+        m = np.float32([[1, 0, dx * 4], [0, 1, dy * 4]])
+        return cv2.resize(cv2.warpAffine(scene, m, (1600, 1600), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), (400, 400), interpolation=cv2.INTER_AREA)
+    ref, img, clear = seen(0, 0), seen(0.4, -0.7) * 1.1 + 100, np.ones((400, 400), bool)
+    clear[100:220, 150:300] = False
+    img[~clear] = 8000                                 # a cloud
+    assert np.allclose(shift_between(ref, img, clear), (0.4, -0.7), atol=0.05)
+    back = move(seen(0.4, -0.7), (0.4, -0.7))
+    assert np.std((back - ref)[20:-20, 20:-20]) < 0.1 * np.std(ref)
+
+
+def test_a_job_is_started_again_after_the_laptop_slept(tmp_path, monkeypatch):
+    """A suspended GPU process never recovers, so the wrapper must stop it, children included, and start afresh."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("survive", protocol.REPO_ROOT / "tools" / "survive.py")
+    survive = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(survive)
+    log = tmp_path / "runs"
+    clock = iter([0.0, 0.0, 3600.0] + [3600.0] * 50)          # the laptop sleeps for an hour during the first run
+    monkeypatch.setattr(survive, "suspended", lambda: next(clock))
+    script = f'echo $$ >> {log}; if [ $(wc -l < {log}) = 1 ]; then sleep 60 & wait; else exit 7; fi'
+    assert survive.run(["bash", "-c", script], every=0.2) == 7
+    first, second = log.read_text().split()
+    assert first != second
+    with pytest.raises(ProcessLookupError):                  # nothing of the first run is left behind
+        import os
+        os.killpg(int(first), 0)
+
+
+def test_a_job_stops_while_it_is_not_allowed(tmp_path, monkeypatch):
+    import importlib.util
+    import threading
+    spec = importlib.util.spec_from_file_location("survive", protocol.REPO_ROOT / "tools" / "survive.py")
+    survive = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(survive)
+    log, wifi = tmp_path / "runs", tmp_path / "wifi"
+    wifi.touch()
+    monkeypatch.setenv("ONLY_WHILE", f"test -e {wifi}")
+    script = f'echo x >> {log}; if [ $(wc -l < {log}) = 1 ]; then sleep 60 & wait; else exit 0; fi'
+    threading.Timer(0.6, wifi.unlink).start()                # the laptop moves to a phone's connection ...
+    seen = []
+    threading.Timer(2.0, lambda: (seen.append(len(log.read_text().split())), wifi.touch())).start()          # ... and back
+    assert survive.run(["bash", "-c", script], every=0.2) == 0
+    assert seen == [1] and len(log.read_text().split()) == 2          # nothing ran in between

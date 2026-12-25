@@ -27,7 +27,6 @@ training events overlap the phase-2 test scenes in kind, E9), HAT from its Image
 """
 
 import argparse
-import io
 import json
 import math
 import random
@@ -70,7 +69,7 @@ def degradation_ranges() -> dict:
     return {"sigma": [0.25, 0.6], "noise": [0.0, 2.0], "source": "default around the protocol's 0.39 (no calibration yet)"}
 
 
-def degrade_truth(truth: np.ndarray, sigma: float, noise: float, jpeg: int | None) -> np.ndarray:
+def degrade_truth(truth: np.ndarray, sigma: float, noise: float, jpeg: int | None, seed: int | None = None) -> np.ndarray:
     """10 cm truth -> 0.5 m input."""
     x = truth.astype(np.float32)
     s = sigma * TRUTH_PER_IN
@@ -80,7 +79,7 @@ def degrade_truth(truth: np.ndarray, sigma: float, noise: float, jpeg: int | Non
     n = truth.shape[0] // TRUTH_PER_IN
     x = cv2.resize(x, (n, n), interpolation=cv2.INTER_AREA)
     if noise > 0:
-        x = x + np.random.default_rng().normal(0, noise, x.shape).astype(np.float32)
+        x = x + np.random.default_rng(seed).normal(0, noise, x.shape).astype(np.float32)
     x = np.clip(np.rint(x), 0, 255).astype(np.uint8)
     if jpeg:
         ok, buf = cv2.imencode(".jpg", cv2.cvtColor(x, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, jpeg])
@@ -97,7 +96,7 @@ class Patches(Dataset):
 
     def __getitem__(self, i):
         rng = random.Random(protocol.SEED * 1_000_003 + self.offset + i)
-        np.random.seed(rng.randrange(2**31))
+        noise_seed = rng.randrange(2**31)
         img = load_tile(self.files[rng.randrange(len(self.files))])
         n = self.p * TRUTH_PER_IN
         y, x = rng.randrange(img.shape[0] - n + 1), rng.randrange(img.shape[1] - n + 1)
@@ -113,7 +112,7 @@ class Patches(Dataset):
         a, b, gam = rng.uniform(0.9, 1.1), rng.uniform(-8, 8), rng.uniform(0.9, 1.1)
         t = np.clip(255 * ((np.clip(t * a + b, 0, 255) / 255) ** gam), 0, 255).astype(np.uint8)
         lr = degrade_truth(t, rng.uniform(*self.r["sigma"]), rng.uniform(*self.r["noise"]),
-                           rng.randint(70, 95) if rng.random() < 0.5 else None)
+                           rng.randint(70, 95) if rng.random() < 0.5 else None, noise_seed)
         hr = cv2.resize(t.astype(np.float32), (self.p * SCALE, self.p * SCALE), interpolation=cv2.INTER_AREA)
         hr = np.clip(np.rint(hr), 0, 255).astype(np.uint8)
         to = lambda a_: torch.from_numpy(a_).permute(2, 0, 1).float().div(255)

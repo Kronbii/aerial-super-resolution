@@ -33,7 +33,7 @@ import torch
 
 from . import protocol
 from .finerun import cases, native_for, to_grid
-from .methods import ArbSR, NetSR, build
+from .methods import NetSR, build
 
 CONTROLS = ["bicubic", "reference", "realesrgan"]
 VIEW_M = 40.0          # ground shown in every panel
@@ -55,9 +55,7 @@ def outputs(method, x: np.ndarray, size: int) -> np.ndarray:
     if isinstance(method, NetSR):
         s = native_for(method, size / x.shape[0])
         return to_grid(method.step(x, s), size)
-    if isinstance(method, ArbSR):
-        return method.upscale_to(x, size, size)
-    return cv2.resize(x, (size, size), interpolation=method.flag)
+    return method.upscale_to(x, size, size)
 
 
 def pick_scenes(cs: list[dict], n: int, seed: int) -> list[tuple[int, float]]:

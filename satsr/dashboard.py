@@ -29,7 +29,7 @@ import numpy as np
 import torch
 
 from . import protocol
-from .finerun import cases, native_for, paired, paths, to_grid
+from .finerun import KEYS, cases, native_for, paired, paths, to_grid
 from .methods import REGISTRY, ArbSR, NetSR, build
 
 OUT = protocol.REPO_ROOT / "review" / "dashboard"
@@ -40,7 +40,6 @@ SETS = {
     "sim_test": ("sim", "test", "Simulated, test (drone truth, simulated sensor)"),
     "sim_val": ("sim", "val", "Simulated, validation"),
 }
-KEYS = ("psnr", "psnr_area", "ssim", "lpips", "sharpness", "invented", "lost", "consistency")
 
 
 def save(path: Path, img: np.ndarray) -> None:
@@ -61,7 +60,7 @@ def render(m, x: np.ndarray, sizes: dict[float, int]) -> dict[float, np.ndarray]
             out[g] = m.upscale_to(x, size, size)
     else:
         for g, size in sizes.items():
-            out[g] = cv2.resize(x, (size, size), interpolation=m.flag)
+            out[g] = m.upscale_to(x, size, size)
     return out
 
 

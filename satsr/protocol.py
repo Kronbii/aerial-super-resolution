@@ -16,7 +16,7 @@ WEIGHTS_DIR = REPO_ROOT / "weights"
 RESULTS_DIR = REPO_ROOT / "results"
 MANIFEST_DIR = REPO_ROOT / "satsr" / "manifests"
 
-# x10 is the factor CNRS-L asked for; x2 and x4 are where published SR models
+# x10 is the largest factor asked for; x2 and x4 are where published SR models
 # are trained and where the physics leaves the most information to recover.
 SCALES = (2, 4, 10)
 
@@ -170,7 +170,7 @@ METRICS = {
 # --------------------------------------------------------------------------
 # Building detection on the outputs
 # --------------------------------------------------------------------------
-# CNRS-L wants to label buildings, and PSNR or LPIPS do not say whether an output helps
+# One use is labelling buildings, and PSNR or LPIPS do not say whether an output helps
 # with that: sharper is not the same as more correct (Sen4x, arXiv 2505.24799; the
 # invented-building counts in arXiv 2311.18082). So every output also goes through two
 # frozen building detectors (satsr/segment.py), and what each finds there is compared with

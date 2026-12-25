@@ -85,7 +85,10 @@ def polygons(qk: str) -> tuple[np.ndarray, list[np.ndarray]]:
             CACHE.mkdir(parents=True, exist_ok=True)
             lengths = np.array([len(r) for r in rings], dtype=np.int64)
             flat = np.concatenate(rings) if rings else np.zeros((0, 2))
-            np.savez_compressed(cache, lengths=lengths, flat=flat)
+            part = cache.with_name(cache.name + ".part")          # a file cut short by a power failure must not pass for the real one
+            with open(part, "wb") as f:
+                np.savez_compressed(f, lengths=lengths, flat=flat)
+            part.replace(cache)
     d = np.load(cache)
     rings = np.split(d["flat"], np.cumsum(d["lengths"])[:-1]) if len(d["lengths"]) else []
     cents = np.array([r[:-1].mean(axis=0) if len(r) > 1 else r[0] for r in rings]) if rings else np.zeros((0, 2))

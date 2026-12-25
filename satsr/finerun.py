@@ -13,7 +13,7 @@ each target grid, so every method is scored on the same four grids against the s
 Besides PSNR, SSIM and LPIPS against that reference, every output gets (satsr/fidelity.py): PSNR
 against a plain area average of the truth (no simulated blur; AUDIT.md, A3), a sharpness
 ratio, invented and lost detail, and consistency with its input. Gains over bicubic are averaged
-per place first, and their intervals resample places, not tiles (E3). Use the validation places
+per place first, and their intervals count places, not tiles (E3). Use the validation places
 for every choice; look at the test places once, at the end.
 """
 
@@ -34,17 +34,18 @@ from . import protocol
 from .degrade import degrade
 from .finedata import MANIFEST, load
 from .methods import REGISTRY, ArbSR, NetSR, build
-from .fidelity import align_to, cluster_ci, displacement, input_consistency, invented_lost, sharpness_ratio
+from .fidelity import (MEASURES_VERSION, align_to, cluster_ci, displacement, input_consistency, invented_lost,
+                       sharpness_ratio, true_detail)
 from .metrics import Lpips, border_crop, psnr, ssim
 
 F = protocol.FINE
 TRUTH = F["truth_gsd_m"]
 TARGETS = F["targets_gsd_m"]
-DEFAULT_METHODS = ["bicubic", "lanczos", "imdn_div2k", "imdn_sat", "imdn_real", "imdn_mix", "swinir", "swinir_real",
+DEFAULT_METHODS = ["bicubic", "bicubic_sharp1", "bicubic_sharp2", "lanczos", "imdn_div2k", "imdn_sat", "imdn_real", "imdn_mix", "swinir", "swinir_real",
                    "hat", "hat_l", "dat", "liif", "realesrnet", "realesrgan", "realsr_df2k", "imdn_p2", "imdn_p2r", "imdn_p2c", "hat_p2"]
 SAMPLE_TILES = 6
 ALIGN_PATCH_M, ALIGN_REACH_M = 8.0, 4.0     # real pairs: local alignment patches and search (fidelity.displacement)
-KEYS = ("psnr", "psnr_area", "ssim", "lpips", "sharpness", "invented", "lost", "consistency")
+KEYS = ("psnr", "psnr_area", "ssim", "lpips", "sharpness", "true_near", "true_beyond", "invented", "lost", "consistency")
 
 
 def paths(split: str, data: str = "sim"):
@@ -84,13 +85,14 @@ def to_grid(img: np.ndarray, size: int) -> np.ndarray:
 
 def finished(cs: list[dict], partial, targets) -> dict:
     """Stored results that cover every tile now in the manifest and every measure, cut down to
-    those tiles. A method scored before tiles or measures were added is run again."""
+    those tiles. A method scored before tiles or measures were added, or by another version of the
+    measures, is run again; run() also re-runs a method whose weights have changed since."""
     done = {}
     if partial.exists():
         for line in partial.read_text().splitlines():
             r = json.loads(line)
             g = r["target_gsd_m"]
-            if g not in targets:
+            if g not in targets or r.get("measures") != MEASURES_VERSION:
                 continue
             files = [c["meta"]["file"] for c in cs if g in c["refs"]]
             rows = {t["file"]: t for t in r["per_tile"]}
@@ -144,11 +146,13 @@ def run(a) -> None:
     print(f"{len(cs)} {a.data} tiles, input {n_in} px at {F['input_gsd_m']} m, targets {targets}, "
           f"{len(done)} results already done", flush=True)
     for name in a.methods:
-        if all((name, g) in done for g in targets):
-            continue
         m = build(name, a.device)
         if isinstance(m, NetSR) and not m.native_scales:
             print(f"  skip {name}: no weights")
+            continue
+        weights = m.fingerprint()
+        if all((name, g) in done and done[(name, g)].get("weights") == weights for g in targets):
+            del m
             continue
         t0 = time.time()
         rows = {g: [] for g in targets}
@@ -174,14 +178,16 @@ def run(a) -> None:
                 elif isinstance(m, ArbSR):
                     sr = m.upscale_to(x, size, size)
                 else:
-                    sr = cv2.resize(x, (size, size), interpolation=m.flag)
+                    sr = m.upscale_to(x, size, size)
                 b = math.ceil(4 * size / n_in)
                 s_, r_ = border_crop(sr, b), border_crop(ref, b)
                 inv, lost = invented_lost(s_, r_)
+                near, beyond = true_detail(s_, r_, size / n_in)
                 rows[g].append({"file": meta["file"], "place": meta["place"], "cluster": c["cluster"],
                                 "psnr": psnr(s_, r_), "ssim": ssim(s_, r_),
                                 "lpips": lp(s_, r_), "psnr_area": psnr(s_, border_crop(pl, b)),
                                 "sharpness": sharpness_ratio(s_, r_), "invented": inv, "lost": lost,
+                                "true_near": near, "true_beyond": beyond,
                                 "consistency": input_consistency(sr, x)})
                 if i < SAMPLE_TILES and not a.limit:
                     d = SAMPLES / f"{meta['file'][:-4]}" / f"{round(g * 100)}cm"
@@ -196,6 +202,7 @@ def run(a) -> None:
             "params": {str(s): sum(p.numel() for p in m.model(s).parameters()) for s in sorted(set(natives.values()))}}
         for g in targets:
             r = {"method": name, "target_gsd_m": g, "native": natives[g], "n": len(rows[g]), "commit": code,
+                 "weights": weights, "measures": MEASURES_VERSION,
                  "mean": {k: float(np.mean([t[k] for t in rows[g]])) for k in KEYS},
                  "per_tile": rows[g], "info": info,
                  "ms_per_tile": float(np.median(ms[1:])) if len(ms) > 1 else None}
@@ -255,9 +262,13 @@ def report(OUT) -> None:
     measures = (
         "PSNR and SSIM: higher is better. LPIPS: lower is better. "
         "**Sharp.**: output edge strength over the reference's (1.00 is right, below is soft, above is over-sharpened). "
+        "**True detail**, near / beyond: how well the fine detail matches the reference's, as a correlation per spatial "
+        "frequency (1 the same, 0 unrelated), just below the input's sampling limit (0.3-0.5 cycles per input pixel) and "
+        "just above it (0.5-0.8). A sharpening filter cannot raise it, so this is the measure of recovered detail. "
         "**Invented / Lost**: fine detail in the output with none near it in the reference, and the reverse, per 100 "
-        "detail pixels of the reference (lower is better). **Consist.**: PSNR of the output taken back to 0.5 m against "
-        f"the input. **Gain**: PSNR difference to bicubic, averaged per {unit} first; the interval resamples "
+        "detail pixels of the reference (lower is better). These two respond to contrast: compare them with the "
+        "sharpened-bicubic controls, which add no information. **Consist.**: PSNR of the output taken back to 0.5 m against "
+        f"the input. **Gain**: PSNR difference to bicubic, averaged per {unit} first; the interval is Student's t over "
         f"{unit}s, so it counts {unit}s, not tiles, as independent.")
     head = [
         "# Phase 2 benchmark" + (", real pairs" if real else "") + ": 0.5 m input to 0.4, 0.3, 0.2 and 0.1 m", "",
@@ -296,9 +307,9 @@ def report(OUT) -> None:
         base = next((r for r in rows if r["method"] == "bicubic"), None)
         f = F["input_gsd_m"] / g
         lines += [f"## 0.5 m → {g} m (x{f:.3g}), {rows[0]['n']} tiles", "",
-                  f"| Method | Runs at | PSNR | {'PSNR, unaligned' if real else 'PSNR, plain ref'} | SSIM | LPIPS ↓ | Sharp. | Invented ↓ | Lost ↓ | Consist. "
+                  f"| Method | Runs at | PSNR | {'PSNR, unaligned' if real else 'PSNR, plain ref'} | SSIM | LPIPS ↓ | Sharp. | True detail, near | True detail, beyond | Invented ↓ | Lost ↓ | Consist. "
                   f"| Gain vs bicubic (95% CI, by {unit}) | {unit.capitalize()}s better |",
-                  "|:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+                  "|:---|:---:|" + "---:|" * 12]
         for r in sorted(rows, key=lambda r: -r["mean"]["psnr"]):
             m = r["mean"]
             if base is None or r is base:
@@ -308,7 +319,7 @@ def report(OUT) -> None:
                 gain, wins = f"{d:+.2f} [{lo:+.2f}, {hi:+.2f}]", f"{w}/{k}"
             nat = f"x{r['native']}" if r["native"] else "target size"
             lines.append(f"| {r['info']['label']} | {nat} | {m['psnr']:.2f} | {m['psnr_area']:.2f} | {m['ssim']:.4f} | "
-                         f"{m['lpips']:.4f} | {m['sharpness']:.2f} | {m['invented']:.1f} | {m['lost']:.1f} | "
+                         f"{m['lpips']:.4f} | {m['sharpness']:.2f} | {m['true_near']:.3f} | {m['true_beyond']:.3f} | {m['invented']:.1f} | {m['lost']:.1f} | "
                          f"{m['consistency']:.1f} | {gain} | {wins} |")
         lines.append("")
     seen = {}

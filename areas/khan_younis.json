@@ -1,0 +1,7 @@
+{"name": "khan_younis", "box": [34.26727, 31.26029, 34.37232, 31.35048], "per_month": 2, "start": "2021-06-01", "end": "2025-10-12", "check": "2023-10-07", "signature": null,
+ "radar": {"satellite": "sentinel-1a", "periods": [["2022-10-01", "2023-10-06"], ["2023-10-07", "2025-04-30"], ["2025-05-01", "2025-10-12"]]},
+ "pois": [
+  {"name": "Built-up area A", "lat": 31.3435, "lon": 34.3007, "radius_m": 800},
+  {"name": "Built-up area B", "lat": 31.3025, "lon": 34.2757, "radius_m": 800},
+  {"name": "Built-up area C", "lat": 31.3424, "lon": 34.3179, "radius_m": 800},
+  {"name": "Built-up area D", "lat": 31.2717, "lon": 34.2749, "radius_m": 800}]}

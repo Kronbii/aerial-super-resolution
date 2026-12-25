@@ -1,0 +1,26 @@
+{
+ "plain": {
+  "correlation": 0.595,
+  "roofed_told_from_open": 0.911,
+  "mean_probability": 0.119,
+  "mean_roof": 0.192
+ },
+ "smooth": {
+  "correlation": 0.6,
+  "roofed_told_from_open": 0.915,
+  "mean_probability": 0.119,
+  "mean_roof": 0.192
+ },
+ "plain+1000": {
+  "correlation": 0.535,
+  "roofed_told_from_open": 0.852,
+  "mean_probability": 0.221,
+  "mean_roof": 0.192
+ },
+ "smooth+1000": {
+  "correlation": 0.541,
+  "roofed_told_from_open": 0.857,
+  "mean_probability": 0.227,
+  "mean_roof": 0.192
+ }
+}
