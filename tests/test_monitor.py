@@ -536,11 +536,12 @@ def test_radar_is_shown_in_the_report(tmp_path):
     assert got["places"]["fallen"]["changed"] > 0.8 and got["places"]["standing"]["changed"] < 0.1 and got["places"]["fallen"]["quiet"] < 0.2
     line = dict(name="fallen", what="place", value=0.5)
     report.page(area, dict(layers=dict(match="x"), lines=[line], note="</script>"))
+    (tmp_path / "out/extra.json").write_text(json.dumps([dict(title="another source", note="", places=dict(fallen=0.7))]))
     report.refresh(area)
     report.refresh(area)                                                                      # again and again gives the same page
     text = (tmp_path / "out/report.html").read_text()
     data = json.JSONDecoder().raw_decode(text, text.index("const D=") + 8)[0]
-    assert data["radar"] == got and data["layers"].keys() == {"match", "radar"} and data["lines"] == [line] and data["note"] == "</script>"
+    assert data["radar"] == got and data["extra"][0]["places"] == {"fallen": 0.7} and data["layers"].keys() == {"match", "radar"} and data["lines"] == [line] and data["note"] == "</script>"
     assert text.count("</script>") == 1
 
 
