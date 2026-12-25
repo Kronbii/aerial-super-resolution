@@ -7,7 +7,8 @@
     detect.py     each pixel against its own normal year: how unusual, since when
     signature.py  looks for one kind of change, learned from a few labelled examples (signatures/)
     series.py     the same for single buildings and points, followed over time
-    report.py     the web page: before and now, dated changes, points of interest
+    radar.py      Sentinel-1: fetches it, places it on the same grid, and says which roofs changed (--compare)
+    report.py     the web page: before and now, dated changes, points of interest, radar beside colour
 
 How well it works:
     truth.py      surveyed buildings to test against

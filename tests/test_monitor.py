@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 
+import cv2
 import numpy as np
 import pytest
 import torch
@@ -397,3 +398,215 @@ class _Counting:
     def read(self, band, window):
         self.rows.append(window.height)
         return self._read(self.src, band, window=window)
+
+
+# ---- radar ----
+
+def radar_pass(folder, area, day, track, east, heights, echo, seed):
+    """A made-up Sentinel-1 file window: a tilted, sheared radar geometry in which height moves things sideways."""
+    from satsr.monitor import radar
+    r = np.random.default_rng(seed)
+    w, s, e, n = area.box
+    def place(lon, lat, z):                                     # true geometry: (row, column)
+        x, y = (np.asarray(lon) - w) / (e - w), (np.asarray(lat) - s) / (n - s)
+        H, W = area.grid[2:]
+        return 80 + H * (1 - y) + 12 * x * east, 80 + W * (x if east > 0 else 1 - x) + 9 * y - 0.12 * np.asarray(z)
+    lon, lat, z = (g.ravel() for g in np.meshgrid(np.linspace(w - 1, e + 1, 9), np.linspace(s - 1, n + 1, 7), [0.0, 300, 900]))
+    points = np.stack([*place(lon, lat, z), lon, lat, z], 1)
+    H, W = area.grid[2:]
+    row, col = place(*radar.ground(area), heights)
+    power = np.full((H + 160, W + 160), 100.0)
+    np.maximum.at(power, (np.round(row).astype(int).clip(0, H + 159), np.round(col).astype(int).clip(0, W + 159)), echo)
+    power = cv2.morphologyEx(power, cv2.MORPH_CLOSE, np.ones((3, 3)))                  # rounding leaves a few holes
+    out = {c: np.sqrt(power * r.gamma(4.4, 1 / 4.4, power.shape)).round().astype(np.uint16) for c in radar.CHANNELS}
+    np.savez(folder / f"{day}_{track:03d}.npz", points=points, corner=np.array([0, 0]), heading="ascending" if east > 0 else "descending", **out)
+
+
+def test_radar_finds_the_ground_height_and_the_fallen_buildings(tmp_path):
+    from satsr.monitor import radar
+    area = Area("made up", [34.30, 31.30, 34.312, 31.31], "2023-01-01", "2025-01-01", folder=tmp_path)
+    (tmp_path / "radar").mkdir()
+    H, W = area.grid[2:]
+    r = np.random.default_rng(0)
+    roofs, fallen = np.zeros((H, W)), np.zeros((H, W), bool)
+    for k, (i, j) in enumerate(r.permutation([(i, j) for i in range(8, H - 8, 9) for j in range(8, W - 8, 9)])[:80]):
+        roofs[i:i + 3, j:j + 3] = 1
+        fallen[i:i + 3, j:j + 3] = k % 2
+    before = np.where(roofs > 0, 90000.0, 8000.0)
+    after = np.where(fallen, 20000.0, before)
+    days = [f"2023-{m:02d}-{d:02d}" for m in range(1, 7) for d in (3, 15)] + [f"2024-{m:02d}-{d:02d}" for m in range(1, 7) for d in (3, 15)]
+    for track, east in ((87, 1), (94, -1)):
+        for n, day in enumerate(days):
+            radar_pass(tmp_path / "radar", area, day, track, east, 70.0, (before if day < "2024" else after) * (1 + 0.3 * (n % 3)), 100 * track + n)
+    t, seen = [], {}
+    for track, files in radar.tracks(area).items():
+        found = seen[track] = radar.height(area, files, roofs)
+        assert np.nanmax(np.abs(found - 70)) <= 10                                     # 8 m of height move a pixel by one column, as in real files
+        old = np.array([f.stem < "2024" for f in files])
+        t.append(radar.change(radar.on_map(area, files, 70.0), old, ~old)[0])
+    ground, _ = radar.surface(area, {k: [v] for k, v in seen.items()})
+    assert np.abs(ground - 70).max() <= 8
+    m = radar.combine(t)
+    core = lambda mask: m[1:-1, 1:-1][mask[1:-1, 1:-1]]
+    assert np.percentile(core(fallen), 10) > np.percentile(core((roofs > 0) & ~fallen), 99)
+    assert 0.8 < np.median(core(roofs == 0)) < 1.5                                     # a pass that is brighter as a whole is not change
+
+
+def test_a_stopped_radar_download_is_spread_over_the_dates():
+    from satsr.monitor import radar
+    days = [str(np.datetime64("2023-01-01") + 6 * i) for i in range(23)] + [str(np.datetime64("2025-01-01") + 6 * i) for i in range(23)]
+    items = [dict(properties={"datetime": d + "T00:00:00Z", "sat:relative_orbit": t}) for d in days for t in (21, 87, 94)]
+    order = radar.spread(items)
+    assert sorted(map(radar.name, order)) == sorted(map(radar.name, items))
+    for part in (0.3, 0.6, 0.85):
+        got = order[:int(part * len(order))]
+        for t in (21, 87, 94):
+            i = np.array(sorted(days.index(x["properties"]["datetime"][:10]) for x in got if x["properties"]["sat:relative_orbit"] == t))
+            assert abs((i < 23).sum() - (i >= 23).sum()) <= 3 and abs(len(i) - len(got) / 3) <= 2
+            assert np.diff(np.r_[-1, i, len(days)]).max() <= 2 / part + 2                      # no long gap anywhere
+
+
+def test_a_radar_download_ends_quietly_at_its_limit():
+    import subprocess
+    import sys
+    from pathlib import Path
+    code = "from satsr.monitor.radar import Remote; Remote.limit, Remote.received = 1e6, 2e6; Remote('http://localhost:9/x', str, None); print('went on')"
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
+    assert r.returncode == 0 and r.stdout.strip() == "stopped at the limit of 1 MB" and "Traceback" not in r.stderr
+
+
+def test_radar_is_placed_on_hills(tmp_path):
+    from satsr.monitor import radar
+    area = Area("made up", [34.30, 31.30, 34.312, 31.31], "2023-01-01", "2025-01-01", folder=tmp_path)
+    (tmp_path / "radar").mkdir()
+    H, W = area.grid[2:]
+    yy, xx = np.mgrid[:H, :W]
+    hill = 300 + 60 * np.exp(-((yy - H / 2) ** 2 + (xx - W / 2) ** 2) / (2 * 30 ** 2))             # above sea level; 25 m less than above the ellipsoid
+    roofs = np.zeros((H, W))
+    for i in range(8, H - 8, 9):
+        for j in range(8 + i % 5, W - 8, 9):
+            roofs[i:i + 3, j:j + 3] = 1
+    for track, east in ((87, 1), (94, -1)):
+        for n in range(4):
+            radar_pass(tmp_path / "radar", area, f"2023-0{n + 1}-03", track, east, hill + 25, np.where(roofs > 0, 90000.0, 8000.0), track + n)
+        files = radar.tracks(area)[track]
+        assert abs(radar.height(area, files, roofs, blocks=1, base=hill)[0, 0] - 25) <= 5
+        fits = [np.corrcoef(radar.on_map(area, files, h).mean((0, 1)).ravel(), roofs.ravel())[0, 1] for h in (hill + 25, 325.0)]
+        assert fits[0] > 0.85 and fits[0] > fits[1] + 0.1                                          # flat ground at the mean height is not enough
+
+
+def test_radar_dates_a_step():
+    from satsr.monitor import radar
+    rng = np.random.default_rng(0)
+    days = np.sort(np.concatenate([np.arange(k, 1100, 12) for k in (0, 4, 9)]))
+    track = np.array([(0, 4, 9).index(d % 12) for d in days])
+    when = np.repeat([450.0, 700.0, 950.0], 60)
+    level = rng.normal(0, 3, (180, 3, 2))                                                      # every building looks different from every side
+    x = level[:, track] + rng.normal(0, 1.9, (180, len(days), 2)) + 1.5 * (days[None] > when[:, None])[..., None]
+    got, first, last, gain = radar.split(x, days, track, 365)
+    assert np.median(np.abs(got - when)) < 15 and (np.abs(got - when) < 60).mean() > 0.85
+    assert ((first <= when + 6) & (last >= when - 6)).mean() > 0.85 and (first <= got).all() and (got <= last).all()
+    quiet = radar.split(x - 1.5 * (days[None] > when[:, None])[..., None], days, track, 365)[3]
+    assert np.median(gain) > 3 * np.median(quiet)
+    mixed = rng.permutation(len(days))                                                         # the order of the passes does not matter
+    assert (radar.split(x[:, mixed], days[mixed], track[mixed], 365)[0] == got).all()
+
+
+def test_radar_is_shown_in_the_report(tmp_path):
+    from satsr.monitor import radar, report
+    area = Area("made up", [34.30, 31.30, 34.312, 31.31], "2023-01-01", "2025-01-01", folder=tmp_path,
+                radar=dict(satellite="made up", periods=[["2022-01-01", "2022-12-31"], ["2024-01-01", "2024-12-31"]]))
+    (tmp_path / "radar").mkdir()
+    (tmp_path / "out").mkdir()
+    H, W = area.grid[2:]
+    roofs = np.zeros((H, W))
+    for i in range(6, H - 6, 9):
+        for j in range(6 + i % 5, W - 6, 9):
+            roofs[i:i + 3, j:j + 3] = 1
+    np.save(tmp_path / "buildings.npy", np.uint8(roofs * 255))
+    fallen = roofs * (np.arange(W)[None] < W / 2)                                             # the western half is gone in 2024
+    for track, east in ((87, 1), (94, -1)):
+        for n, day in enumerate(["2022-03-01", "2022-04-01", "2022-05-01", "2022-06-01", "2022-07-01", "2022-08-01", "2022-11-01", "2024-03-02", "2024-04-02", "2024-05-02", "2024-06-02", "2024-07-02"]):
+            now = roofs - (fallen if day > "2023" else 0)
+            radar_pass(tmp_path / "radar", area, day, track, east, 80.0, np.where(now > 0, 90000.0, 8000.0), track + n)
+    lon, lat = radar.ground(area)
+    area.pois = [dict(name=n, lon=float(lon[H // 2, c]), lat=float(lat[H // 2, c]), radius_m=200, intact=n == "standing") for n, c in (("fallen", W // 4), ("standing", 3 * W // 4))]
+    got = radar.compare(area)
+    assert got["before"][2] == 10 and got["after"][2] == 10                                   # August and November have no counterpart
+    assert got["places"]["fallen"]["changed"] > 0.8 and got["places"]["standing"]["changed"] < 0.1 and got["places"]["fallen"]["quiet"] < 0.2
+    line = dict(name="fallen", what="place", value=0.5)
+    report.page(area, dict(layers=dict(match="x"), lines=[line], note="</script>"))
+    report.refresh(area)
+    report.refresh(area)                                                                      # again and again gives the same page
+    text = (tmp_path / "out/report.html").read_text()
+    data = json.JSONDecoder().raw_decode(text, text.index("const D=") + 8)[0]
+    assert data["radar"] == got and data["layers"].keys() == {"match", "radar"} and data["lines"] == [line] and data["note"] == "</script>"
+    assert text.count("</script>") == 1
+
+
+def test_a_radar_file_is_read_in_exact_pieces(tmp_path):
+    import http.server
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    import rasterio
+    from rasterio.windows import Window
+
+    from satsr.monitor import radar
+    v = np.random.default_rng(0).integers(0, 900, (3000, 3000), dtype="uint16")
+    with rasterio.open(tmp_path / "t.tif", "w", driver="GTiff", height=3000, width=3000, count=1, dtype="uint16", tiled=True, blockxsize=512, blockysize=512, compress="deflate") as d:
+        d.write(v, 1)
+    data, asked = (tmp_path / "t.tif").read_bytes(), []
+
+    class Server(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            a, b = map(int, self.headers["Range"][6:].split("-"))
+            part = data[a:b + 1]
+            asked.append((a, len(part)))
+            self.send_response(206)
+            self.send_header("Content-Range", f"bytes {a}-{a + len(part) - 1}/{len(data)}")
+            self.send_header("Content-Length", str(len(part)))
+            self.end_headers()
+            self.wfile.write(part)
+
+        def log_message(self, *_): pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Server)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    with ThreadPoolExecutor(4) as lines:
+        with radar.Remote(f"http://127.0.0.1:{server.server_port}/a/t.tif", lambda: "", lines).open() as src:
+            assert (src.read(1, window=Window(600, 600, 800, 300)) == v[600:900, 600:1400]).all()
+    server.shutdown()
+    assert len(set(asked)) == len(asked) and sum(n for _, n in asked) < 0.2 * len(data)          # nothing twice, only what is needed
+
+
+def test_buildings_take_the_worst_mark_inside_their_own_outline(tmp_path):
+    from satsr.monitor import conflict
+    area = Area("made up", [34.30, 31.30, 34.31, 31.308], "2023-01-01", "2025-01-01", folder=tmp_path)
+    h, w = area.grid[2:]
+    left, top = area.grid[:2]
+    from rasterio.warp import transform
+    def outline(r, c, side=2.0):                                # a square of 20 m with its corner at a pixel corner
+        x, y = [left + 10 * v for v in (c, c + side, c + side, c, c)], [top - 10 * v for v in (r, r, r + side, r + side, r)]
+        return [list(q) for q in zip(*transform(f"EPSG:{area.epsg}", "EPSG:4326", x, y))]
+    corners = [(10, 10), (10, 30), (10, 50), (40, 13)]
+    (tmp_path / "footprints_2023-10-07.json").write_text(json.dumps([outline(*rc) for rc in corners]))
+    # two marks in the first building (damaged, destroyed), one 20 m beside the second, none near the others
+    p = dict(r=np.array([10.4, 10.6, 10.5]), c=np.array([10.4, 10.6, 33.0]), kind=np.array([3, 1, 1]), after=np.zeros(3), by=np.array([0.0, 9000, 9000]))
+    b = conflict.Buildings(area, p, "2023-10-07")
+    assert b.kind[1:].tolist() == [1, -1, 0, 0] and b.by[1] == 9000
+    assert np.allclose(b.size[1:], 400, rtol=0.1) and np.allclose(b.at[1], (11, 11), atol=0.3)
+    m = np.zeros((h, w))
+    m[10:12, 30:32] = 3
+    assert np.allclose(b.mean(m)[1:], [0, 3, 0, 0], atol=0.6)
+
+
+def test_neighbours_are_only_compared_with_neighbours():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).parents[1] / "scripts" / "audit"))
+    from radar_conflict import near_auc
+    # two quarters of town with different levels: over the whole town the score looks perfect the wrong way round
+    gone, calm = np.array([[0.0, 0], [0, 100]]), np.array([[5.0, 0], [5, 100]])
+    score, pairs = near_auc(np.array([2.0, 12]), gone, np.array([1.0, 11]), calm)
+    assert (score, pairs) == (1.0, 2)

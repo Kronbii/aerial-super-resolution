@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4%2B-red.svg)](https://pytorch.org/)
-[![Tests](https://img.shields.io/badge/tests-67%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen.svg)](tests/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p align="center"><img src="results/figures/readme/swipe.gif" width="480" alt="A swipe between bicubic and this project's model on a real 50 cm WorldView-2 image of mobile homes and a road in North Carolina, enlarged to 20 cm"></p>
@@ -169,7 +169,7 @@ satsr/
 areas/            areas to monitor, one small file each
 results/          benchmark tables (Markdown and JSON), speed, figures
 scripts/          phase scripts, figures, speed
-tests/            67 tests
+tests/            76 tests
 ```
 
 Reproduce: `python -m satsr.weights` (third-party weights, hash-checked), `python -m satsr.realfine build --event helene` and the other events, `python -m satsr.finerun --data real`, `python -m satsr.dashboard`. Heavy jobs on a shared machine go through `tools/heavy.sh`.

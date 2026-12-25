@@ -1,0 +1,68 @@
+{
+ "area": "eaton",
+ "setting": "smooth",
+ "map_2024": {
+  "correlation": 0.603,
+  "roofed_told_from_open": 0.913,
+  "mean_probability": 0.125,
+  "mean_roof": 0.203
+ },
+ "houses": {
+  "destroyed": 8635,
+  "undamaged": 5971
+ },
+ "probability": {
+  "destroyed": {
+   "2023": 0.318,
+   "2024": 0.297,
+   "2025": 0.002
+  },
+  "undamaged": {
+   "2023": 0.369,
+   "2024": 0.351,
+   "2025": 0.273
+  }
+ },
+ "auc": 0.7683,
+ "auc_neighbours": 0.7514,
+ "pairs": 385666,
+ "auc_quiet_year": 0.4967,
+ "auc_by_size": {
+  "0-100 m2": 0.6655,
+  "100-200 m2": 0.8161,
+  "200-400 m2": 0.84,
+  "400-100000.0 m2": 0.8795
+ },
+ "found_at_5_percent_quiet": 0.5188,
+ "undamaged_over_it": 0.1182,
+ "seconds": 3,
+ "afterwards, by how well a house was seen before": {
+  "probability over 0.1": {
+   "destroyed_seen": 0.734,
+   "auc": 0.8656,
+   "auc_share_left": 0.9338,
+   "lost_two_thirds": {
+    "destroyed": 0.906,
+    "undamaged": 0.162
+   }
+  },
+  "probability over 0.25": {
+   "destroyed_seen": 0.554,
+   "auc": 0.917,
+   "auc_share_left": 0.9552,
+   "lost_two_thirds": {
+    "destroyed": 0.927,
+    "undamaged": 0.142
+   }
+  },
+  "probability over 0.5": {
+   "destroyed_seen": 0.253,
+   "auc": 0.9591,
+   "auc_share_left": 0.9753,
+   "lost_two_thirds": {
+    "destroyed": 0.947,
+    "undamaged": 0.102
+   }
+  }
+ }
+}

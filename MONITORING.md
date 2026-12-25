@@ -99,7 +99,16 @@ The strong, dated alarm fires at 7% of the 32,039 buildings listed as destroyed.
 - **It responds to destruction, at the right time, for a third to a half of the buildings.** Four of the five groups sit near the 5 to 10% of untouched roofs until their own period and then jump: to about half in summer, to about a third in winter, when wet rubble and weeds look more like the ground did before. The fifth group had already moved one period before the analysts marked it.
 - **The alarm tuned on fires misses concrete.** A burned wooden house turns from roof to ash. A concrete house and its rubble have nearly the same colour, so the strong, dated alarm finds few of them. The weaker changed-state count is what carries over.
 - **It does not say which building is gone.** Half found is a coin toss for one building. By the end, buildings that were only damaged, and buildings among tents, score like destroyed ones. What it gives is how much of a place has changed and when.
-- **For single buildings** the published damage maps of Gaza use radar (Sentinel-1), which reacts to a collapsed structure rather than to colour; that, or sharper images, is the next source to add.
+
+**Does radar do better there?** Yes. A concrete building and its rubble have the same colour, but radar answers to shape and roughness, not colour: flat roofs and walls reflect a pulse in a few directions, a heap of rubble in all of them. Sentinel-1 passes over every few days, through clouds, and is as free as Sentinel-2. The idea is that of [Ballinger's pixel-wise t-test](https://arxiv.org/abs/2405.06323): compare the mean echo of many passes before and after, track by track, with the scatter between passes. Before is May to 6 October 2023, after is 8 July to 12 October 2025; these rules were fixed before the first radar result, the comparison with moderately damaged buildings included.
+
+| AUC, 0.5 is a coin toss | Destroyed against intact | the same, neighbours only | the same, equal size | Destroyed against moderately damaged | the same, neighbours only |
+|:---|---:|---:|---:|---:|---:|
+| Radar, before the war against summer 2025 | 0.84 | 0.79 | 0.87 | 0.73 | 0.60 |
+| Radar, control: two halves of the quiet year | 0.64 | 0.59 | 0.62 | 0.44 | 0.51 |
+| Colour (Sentinel-2), the pipeline's alarm | 0.42 | 0.39 | 0.47 | 0.52 | 0.52 |
+
+14,114 destroyed, 4,557 moderately damaged and 1,274 intact buildings, each measured over its mapped outline, from 60 radar passes on three tracks. Radar clearly sees what colour does not: over destroyed buildings the echo rose by 1.3 dB (VV, median), over moderately damaged ones by 0.5, and over intact ones it fell by 0.4. Two cautions. The control is not at 0.50: the buildings that were later destroyed already varied more in the quiet year, so part of the first column belongs to the place, not to the building. And a good ranking is not yet a map: with the level set so that 5% of the intact buildings are flagged, it flags 18% of those destroyed by April 2025. Per cell of 250 m, the share of flagged buildings follows the share the UN marked destroyed with a rank correlation of 0.57. So radar says which neighbourhoods were destroyed, and only leans the right way for one building. Its real resolution is about 20 m, and the median building here is 160 m2.
 
 **How small?**
 
@@ -130,6 +139,10 @@ Sizes are the side of a square.
 
 Against the better sharpened control, our IMDN scores +0.001 [-0.002, +0.005] on Palisades (within the noise) and +0.010 [+0.006, +0.014] on Eaton (a real gain). SEN2SR, which was trained for exactly this step, scores -0.003 [-0.005, -0.001] and -0.003 [-0.004, -0.001]. So the pipeline detects at 10 m, on all ten bands, and uses super-resolution at the end, to look at what was found. Running our model over the whole series first means sixteen times as many pixels; it is worth trying again where the changes are smaller than a house in Los Angeles.
 
+**Can a model draw the buildings directly?** [MOSS](https://arxiv.org/abs/2612.24898) (Chenu, 2026) skips the sharper image and predicts a 0.6 m building map from a season of 10 m images. Its published model for American buildings was fed our images of January to June of each year, unchanged: the input settings were chosen on Palisades by the mapped roofs alone, and Eaton was the test. Without any training here (whether its American training data include Los Angeles is not known), its map of 2024 tells roofed from open ground 91% of the time, and over the houses that burned its building probability falls from 0.30 to 0.00 (median). As a detector it is weaker than comparing every pixel with its own past: AUC 0.768 for destroyed against undamaged houses, where the pipeline's own measure reaches 0.967 with a single image; 0.67 for houses under 100 m2 and 0.88 for those over 400. In the quiet year before, it is at chance (0.50), as it should be. Looked at afterwards, its weak side is finding houses at all, not noticing that they are gone: it gave only 25% of the houses that later burned a probability over one half, but 95% of those then lost most of it (undamaged ones: 10%). That makes it a way to show what stood where, and a second opinion on large buildings, rather than a replacement for the alarm. Its code and weights are not in this repository: their licence forbids military, intelligence and surveillance uses and extends to whatever is made with them.
+
+On the war damage of Khan Younis (the UN's points, as above) the picture is different. MOSS sees less there: its map of 2023 tells roofed from open ground 79% of the time. The number fixed beforehand, destroyed against intact buildings, is AUC 0.62 (0.65 between neighbours), but it is not a fair yardstick: the few intact buildings were hardly seen in 2023 either, and the same comparison gives 0.41 in the quiet year instead of 0.50. Destroyed against moderately damaged buildings is fairer, since both were seen equally well before the war (0.50). There the share of the building that is left on the map gives AUC 0.70 (0.69 between neighbours, 0.51 in the quiet year), where our own measure gives 0.54. Of the buildings it saw reasonably well, 86% of the destroyed, 72% of the severely and 55% of the moderately damaged lost most of their probability, against 6% in the quiet year. This comparison was chosen after the first result, so it needs to be confirmed on another town.
+
 **Is the shift correction worth it?** Hardly, for these images. They arrive aligned to about a metre, and correcting that changes nothing measurable. The step stays as a safeguard: half a pixel (5 m) of error would cost accuracy on the first image.
 
 | Palisades, AUC | Own history, first image | Last image before against first image after |
@@ -142,7 +155,7 @@ Against the better sharpened control, our IMDN scores +0.001 [-0.002, +0.005] on
 
 - **It was tuned on fire and tested once on war damage.** Burned suburbs of wooden houses are the easy case. On collapsed concrete (Khan Younis, above) it sees that a place has changed and when, not which building is gone. Single strikes on single buildings have not been tested.
 - **The kind of change is a hint.** Except for burned ground, the labels in the report (vegetation lost, surface brighter and so on) follow simple colour rules that have not been validated. Plastic greenhouses, new roofs, rubble and cleared soil all count as "surface brighter" until local examples teach it otherwise.
-- **Clouds decide the delay.** Three clear images took 45 days here. In a cloudy winter it takes longer. Radar (Sentinel-1) sees through clouds and is the obvious next source.
+- **Clouds decide the delay.** Three clear images took 45 days here. In a cloudy winter it takes longer. Radar (Sentinel-1) sees through clouds; it is tested above and shown in the report beside colour (`--compare`), but it does not date a change yet.
 - **The history must be quiet, and long enough.** Whatever happened before the checking period counts as ordinary life.
 - **A building signature needs a building map.** It only looks where OpenStreetMap shows buildings, and those maps have gaps. The search for any strong change covers all land.
 
@@ -155,6 +168,13 @@ tools/heavy.sh python -m satsr.monitor.alarmtest areas/eaton.json
 tools/heavy.sh python -m satsr.monitor.srtest areas/eaton.json
 tools/heavy.sh python -m satsr.monitor.limits areas/palisades.json areas/eaton.json
 tools/heavy.sh python scripts/monitor_shift_test.py areas/palisades.json
+tools/heavy.sh python -m satsr.monitor.radar areas/khan_younis.json              # 1.6 GB of Sentinel-1
+tools/heavy.sh python -m satsr.monitor.radar areas/khan_younis.json --compare    # adds radar to the report, no download
+tools/heavy.sh python scripts/audit/radar_conflict.py areas/khan_younis.json data/unosat_gaza/points.csv
+tools/heavy.sh python scripts/audit/moss_test.py setup areas/palisades.json      # needs MOSS in data/moss/, see scripts/audit/moss_model.py
+tools/heavy.sh python scripts/audit/moss_test.py test areas/eaton.json smooth
+tools/heavy.sh python scripts/audit/moss_conflict.py areas/khan_younis.json data/unosat_gaza/points.csv
+tools/heavy.sh python scripts/audit/radar_and_moss.py areas/khan_younis.json data/unosat_gaza/points.csv
 tools/heavy.sh python scripts/audit/lasting.py areas/eaton.json --again    # and with --per-month 2
 tools/heavy.sh python -m satsr.monitor areas/khan_younis.json && python -m satsr.monitor.conflict areas/khan_younis.json points.csv
 tools/heavy.sh python scripts/audit/conflict_timing.py areas/khan_younis.json points.csv

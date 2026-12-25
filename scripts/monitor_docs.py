@@ -23,6 +23,45 @@ def detectors():
     return "\n".join(L)
 
 
+def moss():
+    m = R("monitor_moss_eaton")
+    a = m["afterwards, by how well a house was seen before"]
+    lo, hi = a["probability over 0.1"], a["probability over 0.5"]
+    g = m["probability"]["destroyed"]
+    return (f"Without any training here (whether its American training data include Los Angeles is not known), its map of 2024 tells roofed from open ground {m['map_2024']['roofed_told_from_open']:.0%} of the time, and over the houses that burned its building probability falls from {g['2024']:.2f} to {g['2025']:.2f} (median). "
+            f"As a detector it is weaker than comparing every pixel with its own past: AUC {m['auc']:.3f} for destroyed against undamaged houses, where the pipeline's own measure reaches {e['detectors']['history']['1']['auc']:.3f} with a single image; "
+            f"{m['auc_by_size']['0-100 m2']:.2f} for houses under 100 m2 and {m['auc_by_size']['400-100000.0 m2']:.2f} for those over 400. In the quiet year before, it is at chance ({m['auc_quiet_year']:.2f}), as it should be. "
+            f"Looked at afterwards, its weak side is finding houses at all, not noticing that they are gone: it gave only {hi['destroyed_seen']:.0%} of the houses that later burned a probability over one half, "
+            f"but {hi['lost_two_thirds']['destroyed']:.0%} of those then lost most of it (undamaged ones: {hi['lost_two_thirds']['undamaged']:.0%}).")
+
+
+def mosswar():
+    m = R("monitor_moss_khan_younis")
+    a, c = (m["afterwards, destroyed against moderately damaged"][f"probability over {t} in 2023"] for t in ("0.0", "0.25"))
+    f, q = m["scores"]["fall of the building probability"]["destroyed by then"], m["scores"]["fall, quiet year"]["destroyed by then"]
+    lost, quiet = c["lost_two_thirds"], c["lost_two_thirds_quiet_year"]
+    return (f"MOSS sees less there: its map of 2023 tells roofed from open ground {m['map_2023']['roofed_told_from_open']:.0%} of the time. The number fixed beforehand, destroyed against intact buildings, is AUC {f['auc']:.2f} ({f['auc_neighbours']:.2f} between neighbours), "
+            f"but it is not a fair yardstick: the few intact buildings were hardly seen in 2023 either, and the same comparison gives {q['auc']:.2f} in the quiet year instead of 0.50. "
+            f"Destroyed against moderately damaged buildings is fairer, since both were seen equally well before the war ({a['before_alone']:.2f}). There the share of the building that is left on the map gives AUC {a['share of it left']['auc']:.2f} "
+            f"({a['share of it left']['auc_neighbours']:.2f} between neighbours, {a['share left, quiet year']['auc']:.2f} in the quiet year), where our own measure gives {a['our own measure, last images']['auc']:.2f}. "
+            f"Of the buildings it saw reasonably well, {lost['destroyed by then']:.0%} of the destroyed, {lost['severely damaged']:.0%} of the severely and {lost['moderately damaged']:.0%} of the moderately damaged lost most of their probability, against {quiet['destroyed by then']:.0%} in the quiet year. "
+            f"This comparison was chosen after the first result, so it needs to be confirmed on another town.")
+
+
+def radar():
+    m, b = R("monitor_radar_khan_younis"), R("monitor_radar_and_moss_khan_younis")
+    r, q, o = (m["scores"][k] for k in ("radar", "radar, quiet year", "optical strength"))
+    row = lambda name, v: f"| {name} | {v['destroyed by then']['auc']:.2f} | {v['destroyed by then']['auc_neighbours']:.2f} | {v['destroyed by then']['auc_same_size']:.2f} | {v['destroyed against moderately damaged']['auc']:.2f} | {v['destroyed against moderately damaged']['auc_neighbours']:.2f} |"
+    L = ["| AUC, 0.5 is a coin toss | Destroyed against intact | the same, neighbours only | the same, equal size | Destroyed against moderately damaged | the same, neighbours only |", "|:---|---:|---:|---:|---:|---:|",
+         row("Radar, before the war against summer 2025", r), row("Radar, control: two halves of the quiet year", q), row("Colour (Sentinel-2), the pipeline's alarm", o)]
+    n, a = m["buildings"], b["all buildings"]
+    return "\n".join(L) + (f"\n\n{n['destroyed by then']:,} destroyed, {n['moderately damaged']:,} moderately damaged and {n['intact']:,} intact buildings, each measured over its mapped outline, from {sum(v[0] + v[1] for v in m['passes'].values())} radar passes on three tracks. "
+        f"Radar clearly sees what colour does not: over destroyed buildings the echo rose by {m['decibels']['destroyed by then'][0]:.1f} dB (VV, median), over moderately damaged ones by {m['decibels']['moderately damaged'][0]:.1f}, and over intact ones it fell by {-m['decibels']['intact'][0]:.1f}. "
+        f"Two cautions. The control is not at 0.50: the buildings that were later destroyed already varied more in the quiet year, so part of the first column belongs to the place, not to the building. And a good ranking is not yet a map: with the level set so that 5% of the intact buildings are flagged, "
+        f"it flags {a['radar']['against intact']['destroyed_found_when_5_percent_of_these_are_flagged']:.0%} of those destroyed by April 2025. Per cell of 250 m, the share of flagged buildings follows the share the UN marked destroyed with a rank correlation of {b['by cells of 250 m']['rank_correlation_with_the_share_destroyed']['radar']:.2f}. "
+        f"So radar says which neighbourhoods were destroyed, and only leans the right way for one building. Its real resolution is about 20 m, and the median building here is 160 m2.")
+
+
 def labels():
     w = lambda k: e["unknown_date"][k]["at"]["0.01"]
     t, n = w("signature from destroyed buildings palisades"), w("signature from 10 labelled buildings here")
@@ -137,7 +176,7 @@ def delay():
 
 
 text = (ROOT / "docs/monitoring.template.md").read_text()
-for k, f in dict(DETECTORS=detectors, LABELS=labels, ALARMS=alarms, LIMITS=limits, SR=sr, SRGAIN=srgain, SHIFT=shift, LASTING=lasting, STATE=state, WAR=war, DELAY=delay).items():
+for k, f in dict(DETECTORS=detectors, LABELS=labels, MOSS=moss, RADAR=radar, MOSSWAR=mosswar, ALARMS=alarms, LIMITS=limits, SR=sr, SRGAIN=srgain, SHIFT=shift, LASTING=lasting, STATE=state, WAR=war, DELAY=delay).items():
     try:
         text = text.replace(f"@@{k}@@", f())
     except FileNotFoundError as x:

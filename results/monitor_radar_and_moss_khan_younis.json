@@ -1,0 +1,109 @@
+{
+ "all buildings": {
+  "buildings": {
+   "destroyed": 5403,
+   "severely damaged": 2378,
+   "moderately damaged": 4557,
+   "intact": 1274
+  },
+  "radar": {
+   "against intact": {
+    "auc": 0.805,
+    "auc_neighbours": 0.758,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.18,
+    "severely_damaged_flagged": 0.132
+   },
+   "against moderately damaged": {
+    "auc": 0.672,
+    "auc_neighbours": 0.59,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.14,
+    "severely_damaged_flagged": 0.104
+   }
+  },
+  "MOSS, share left": {
+   "against intact": {
+    "auc": 0.486,
+    "auc_neighbours": 0.503,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.0,
+    "severely_damaged_flagged": 0.0
+   },
+   "against moderately damaged": {
+    "auc": 0.702,
+    "auc_neighbours": 0.689,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.209,
+    "severely_damaged_flagged": 0.093
+   }
+  },
+  "both": {
+   "against intact": {
+    "auc": 0.696,
+    "auc_neighbours": 0.664,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.154,
+    "severely_damaged_flagged": 0.064
+   },
+   "against moderately damaged": {
+    "auc": 0.746,
+    "auc_neighbours": 0.69,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.254,
+    "severely_damaged_flagged": 0.122
+   }
+  }
+ },
+ "buildings MOSS saw in 2023 (over 0.25)": {
+  "buildings": {
+   "destroyed": 2005,
+   "severely damaged": 943,
+   "moderately damaged": 1678,
+   "intact": 272
+  },
+  "radar": {
+   "against intact": {
+    "auc": 0.776,
+    "auc_neighbours": 0.736,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.184,
+    "severely_damaged_flagged": 0.121
+   },
+   "against moderately damaged": {
+    "auc": 0.673,
+    "auc_neighbours": 0.586,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.129,
+    "severely_damaged_flagged": 0.086
+   }
+  },
+  "MOSS, share left": {
+   "against intact": {
+    "auc": 0.646,
+    "auc_neighbours": 0.63,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.134,
+    "severely_damaged_flagged": 0.049
+   },
+   "against moderately damaged": {
+    "auc": 0.766,
+    "auc_neighbours": 0.741,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.28,
+    "severely_damaged_flagged": 0.124
+   }
+  },
+  "both": {
+   "against intact": {
+    "auc": 0.772,
+    "auc_neighbours": 0.736,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.251,
+    "severely_damaged_flagged": 0.113
+   },
+   "against moderately damaged": {
+    "auc": 0.783,
+    "auc_neighbours": 0.72,
+    "destroyed_found_when_5_percent_of_these_are_flagged": 0.285,
+    "severely_damaged_flagged": 0.134
+   }
+  }
+ },
+ "by cells of 250 m": {
+  "cells": 357,
+  "rank_correlation_with_the_share_destroyed": {
+   "radar": 0.574,
+   "moss": 0.352
+  }
+ }
+}

@@ -67,6 +67,39 @@ def undamaged(area: Area, p: dict, start: str) -> tuple[np.ndarray, np.ndarray]:
     return r[~near[r, c]], c[~near[r, c]]
 
 
+class Buildings:
+    """The mapped buildings of an area, each with what the analysts saw there, so that damaged and intact ones are measured
+    the same way: over their own outline. (Comparing the analysts' points with the centres of intact buildings does not do
+    that: the point of a damaged building often lies beside its roof, and 44% of the destroyed ones are not on the map at
+    all.) kind: 1 to 4 as in CLASSES, 0 for no damage point within 40 m, -1 for a point near but not inside."""
+    K = 5                                                   # cells of 2 m
+
+    def __init__(self, area: Area, p: dict, start: str):
+        k = self.K
+        self.ids, size = truth.draw(area, start, k)
+        n = len(size)
+        y, x = (np.clip(np.round((p[c] + 0.5) * k - 0.5).astype(int), 0, self.ids.shape[j] - 1) for j, c in enumerate("rc"))
+        marked = (p["kind"] >= 1) & (p["kind"] <= 4)
+        far = np.ones(self.ids.shape, np.uint8)
+        far[y[marked], x[marked]] = 0
+        far = cv2.distanceTransform(far, cv2.DIST_L2, 5) > 4 * k                                    # over 40 m
+        cells = np.bincount(self.ids.ravel(), minlength=n)
+        self.kind = np.where(np.bincount(self.ids.ravel(), far.ravel(), minlength=n) == cells, 0, -1)
+        self.by = np.zeros(n)
+        for i in np.flatnonzero(marked)[np.argsort(-p["kind"][marked], kind="stable")]:          # the worst mark counts
+            b = self.ids[y[i], x[i]]
+            if b:
+                self.kind[b], self.by[b] = p["kind"][i], p["by"][i]
+        self.kind[0], self.kind[cells == 0], self.size, self.cells = -1, -1, size, np.maximum(cells, 1)
+        rows, cols = np.mgrid[:self.ids.shape[0], :self.ids.shape[1]].astype(np.float32)
+        self.at = np.stack([np.bincount(self.ids.ravel(), v.ravel(), minlength=n) / self.cells / k for v in (rows, cols)], 1)
+
+    def mean(self, m: np.ndarray) -> np.ndarray:
+        """The mean of a map over every building's outline."""
+        big = np.repeat(np.repeat(np.nan_to_num(m.astype(np.float32)), self.K, 0), self.K, 1)
+        return np.bincount(self.ids.ravel(), big.ravel(), minlength=len(self.kind)) / self.cells
+
+
 def score(p: dict, change: dict[str, np.ndarray], calm: tuple[np.ndarray, np.ndarray] | None = None) -> dict:
     r, c = np.round(p["r"]).astype(int), np.round(p["c"]).astype(int)
     first, before, size, state = (change[k][r, c] for k in ("first", "before", "strength", "state"))
